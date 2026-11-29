@@ -1,12 +1,14 @@
 {
-  "ordre": 3,
+  "ordre": 1,
   "nom": "ET SI… ?",
-  "saison": "Pour une tête qui pense trop",
-  "accroche": "Une page pour sortir les « et si… » de ta tête, avec des jeux, des coloriages et trois respirations.",
+  "titre_amazon": "ET SI… ? Le cahier d'activités pour apaiser l'anxiété",
+  "ligne": "Pour les soirs où ça tourne en boucle.",
+  "phrase": "Pour le soir où ça tourne en boucle.",
+  "reperes": "138 pages · 4 parties · 6×9 pouces",
   "pages": 138,
   "isbn": "9798176607307",
   "asin": "B0HL27XDWD",
   "image": "/img/bibliotheque/et-si_couverture",
-  "alt": "Couverture du livre ET SI… ?",
+  "alt": "Couverture du livre ET SI… ? : une femme aux yeux fermés sous de petits nuages « et si… ? », sur fond framboise",
   "ancienne_url": "/et-si/"
 }

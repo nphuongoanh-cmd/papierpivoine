@@ -1,0 +1,14 @@
+{
+  "ordre": 1,
+  "numero": "N° 01",
+  "nom": "Mots mêlés tout doux",
+  "titre": "Mots mêlés tout doux : douceurs d'hiver",
+  "format": "A5",
+  "pages": 80,
+  "prix": 14,
+  "ligne": "60 grilles d'hiver, sans chrono.",
+  "image": "/img/atelier/mots-meles-n01/couverture",
+  "image_l": 900, "image_h": 1272,
+  "alt": "Couverture du cahier Mots mêlés tout doux N° 01 : une grille de mots mêlés sur fond sauge",
+  "personnalisable": true
+}

@@ -1,0 +1,14 @@
+{
+  "ordre": 2,
+  "numero": "Poche N° 01",
+  "nom": "Mots mêlés tout doux, format poche",
+  "nom_carte": "Poche N° 01, mots mêlés",
+  "format": "A6",
+  "pages": 32,
+  "prix": 7,
+  "ligne": "24 grilles à glisser dans un sac.",
+  "image": "/img/atelier/poche-n01-mots-meles/couverture",
+  "image_l": 700, "image_h": 986,
+  "alt": "Couverture du cahier de poche Mots mêlés tout doux : une grille de mots mêlés sur fond rose poudré",
+  "personnalisable": false
+}

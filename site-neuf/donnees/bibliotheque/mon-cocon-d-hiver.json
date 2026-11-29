@@ -1,12 +1,13 @@
 {
-  "ordre": 2,
+  "ordre": 3,
   "nom": "Mon cocon d'hiver",
-  "saison": "Pour les mois froids",
-  "accroche": "Une lettre pour ouvrir l'hiver, de grands coloriages et un jeu de plateau sur deux pages.",
-  "pages": 154,
+  "ligne": "Plus de 90 activités pour s'abriter.",
+  "phrase": "Pour se reposer sans se justifier.",
+  "reperes": "160 pages · plus de 90 activités · 5 chapitres, avec solutions",
+  "pages": 160,
   "isbn": "9798176885422",
   "asin": "B0HL6VVS5X",
   "image": "/img/bibliotheque/mon-cocon-d-hiver_couverture",
-  "alt": "Couverture du livre Mon cocon d'hiver",
+  "alt": "Couverture du livre Mon cocon d'hiver : une femme lit sous un plaid gris, un chat et un chien endormis sur le tapis, sur fond bleu nuit",
   "ancienne_url": "/mon-cocon-d-hiver/"
 }

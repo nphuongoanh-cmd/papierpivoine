@@ -32,30 +32,38 @@ DEVISE = "Pour celles qui ressentent tout et se rechargent au calme"
 MENU = [
     ("/atelier/", "L'Atelier"),
     ("/bibliotheque/", "La Bibliothèque"),
-    ("/parenthese/", "Cadeau"),
+    ("/parenthese/", "Cadeau offert"),
     ("/a-propos/", "À propos"),
 ]
+PIED = MENU + [("/questions/", "Questions"), ("/contact/", "Contact")]
 LEGAL = [
     ("/mentions-legales/", "Mentions légales"),
-    ("/cgv/", "CGV"),
-    ("/confidentialite/", "Confidentialité"),
+    ("/conditions-de-vente/", "Conditions de vente"),
     ("/retours/", "Retours"),
+    ("/confidentialite/", "Confidentialité"),
     ("/cookies/", "Cookies"),
-    ("/questions/", "Questions"),
-    ("/contact/", "Contact"),
 ]
 
 # Mots interdits par la charte (voix douce, aucune promesse de soin, aucune étiquette).
+# Liste tirée du document des textes (« Les mots qu'on n'écrit pas »).
+# Une page peut autoriser un mot précis avec "mots_autorises" (ex. le titre Amazon de ET SI… ?).
 INTERDITS = [
     r"th[ée]rapi\w*", r"soign\w*", r"gu[ée]ri\w*", r"traiter", r"anxi[ée]t[ée]\w*",
-    r"hypersensib\w*", r"introverti\w*", r"les petits cahiers", r"!{2,}",
+    r"hypersensib\w*", r"introverti\w*", r"les petits cahiers",
+    r"\bun[e]? \w+ à la fois", r"\bà la fois\b", r"petit à petit", r"pas à pas", r"page par page",
+    r"à (?:ton|son|votre) rythme", r"prendre le temps", r"prends le temps", r"prendre soin de toi",
+    r"self-care", r"lâcher prise", r"voyage intérieur", r"se reconnecter à soi", r"bulle de douceur",
+    r"parenthèse enchantée", r"dernières pièces", r"offre limitée", r"\bdéfi\b", r"\brecord\b",
+    r"performance", r"découvrez", r"plongez", r"laissez-vous", r"fait avec amour", r"magique",
+    r"\bunique\b", r"incontournable", r"difficile", r"!",
+    "[\U0001F300-\U0001FAFF\u2600-\u27BF]",
 ]
 
 ERREURS = []
 AVERTISSEMENTS = set()
 # Pages prévues : un lien vers elles n'est qu'un avertissement tant qu'elles
 # ne sont pas construites (construction par étapes).
-PREVUES = {"/"} | {u for u, _ in MENU} | {u for u, _ in LEGAL}
+PREVUES = {"/", "/atelier/personnalisation/", "/atelier/duo-de-poche/", "/bonus-hiver/", "/01/avis/"} | {u for u, _ in PIED} | {u for u, _ in LEGAL}
 
 
 def erreur(page, message):
@@ -78,6 +86,9 @@ def typo_texte(t, coupures=True):
     t = re.sub(r"«[  ]*", "«" + NNBSP, t)
     t = re.sub(r"(\d)[ ]+(€|%|g\b|pages\b|jours\b|caractères\b)", r"\1" + NBSP + r"\2", t)
     t = re.sub(r"N°[ ]+", "N°" + NBSP, t)
+    t = re.sub(r"(\d)[ ]+(h|cm|min|mm)\b", r"\1" + NBSP + r"\2", t)
+    t = re.sub(r"\bh[ ]+(\d)", "h" + NBSP + r"\1", t)
+    t = re.sub(r"(\d)[ ]*×[ ]*(\d)", r"\1" + NBSP + "×" + NBSP + r"\2", t)
     t = re.sub(r"(?<=\s)([–—])[ ]", r"\1" + NBSP, t)
     if coupures:
         # Un mot composé ne se coupe jamais en fin de ligne.
@@ -125,17 +136,22 @@ ICONE_INSTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 ICONE_TIKTOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.2 4.6 5 5"/></svg>'
 
 
-def formulaire_optin(id_, bouton="Recevoir le cahier"):
+MENTION_OPTIN = "100 % gratuit. Tu recevras aussi ma lettre douce, avec de nouvelles activités à imprimer. Désinscription en un clic, à tout moment."
+
+
+def formulaire_optin(id_, bouton="Je reçois mon cahier", mention=MENTION_OPTIN, murmure="(Promis, pas de spam.)", prenom=True):
+    champ_prenom = f'''<div><label class="visuellement-cache" for="{id_}-prenom">Ton prénom</label>
+    <input type="text" id="{id_}-prenom" name="fields[first_name]" placeholder="Ton prénom" autocomplete="given-name" required maxlength="60"></div>''' if prenom else ""
     return f'''<form class="optin" action="https://app.kit.com/forms/{KIT_FORM}/subscriptions" method="post" novalidate>
-  <div class="ligne">
-    <div><label class="visuellement-cache" for="{id_}-prenom">Ton prénom</label>
-    <input type="text" id="{id_}-prenom" name="fields[first_name]" placeholder="Ton prénom" autocomplete="given-name" required maxlength="60"></div>
+  <div class="ligne{"" if prenom else " ligne--seule"}">
+    {champ_prenom}
     <div><label class="visuellement-cache" for="{id_}-email">Ton adresse e-mail</label>
     <input type="email" id="{id_}-email" name="email_address" placeholder="Ton adresse e-mail" autocomplete="email" inputmode="email" required></div>
   </div>
   <p class="err erreur" role="alert" aria-live="polite"></p>
   <button class="btn" type="submit">{bouton}</button>
-  <p class="micro">Tu reçois le cahier, puis de temps en temps une lettre de Papier Pivoine. Un clic suffit pour te désinscrire.</p>
+  {f'<p class="murmure">{murmure}</p>' if murmure else ""}
+  <p class="micro">{mention}</p>
 </form>'''
 
 
@@ -144,7 +160,7 @@ def entete(courant):
     return f'''<a class="aller-contenu" href="#contenu">Aller au contenu</a>
 <header class="entete">
   <div class="enveloppe">
-    <a class="marque" href="/" aria-label="Papier Pivoine, accueil">
+    <a class="marque" href="/" aria-label="Papier Pivoine, retour à l’accueil">
       <img src="/img/logo/logo-horizontal.webp" width="640" height="168" alt="Papier Pivoine">
       <span class="devise">{DEVISE}</span>
     </a>
@@ -158,26 +174,29 @@ def entete(courant):
 
 
 def pied():
+    liens = "".join(f'<li><a href="{u}">{l}</a></li>' for u, l in PIED)
     legaux = "".join(f'<li><a href="{u}">{l}</a></li>' for u, l in LEGAL)
     return f'''<footer class="pied">
   <div class="enveloppe">
     <div class="haut">
       <div>
-        <a href="/" aria-label="Papier Pivoine, accueil"><img class="logo-pied" src="/img/logo/logo-empile.webp" width="520" height="294" alt="Papier Pivoine" loading="lazy"></a>
+        <a href="/" aria-label="Papier Pivoine, retour à l’accueil"><img class="logo-pied" src="/img/logo/logo-empile.webp" width="520" height="294" alt="Papier Pivoine" loading="lazy"></a>
         <p class="devise">{DEVISE}</p>
         <div class="reseaux">
           <a href="{INSTAGRAM}" rel="me noopener">{ICONE_INSTA}<span>Instagram</span></a>
           <a href="{TIKTOK}" rel="me noopener">{ICONE_TIKTOK}<span>TikTok</span></a>
         </div>
+        <p class="petit note" style="margin-top:6px">@papierpivoine</p>
       </div>
       <div>
-        <h2>Un petit cahier offert</h2>
-        <p class="petit" style="margin-bottom:14px">« Ma petite parenthèse » : dix activités douces à imprimer, pour souffler un peu loin des écrans.</p>
-        {formulaire_optin("pied")}
+        <h2>Ma petite parenthèse, offerte</h2>
+        <p class="petit" style="margin-bottom:14px">Dix activités à imprimer.</p>
+        {formulaire_optin("pied", bouton="Je la reçois", mention="Gratuit. Tu recevras aussi ma lettre douce. Désinscription en un clic.", murmure="", prenom=False)}
       </div>
     </div>
+    <nav aria-label="Pied de page"><ul class="liens-pied">{liens}</ul></nav>
     <ul class="liens-legaux">{legaux}</ul>
-    <p class="credits"><span>© {ANNEE} Papier Pivoine · Camélia</span><span>Illustrations : Crocus Paperi</span></p>
+    <p class="credits"><span>Illustrations : Crocus Paperi</span><span>© {ANNEE} Papier Pivoine</span><span>Pas de cookies de suivi sur ce site.</span></p>
   </div>
 </footer>'''
 
@@ -229,6 +248,8 @@ def page_complete(meta, corps, url):
     jsonld += meta.get("jsonld", [])
     t = html.escape(typo_texte(titre, False), quote=True)
     d = html.escape(typo_texte(desc, False), quote=True)
+    ogt = html.escape(typo_texte(meta.get("og_titre", titre), False), quote=True)
+    ogd = html.escape(typo_texte(meta.get("og_description", desc), False), quote=True)
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -251,8 +272,8 @@ def page_complete(meta, corps, url):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Papier Pivoine">
-<meta property="og:title" content="{t}">
-<meta property="og:description" content="{d}">
+<meta property="og:title" content="{ogt}">
+<meta property="og:description" content="{ogd}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
@@ -339,32 +360,41 @@ def prix(v):
     return (f"{v:.2f}".replace(".", ",") if v % 1 else str(int(v))) + " €"
 
 
+def amazon(d):
+    return f"https://www.amazon.fr/dp/{d['asin']}"
+
+
+def bouton_amazon(d, classe="btn btn--foret"):
+    return (f'<a class="{classe}" href="{amazon(d)}" target="_blank" rel="noopener">Voir sur Amazon'
+            '<span class="visuellement-cache"> (s’ouvre dans un nouvel onglet)</span></a>')
+
+
 def carte(cle):
     famille, slug = cle.split("/")
     d = (ATELIER if famille == "atelier" else BIBLIOTHEQUE)[slug]
     img = d["image"]
     if famille == "atelier":
-        etiq = f'<span class="etiquette etiquette--sauge">{d["format"]} · {d["pages"]} pages</span>'
-        if d["format"] == "A6":
-            etiq = f'<span class="etiquette etiquette--miel">Poche · {d["format"]} · {d["pages"]} pages</span>'
-        bas = f'<span class="prix">{prix(d["prix"])}</span><span class="etiquette etiquette--bientot">Bientôt</span>'
-        titre = f'{d["numero"]} · {d.get("nom_court", d["nom"])}'
         h = round(480 * d["image_h"] / d["image_l"])
+        classe = "etiquette--miel" if d["format"] == "A6" else "etiquette--sauge"
+        etiq = f'<span class="etiquette {classe}">{d["format"]} · {d["pages"]} pages</span>'
+        titre = d.get("nom_carte", f'{d["nom"]} {d["numero"]}')
+        bas = f'<span class="prix">{prix(d["prix"])}</span><span class="etiquette etiquette--bientot">Bientôt</span>'
     else:
-        etiq = f'<span class="etiquette etiquette--poudre">Livre · {d["pages"]} pages</span>'
-        bas = '<span class="note">Sur Amazon</span>'
-        titre = d["nom"]
         h = 720
-    return f'''<a class="carte-produit" href="{d["url"]}">
+        etiq = f'<span class="etiquette etiquette--poudre">Livre · {d["pages"]} pages</span>'
+        titre = d["nom"]
+        bas = bouton_amazon(d, "lien-amazon")
+    return f'''<article class="carte-produit">
   <div class="visuel"><img src="{img}-480.webp" width="480" height="{h}" alt="{html.escape(d["alt"])}" loading="lazy"></div>
   {etiq}
-  <h3>{titre}</h3>
-  <p class="petit">{d["accroche"]}</p>
+  <h3><a class="lien-carte" href="{d["url"]}">{titre}</a></h3>
+  <p class="petit">{d["ligne"]}</p>
   <div class="bas">{bas}</div>
-</a>'''
+</article>'''
 
 
 def inclusions(corps):
+    corps = re.sub(r"<!--@optin (\S+)-->", lambda m: formulaire_optin(m.group(1)), corps)
     corps = re.sub(r"<!--@cartes (.*?)-->", lambda m: "\n".join(carte(c) for c in m.group(1).split()), corps)
     if PRODUCTION:
         corps = re.sub(r"<!--brouillon-->.*?<!--/brouillon-->", "", corps, flags=re.S)

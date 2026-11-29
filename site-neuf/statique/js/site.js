@@ -6,8 +6,8 @@
     f.addEventListener('submit',function(ev){
       var p=f.querySelector('[name="fields[first_name]"]'),e=f.querySelector('[name=email_address]'),err=f.querySelector('.err');
       if(err)err.textContent='';
-      if(p&&!p.value.trim()){if(err)err.textContent='Dis-moi ton prénom, pour que je sache à qui j’écris.';p.focus();ev.preventDefault();return}
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){if(err)err.textContent='Cette adresse e-mail ne semble pas complète.';e.focus();ev.preventDefault();return}
+      if(p&&!p.value.trim()){if(err)err.textContent='Il manque ton prénom\u202f: c’est pour savoir comment t’appeler.';p.focus();ev.preventDefault();return}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){if(err)err.textContent='Il manque quelque chose dans ton adresse e-mail\u202f: elle ressemble à prenom@exemple.fr.';e.focus();ev.preventDefault();return}
       if(f.dataset.sent){ev.preventDefault();return}
       f.dataset.sent='1';
       var b=f.querySelector('button');if(b){b.textContent='Un instant…';b.setAttribute('aria-busy','true')}

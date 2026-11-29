@@ -1,0 +1,14 @@
+{
+  "ordre": 3,
+  "numero": "Poche N° 02",
+  "nom": "Sudoku tout doux, format poche",
+  "nom_carte": "Poche N° 02, sudoku",
+  "format": "A6",
+  "pages": 32,
+  "prix": 7,
+  "ligne": "24 grilles, du très facile au un peu malin.",
+  "image": "/img/atelier/poche-n02-sudoku/couverture",
+  "image_l": 700, "image_h": 986,
+  "alt": "Couverture du cahier de poche Sudoku tout doux : une grille de sudoku sur fond rose poudré",
+  "personnalisable": false
+}
