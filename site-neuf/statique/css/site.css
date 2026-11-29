@@ -1,0 +1,236 @@
+/* Papier Pivoine · système de design
+   Couleurs, polices et composants partagés par toutes les pages.
+   Identité : Atelier Fleur uniquement, palette de 09-couleurs. */
+
+/* ---------- Polices ---------- */
+@font-face{font-family:"Atelier Fleur";src:url("/polices/Atelier-Fleur-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atelier Fleur";src:url("/polices/Atelier-Fleur-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atelier Fleur";src:url("/polices/Atelier-Fleur-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Atelier Fleur";src:url("/polices/Atelier-Fleur-Bold-Italic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Atelier Fleur Script";src:url("/polices/Atelier-Fleur-Script-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------- Jetons ---------- */
+:root{
+  --encre:#2B2521; --pivoine:#C8645A; --foret:#2F4A3A; --papier:#F5EFE6;
+  --sable:#E9DCCF; --poudre:#EAD3CC; --sauge:#7A8B6F; --miel:#A97536;
+  --rose-poudre-clair:#F3E4DF; --blanc:#FFFFFF;
+  /* Teintes plus profondes des mêmes couleurs, réservées au petit texte
+     (contraste AA ≥ 4,5:1 sur Papier). */
+  --pivoine-fonce:#A84E45; --sauge-texte:#56664C; --encre-douce:#5E544C;
+  --serif:"Atelier Fleur",Georgia,"Times New Roman",serif;
+  --script:"Atelier Fleur Script","Atelier Fleur",Georgia,serif,cursive;
+  --r-s:16px; --r-m:24px; --r-l:32px;
+  --trait:1.5px solid var(--sable);
+  --ombre-produit:0 28px 44px -28px rgba(43,37,33,.55),0 2px 6px rgba(43,37,33,.08);
+  --gouttiere:20px;
+  color-scheme:light;
+}
+@media (min-width:700px){:root{--gouttiere:32px}}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--serif);font-size:18px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word;hyphens:manual;
+  -webkit-tap-highlight-color:rgba(200,100,90,.15)}
+@media (min-width:700px){body{font-size:19px}}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--foret);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--pivoine-fonce)}
+p,ul,ol,figure,blockquote{margin:0}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.15;text-wrap:balance}
+p,li{text-wrap:pretty}
+.nobr{white-space:nowrap}
+:focus-visible{outline:3px solid var(--foret);outline-offset:3px;border-radius:4px}
+.visuellement-cache{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.aller-contenu{position:absolute;left:12px;top:-60px;z-index:50;background:var(--foret);color:var(--blanc);padding:12px 18px;border-radius:999px;text-decoration:none}
+.aller-contenu:focus{top:12px;color:var(--blanc)}
+
+/* ---------- Mise en page ---------- */
+.enveloppe{width:min(1120px,100% - 2*var(--gouttiere));margin-inline:auto}
+.etroit{width:min(720px,100% - 2*var(--gouttiere));margin-inline:auto}
+.section{padding-block:clamp(56px,9vw,112px)}
+.section--serree{padding-block:clamp(40px,6vw,72px)}
+.fond-blanc{background:var(--blanc)}
+.fond-sable{background:var(--sable)}
+.fond-poudre{background:var(--poudre)}
+.fond-rose{background:var(--rose-poudre-clair)}
+.fond-foret{background:var(--foret);color:var(--papier)}
+.fond-foret a{color:var(--papier)}
+.centre{text-align:center}
+.pile>*+*{margin-top:var(--pile,1em)}
+.grille{display:grid;gap:clamp(18px,3vw,28px)}
+@media (min-width:700px){.grille--2{grid-template-columns:repeat(2,1fr)}.grille--3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.grille--4{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:560px) and (max-width:999px){.grille--4{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- Typographie ---------- */
+.titre-script{font-family:var(--script);font-weight:700;color:var(--pivoine);line-height:1.05;letter-spacing:0}
+h1.titre-script,.t1{font-size:clamp(46px,8.2vw,88px)}
+h2.titre-script,.t2{font-size:clamp(38px,5.4vw,58px)}
+h3,.t3{font-size:clamp(21px,2.2vw,24px);line-height:1.25}
+.sur-titre{display:block;font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sauge-texte);font-weight:700;line-height:1.4}
+.fond-foret .sur-titre{color:var(--poudre)}
+.chapeau{font-size:clamp(19px,2vw,22px);line-height:1.5}
+.note{font-style:italic;color:var(--encre-douce)}
+.petit{font-size:15.5px;line-height:1.5}
+.fond-foret .note{color:var(--sable)}
+.signature{font-family:var(--script);font-weight:700;color:var(--pivoine);font-size:42px;line-height:1}
+.prix{font-weight:700;font-size:22px;color:var(--encre)}
+.prix small{font-weight:400;font-size:15.5px;color:var(--encre-douce)}
+.texte>*+*{margin-top:1em}
+.texte h2{margin-top:1.8em;font-size:clamp(24px,3vw,30px)}
+.texte h3{margin-top:1.5em}
+.texte ul,.texte ol{padding-left:1.3em}
+.texte li+li{margin-top:.35em}
+
+/* ---------- Boutons ---------- */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 28px;
+  border:0;border-radius:999px;background:var(--pivoine);color:var(--blanc);font-family:var(--serif);font-weight:700;font-size:18px;
+  line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;
+  box-shadow:0 10px 24px -14px rgba(168,78,69,.9);transition:background .15s ease,transform .15s ease}
+.btn:hover{background:var(--pivoine-fonce);color:var(--blanc);transform:translateY(-1px)}
+.btn--foret{background:var(--foret);box-shadow:0 10px 24px -14px rgba(47,74,58,.9)}
+.btn--foret:hover{background:#243A2D}
+.btn--trait{background:transparent;color:var(--encre);box-shadow:none;border:1.5px solid var(--encre);font-weight:400}
+.btn--trait:hover{background:var(--blanc);color:var(--encre)}
+.fond-foret .btn--trait{color:var(--papier);border-color:var(--papier)}
+.fond-foret .btn--trait:hover{background:var(--papier);color:var(--foret)}
+.btn--large{width:100%}
+.btn[aria-disabled="true"],.btn:disabled{background:var(--sable);color:var(--encre-douce);box-shadow:none;cursor:not-allowed;transform:none;font-weight:700}
+.btn .fleche{transition:transform .15s ease}
+.btn:hover .fleche{transform:translateX(3px)}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.centre .boutons{justify-content:center}
+.lien-fleche{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;text-decoration:none;color:var(--foret)}
+.lien-fleche:hover{text-decoration:underline}
+
+/* ---------- Étiquettes ---------- */
+.etiquette{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--papier);color:var(--foret);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;line-height:1.3}
+.etiquette--poudre{background:var(--rose-poudre-clair);color:#8E3F36}
+.etiquette--sauge{background:#E6ECE2;color:var(--foret)}
+.etiquette--miel{background:#F4E9D8;color:#6E4A1C}
+.etiquette--bientot{background:var(--sable);color:var(--encre)}
+
+/* ---------- Cartes ---------- */
+.carte{background:var(--blanc);border:var(--trait);border-radius:var(--r-m);padding:clamp(22px,3vw,30px)}
+.fond-blanc .carte{background:var(--papier);border-color:transparent}
+.carte-produit{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--encre);background:var(--blanc);border:var(--trait);border-radius:var(--r-m);padding:18px 18px 22px;transition:transform .2s ease}
+.carte-produit:hover{color:var(--encre);transform:translateY(-3px)}
+.carte-produit .visuel{background:var(--papier);border-radius:var(--r-s);padding:clamp(18px,4vw,28px);display:flex;justify-content:center}
+.carte-produit .visuel img{width:72%;border-radius:4px;box-shadow:var(--ombre-produit)}
+.carte-produit h3{font-size:21px}
+.carte-produit .bas{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto}
+.image-produit{border-radius:4px;box-shadow:var(--ombre-produit)}
+
+/* ---------- Encadrés ---------- */
+.encadre{border-radius:var(--r-m);padding:20px 22px;background:var(--rose-poudre-clair);border:1.5px solid var(--poudre)}
+.encadre--info{background:var(--blanc);border-color:var(--sable)}
+.encadre--a-remplir{background:repeating-linear-gradient(-45deg,#FBF7F1 0 12px,var(--papier) 12px 24px);border:1.5px dashed var(--miel)}
+.encadre strong:first-child{display:block;margin-bottom:4px}
+
+/* ---------- Formulaires ---------- */
+.champ{display:grid;gap:6px}
+.champ label,.champ legend{font-weight:700;font-size:16.5px}
+.champ .aide{font-size:15px;color:var(--encre-douce);font-style:italic}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font-family:var(--serif);font-size:18px;color:var(--encre);
+  background:var(--blanc);border:1.5px solid #CDBBA9;border-radius:var(--r-s);padding:13px 16px;min-height:52px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#746960}
+input:focus,select:focus,textarea:focus{border-color:var(--foret);outline:3px solid rgba(47,74,58,.25);outline-offset:0}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232B2521' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px;padding-right:44px}
+.compteur{font-size:14.5px;color:var(--encre-douce);text-align:right}
+.compteur.limite{color:var(--pivoine-fonce);font-weight:700}
+.erreur{font-size:15px;color:var(--pivoine-fonce);font-weight:700}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.pastilles{display:flex;flex-wrap:wrap;gap:10px}
+.pastille{position:relative}
+.pastille input{position:absolute;opacity:0;width:1px;height:1px}
+.pastille span{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 10px;border:1.5px solid var(--sable);border-radius:999px;background:var(--blanc);cursor:pointer;font-size:16.5px}
+.pastille span::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.pastille input:checked+span{border-color:var(--encre);box-shadow:0 0 0 1px var(--encre)}
+.pastille input:focus-visible+span{outline:3px solid var(--foret);outline-offset:3px}
+.case{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
+.case input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--foret);flex-shrink:0}
+
+/* Inscription (pied de page, bandeau cadeau) */
+form.optin{display:grid;gap:10px;max-width:470px}
+.optin .ligne{display:grid;gap:10px}
+@media (min-width:480px){.optin .ligne{grid-template-columns:1fr 1fr}}
+.optin input{border-radius:999px;padding:13px 20px}
+.optin .err:empty{display:none}
+.micro{font-size:14.5px;line-height:1.45;color:var(--encre-douce)}
+.fond-foret .micro{color:var(--sable)}
+
+/* ---------- Fleurs (Crocus Paperi) ---------- */
+.fleur{width:var(--t,64px);height:auto;pointer-events:none;user-select:none}
+.fleur--centre{margin-inline:auto}
+
+/* ---------- En-tête ---------- */
+.entete{padding-top:env(safe-area-inset-top);background:var(--papier);border-bottom:1px solid var(--sable)}
+.entete .enveloppe{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marque{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--encre);min-height:44px}
+.marque img{width:auto;height:40px}
+.marque .devise{display:none;font-style:italic;font-size:15px;line-height:1.3;max-width:20ch;color:var(--encre-douce);border-left:1px solid var(--sable);padding-left:14px}
+@media (min-width:1000px){.marque img{height:48px}.marque .devise{display:block}}
+.nav-large{display:none}
+.nav-large ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav-large a,.menu-mobile a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--encre);text-decoration:none;font-size:17.5px}
+.nav-large a:hover,.menu-mobile a:hover{background:var(--blanc);color:var(--encre)}
+.nav-large a[aria-current=page]{color:var(--pivoine-fonce);font-weight:700}
+@media (min-width:860px){.nav-large{display:block}.menu-mobile{display:none}}
+.menu-mobile summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--sable);border-radius:999px;cursor:pointer;font-size:17px;background:var(--blanc)}
+.menu-mobile summary::-webkit-details-marker{display:none}
+.menu-mobile summary .barres{width:16px;height:10px;border-block:2px solid var(--encre);position:relative}
+.menu-mobile summary .barres::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid var(--encre)}
+.menu-mobile[open] summary{background:var(--sable)}
+.menu-mobile ul{list-style:none;margin:0;padding:10px;position:absolute;left:var(--gouttiere);right:var(--gouttiere);top:calc(100% + 8px);z-index:20;background:var(--blanc);border:var(--trait);border-radius:var(--r-m);box-shadow:0 24px 40px -30px rgba(43,37,33,.6)}
+.menu-mobile a{min-height:52px;font-size:19px}
+.menu-mobile a[aria-current=page]{color:var(--pivoine-fonce);font-weight:700}
+.entete{position:relative}
+
+/* ---------- Fil d'Ariane ---------- */
+.ariane{font-size:15px;color:var(--encre-douce);padding-top:18px}
+.ariane ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:2px 8px}
+.ariane li+li::before{content:"›";margin-right:8px;color:var(--sauge-texte)}
+.ariane a{color:var(--encre-douce);display:inline-block;padding-block:10px}
+
+/* ---------- Pied de page ---------- */
+.pied{background:var(--blanc);border-top:1px solid var(--sable);padding:clamp(48px,7vw,80px) 0 calc(36px + env(safe-area-inset-bottom));font-size:16.5px}
+.pied .haut{display:grid;gap:40px}
+@media (min-width:860px){.pied .haut{grid-template-columns:1fr 1.1fr;align-items:start}}
+.pied .logo-pied{width:220px}
+.pied .devise{font-style:italic;color:var(--encre-douce);margin-top:10px;max-width:30ch}
+.pied h2{font-size:22px;margin-bottom:6px}
+.reseaux{display:flex;gap:10px;margin-top:18px}
+.reseaux a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:var(--trait);border-radius:999px;text-decoration:none;color:var(--encre)}
+.reseaux svg{width:20px;height:20px}
+.pied .liens-legaux{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:0 6px;border-top:1px solid var(--sable);padding-top:18px}
+.pied .liens-legaux a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--encre-douce)}
+.pied .credits{margin-top:8px;font-size:14.5px;color:var(--encre-douce);display:flex;flex-wrap:wrap;gap:4px 18px}
+
+/* ---------- FAQ ---------- */
+.questions{display:grid;gap:12px}
+.questions details{background:var(--blanc);border:var(--trait);border-radius:var(--r-m);padding:0 22px}
+.questions summary{cursor:pointer;list-style:none;min-height:56px;padding:16px 46px 16px 0;font-weight:700;display:block;position:relative}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";position:absolute;right:0;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:var(--papier);color:var(--pivoine-fonce);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;transition:transform .2s}
+.questions details[open] summary::after{transform:rotate(45deg)}
+.questions details>div{padding-bottom:20px}
+
+/* ---------- Avis (aucun avis réel pour l'instant) ---------- */
+.avis-a-venir{border:1.5px dashed var(--miel);border-radius:var(--r-m);padding:22px;background:var(--papier)}
+
+/* ---------- Apparition douce ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .apparait{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+  .js .apparait.visible{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ---------- Page de style (interne) ---------- */
+.nuancier{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.nuance{border-radius:var(--r-s);border:var(--trait);overflow:hidden;background:var(--blanc);font-size:14.5px}
+.nuance i{display:block;height:72px;background:var(--c)}
+.nuance div{padding:10px 12px;line-height:1.35}
+.fleurs-demo{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
