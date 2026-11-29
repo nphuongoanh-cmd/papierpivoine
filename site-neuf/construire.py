@@ -313,6 +313,64 @@ def verifier_liens(urls):
                     erreur(page, f"lien cassé vers {lien}")
 
 
+
+# ------------------------------------------------------------------ données produits
+DONNEES = RACINE / "donnees"
+PRODUCTION = "--production" in sys.argv
+
+
+def charger(famille):
+    produits = {}
+    for f in sorted((DONNEES / famille).glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d["slug"] = f.stem
+        d["famille_site"] = famille
+        d["url"] = f"/{famille}/{f.stem}/"
+        produits[f.stem] = d
+    return dict(sorted(produits.items(), key=lambda kv: kv[1].get("ordre", 99)))
+
+
+ATELIER = charger("atelier")
+BIBLIOTHEQUE = charger("bibliotheque")
+PREVUES |= {d["url"] for d in [*ATELIER.values(), *BIBLIOTHEQUE.values()]}
+
+
+def prix(v):
+    return (f"{v:.2f}".replace(".", ",") if v % 1 else str(int(v))) + " €"
+
+
+def carte(cle):
+    famille, slug = cle.split("/")
+    d = (ATELIER if famille == "atelier" else BIBLIOTHEQUE)[slug]
+    img = d["image"]
+    if famille == "atelier":
+        etiq = f'<span class="etiquette etiquette--sauge">{d["format"]} · {d["pages"]} pages</span>'
+        if d["format"] == "A6":
+            etiq = f'<span class="etiquette etiquette--miel">Poche · {d["format"]} · {d["pages"]} pages</span>'
+        bas = f'<span class="prix">{prix(d["prix"])}</span><span class="etiquette etiquette--bientot">Bientôt</span>'
+        titre = f'{d["numero"]} · {d.get("nom_court", d["nom"])}'
+        h = round(480 * d["image_h"] / d["image_l"])
+    else:
+        etiq = f'<span class="etiquette etiquette--poudre">Livre · {d["pages"]} pages</span>'
+        bas = '<span class="note">Sur Amazon</span>'
+        titre = d["nom"]
+        h = 720
+    return f'''<a class="carte-produit" href="{d["url"]}">
+  <div class="visuel"><img src="{img}-480.webp" width="480" height="{h}" alt="{html.escape(d["alt"])}" loading="lazy"></div>
+  {etiq}
+  <h3>{titre}</h3>
+  <p class="petit">{d["accroche"]}</p>
+  <div class="bas">{bas}</div>
+</a>'''
+
+
+def inclusions(corps):
+    corps = re.sub(r"<!--@cartes (.*?)-->", lambda m: "\n".join(carte(c) for c in m.group(1).split()), corps)
+    if PRODUCTION:
+        corps = re.sub(r"<!--brouillon-->.*?<!--/brouillon-->", "", corps, flags=re.S)
+    return corps
+
+
 # ------------------------------------------------------------------ construction
 def lire_page(chemin):
     brut = chemin.read_text(encoding="utf-8")
@@ -339,7 +397,7 @@ def construire():
     for chemin in sorted(PAGES.rglob("*.html")):
         meta, corps = lire_page(chemin)
         url = meta.get("url") or url_de(chemin)
-        rendu = page_complete(meta, typo_html(corps), url)
+        rendu = page_complete(meta, typo_html(inclusions(corps)), url)
         verifier_page(url, meta, rendu)
         dest = SORTIE / (url.strip("/") + "/index.html" if url != "/" else "index.html")
         if url.endswith(".html"):

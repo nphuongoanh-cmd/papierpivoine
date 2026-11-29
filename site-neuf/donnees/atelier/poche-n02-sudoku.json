@@ -1,0 +1,15 @@
+{
+  "ordre": 3,
+  "nom": "Sudoku tout doux, format poche",
+  "nom_court": "Sudoku de poche",
+  "numero": "Poche N° 02",
+  "famille": "Sudoku",
+  "format": "A6",
+  "pages": 32,
+  "prix": 7,
+  "accroche": "24 grilles de poche, du plus facile au plus malin.",
+  "image": "/img/atelier/poche-n02-sudoku/couverture",
+  "image_l": 700, "image_h": 986,
+  "alt": "Couverture du cahier de poche Sudoku tout doux",
+  "personnalisable": false
+}

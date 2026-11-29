@@ -62,7 +62,8 @@ p,li{text-wrap:pretty}
 .grille{display:grid;gap:clamp(18px,3vw,28px)}
 @media (min-width:700px){.grille--2{grid-template-columns:repeat(2,1fr)}.grille--3{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1000px){.grille--4{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:560px) and (max-width:999px){.grille--4{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:360px) and (max-width:999px){.grille--4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:559px){.grille--4{gap:12px}.grille--4 .carte-produit{padding:10px 10px 14px;gap:10px;border-radius:var(--r-s)}.grille--4 .carte-produit .visuel{padding:14px 10px}.grille--4 .carte-produit .visuel img{width:84%}.grille--4 .carte-produit h3{font-size:17px}.grille--4 .carte-produit .petit{display:none}.grille--4 .etiquette{font-size:11px;letter-spacing:.06em;padding:4px 8px}.grille--4 .bas{flex-wrap:wrap}}
 
 /* ---------- Typographie ---------- */
 .titre-script{font-family:var(--script);font-weight:700;color:var(--pivoine);line-height:1.05;letter-spacing:0}
@@ -234,3 +235,38 @@ form.optin{display:grid;gap:10px;max-width:470px}
 .nuance i{display:block;height:72px;background:var(--c)}
 .nuance div{padding:10px 12px;line-height:1.35}
 .fleurs-demo{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+
+/* ---------- Accueil ---------- */
+.accueil-hero{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,104px);overflow:hidden}
+.accueil-hero .enveloppe{display:grid;gap:clamp(36px,5vw,64px);align-items:center}
+@media (min-width:900px){.accueil-hero .enveloppe{grid-template-columns:1.1fr .9fr}}
+.hero-titre{font-size:clamp(42px,6.6vw,76px)}
+.hero-titre span{display:block;color:var(--foret);margin-top:.12em}
+.hero-visuel{position:relative;width:min(100%,480px);margin-inline:auto;aspect-ratio:1/1}
+.hero-visuel img{position:absolute;height:auto}
+.hero-visuel .v3{width:56%;left:22%;top:4%;z-index:2;transform:rotate(-1.5deg)}
+.hero-visuel .v1{width:40%;right:0;top:22%;transform:rotate(8deg)}
+.hero-visuel .v2{width:40%;left:0;top:26%;transform:rotate(-8deg)}
+.familles{align-items:stretch}
+.famille{display:grid;gap:22px;align-content:start;text-decoration:none;color:var(--encre);background:var(--papier);border-radius:var(--r-l);padding:clamp(20px,3vw,32px)}
+.famille:hover{color:var(--encre)}
+.famille:hover .lien-fleche{text-decoration:underline}
+.famille-visuel{background:var(--sable);border-radius:var(--r-m);padding:clamp(24px,4vw,40px);display:flex;justify-content:center;align-items:center;min-height:260px}
+.famille-visuel img{width:min(46%,200px)}
+.famille-visuel.trio img{width:min(30%,150px)}
+.famille-visuel.trio img+img{margin-left:-6%}
+.famille-visuel.trio img:nth-child(1){transform:rotate(-6deg)}
+.famille-visuel.trio img:nth-child(2){transform:translateY(-10px);z-index:1}
+.famille-visuel.trio img:nth-child(3){transform:rotate(6deg)}
+.famille p{max-width:46ch}
+.entete-section{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.trois-points{margin-top:clamp(32px,5vw,48px)}
+.bandeau-cadeau{border-radius:var(--r-l);padding:clamp(26px,5vw,60px);display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media (min-width:860px){.bandeau-cadeau{grid-template-columns:.7fr 1.3fr}}
+.cadeau-visuel img{width:min(62%,260px);margin-inline:auto;transform:rotate(-3deg)}
+.cadeau-titre{color:var(--papier);font-size:clamp(40px,5.4vw,58px)}
+.carte-form{background:var(--papier);color:var(--encre);border-radius:var(--r-m);padding:clamp(18px,3vw,26px);margin-top:8px}
+.carte-form .micro{color:var(--encre-douce)}
+.qui-je-suis{display:grid;gap:clamp(24px,4vw,56px);align-items:center;max-width:960px}
+@media (min-width:760px){.qui-je-suis{grid-template-columns:200px 1fr}}
+.qui-je-suis .symbole{width:clamp(130px,20vw,200px)}
