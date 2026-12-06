@@ -33,6 +33,11 @@ ACTIF = True
 ICI = Path(__file__).resolve().parent.parent / "ajouts" / "nouveau-look"
 POLICES = ICI / "polices"
 CSS_URL = "/assets/nl/nouveau-look.css"
+import json as _json
+try:
+    DESSINS = set(_json.loads((Path(__file__).resolve().parent.parent / "ajouts/nouveau-look/remplacements/dessins.json").read_text()))
+except Exception:
+    DESSINS = set()
 
 # Ancienne couleur → couleur de la charte. Insensible à la casse.
 PALETTE = {
@@ -162,7 +167,7 @@ def traiter_css(texte):
 
 def poser_logos(texte, chemin):
     """The visual system's logo (Dec 6): horizontal in headers, stacked in footers; cream on dark pages."""
-    c = "creme" if any(chemin.startswith(x) for x in SOMBRES) else "couleur"
+    c = "creme"   # every header and footer is dark since Dec 6, 14:32 (coloured sections)
     marque = '<span class="nl-marque">Papier Pivoine</span>'
     def pied(m):
         return m.group(0).replace(marque, f'<img class="nl-logo nl-logo-pied" src="/assets/nl/logo-empile-{c}.png" alt="Papier Pivoine" width="190" height="94">')
@@ -183,6 +188,16 @@ def traiter_html(texte, chemin=""):
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
     texte = re.sub(r"(>\s*)Papier[ \u00a0\u202f]Pivoine(\s*</(?:a|span|b|strong|div|p)>)",
                    r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
+    # her one-colour drawings: tagged so they can turn cream on the coloured sections
+    if DESSINS:
+        def _tag(m):
+            tag = m.group(0); src = re.search(r'src="([^"]+)"', tag)
+            if not src: return tag
+            chemin = "/" + re.sub(r"^(?:\.\./|\./|/)+", "", src.group(1).split("?")[0])
+            if chemin not in DESSINS: return tag
+            if 'class="' in tag: return tag.replace('class="', 'class="nl-dessin ', 1)
+            return tag.replace("<img", '<img class="nl-dessin"', 1)
+        texte = re.sub(r"<img\b[^>]*>", _tag, texte)
     # a Script accent followed by a word needs a little extra space (its overhang eats the space);
     # before punctuation (« Camélia. ») it doesn't
     def _gap(m):
