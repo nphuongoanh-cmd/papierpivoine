@@ -183,6 +183,19 @@ def traiter_html(texte, chemin=""):
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
     texte = re.sub(r"(>\s*)Papier[ \u00a0\u202f]Pivoine(\s*</(?:a|span|b|strong|div|p)>)",
                    r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
+    # a Script accent followed by a word needs a little extra space (its overhang eats the space);
+    # before punctuation (« Camélia. ») it doesn't
+    def _gap(m):
+        return re.sub(r'(</mark>|</em>|</i>|<span class=["\']hl["\']>[^<]*</span>)(\s+)(?=[A-Za-zÀ-ÿ])',
+                      r'\1<span class="nl-gap"></span>\2', m.group(0))
+    texte = re.sub(r"<h[12]\b.*?</h[12]>", _gap, texte, flags=re.DOTALL)
+    # a small sprig above each section label that opens an H2 (her illustration sets, Dec 6, 14:16);
+    # the sprig sits inside the label, so it follows the label's own alignment
+    texte = re.sub(r'(<(p|div|span) class="(?:eyebrow|kick)(?: [^"]*)?"[^>]*>)(?=[^<]*</\2>\s*<h2)',
+                   r'\1<span class="nl-brin" aria-hidden="true"></span><br>', texte)
+    # December: the Christmas sprig and the bow, until Wed Jan 6, 2027 (switches by itself)
+    if "nl-noel" not in texte and "</head>" in texte:
+        texte = texte.replace("</head>", '<script>if(Date.now()<Date.parse("2027-01-07"))document.documentElement.classList.add("nl-noel")</script></head>', 1)
     # signup forms: « Ton prénom » as the first-name example, never the persona (Camélia, Dec 6, 13:58)
     texte = texte.replace('placeholder="Clémence"', 'placeholder="Ton prénom"')
     # the book title in Script is never in capitals: « Et si… ? », not « ET SI… ? » (Camélia, Dec 6, 13:34)

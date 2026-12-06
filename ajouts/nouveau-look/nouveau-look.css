@@ -105,7 +105,8 @@ footer.site{background:#E9DCCF!important}
 
 /* ---- full-site review (Dec 6, 13:40) ---- */
 /* a script accent followed by a word: the script's overhang ate the space (« MentalLéger », « dimanchedu ») */
-.hero h1 .hl,h1 .hl,h1 mark,h1 em,h1 i,h2 .hl,h2 mark{padding-right:.2em!important}
+.hero h1 .hl,h1 .hl,h1 mark,h1 em,h1 i,h2 .hl,h2 mark,h2 em,h3 em{padding-right:.03em!important}
+.nl-gap{display:inline-block;width:.16em}
 /* the book shelf: the hidden Bao left an empty gap on the right, so the books sat off-centre */
 .sb-bao,img[src*="bao-endormi-carnet"]{display:none!important}
 .sb-row{justify-content:center!important;padding:0 3%!important}
@@ -117,3 +118,20 @@ footer.site{background:#E9DCCF!important}
 /* footer of the book pages: same sand as the other footers, social icons grouped */
 .site-foot{background:#E9DCCF!important}
 .site-foot .fsocial{justify-content:flex-start!important;gap:12px!important}
+
+/* ---- her illustration sets (Camélia, Dec 6, 14:16) ----
+   a small sprig above every section label (80 Sweet Little Illustrations, 22), deep peony on paper, cream on dark bands;
+   in December a pine sprig (Christmassy Watercolour, 33) in forest, and a bow on the newsletter box */
+.nl-brin{display:inline-block;width:76px;height:24px;margin:0 0 6px;background:url(/assets/nl/brin-pivoine.png) center/contain no-repeat;vertical-align:middle}
+.band-pink .nl-brin{display:none}
+div.top .nl-brin,.night .nl-brin,.play .nl-brin{background-image:url(/assets/nl/brin-creme.png)}
+html.nl-noel .nl-brin{background-image:url(/assets/nl/brin-noel.png);height:28px}
+html.nl-noel .band-pink .nl-brin,html.nl-noel div.top .nl-brin,html.nl-noel .night .nl-brin,html.nl-noel .play .nl-brin{background-image:url(/assets/nl/brin-noel-creme.png)}
+html.nl-noel .nl{position:relative}
+html.nl-noel .nl::before{content:"";position:absolute;left:50%;top:-26px;width:104px;height:50px;transform:translateX(-50%);background:url(/assets/nl/noeud-noel.png) center/contain no-repeat;pointer-events:none}
+/* the one divider in the blog (Sweet Illustrated Doodles, 21) */
+main hr{border:0;height:30px;margin:2.2em auto;background:url(/assets/nl/brin-separateur.png) center/auto 26px no-repeat}
+/* the signup pop-up had its own copies of Fraunces, Caveat and Nunito Sans (found Dec 6): Atelier Fleur like the rest */
+#ppl-box{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important}
+#ppl-title,#ppl-done .ppl-done-title{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:400!important}
+#ppl-btn{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:700!important;font-size:20px!important;background:#C8645A!important}
