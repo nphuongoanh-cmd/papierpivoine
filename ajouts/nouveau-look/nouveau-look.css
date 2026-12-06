@@ -28,7 +28,7 @@ mark,.hl,.hero h1 .hl{background:none!important;color:#C8645A!important;font-sty
 .hand,.aside{font-style:italic;font-weight:400!important}
 
 /* links: forest, peony underline (AA on paper) */
-main a:not(.btn):not([class*=btn]):not([class*=card]):not([class*=cta]){color:#2F4A3A;text-decoration-color:#C8645A}
+main p a:not([class]),main li a:not([class]),main blockquote a:not([class]){color:#2F4A3A;text-decoration-color:#C8645A}
 
 /* buttons: deep peony pill, Bold, text large enough for AA large-text */
 .btn,a.btn,button.btn{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:700!important;font-style:normal!important;
@@ -40,9 +40,12 @@ main a:not(.btn):not([class*=btn]):not([class*=card]):not([class*=cta]){color:#2
 .nav a.cta{background:#C8645A!important;color:#F5EFE6!important}
 
 /* header and the wordmark */
-.top{background:rgba(245,239,230,.95)!important;border-bottom:1px solid #E9DCCF!important}
+header.top{background:rgba(245,239,230,.95)!important;border-bottom:1px solid #E9DCCF!important}
 .brand b,.brand strong{font-weight:400!important;font-size:24px!important;letter-spacing:0}
 .nl-pivoine{font-style:italic;color:#C8645A}
+.nav a[aria-current=page],.nav a:hover{color:#2B2521!important;text-decoration:underline!important;text-decoration-color:#C8645A!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
+.ftag{color:#8F4038!important}
+.aside,.hand{font-size:max(24px,1em)!important}
 .brand img,.logo img{border:0!important;border-radius:50%}
 /* the wordmark stands alone: no flower next to it (charte 0.4) */
 .fbrand img,.fpv{display:none!important}
@@ -68,3 +71,21 @@ h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{
 h1{line-height:1.15!important}
 .brand .nl-marque{font-size:30px;line-height:1}
 .fbrand .nl-marque{font-size:32px}
+
+/* footer links and small pills: legible, AA */
+.fcol a{font-size:17px!important}
+.pill{background:#8F4038!important;color:#FFFFFF!important}
+
+/* coloured sections (ET SI raspberry, Mon cocon d'hiver navy): the script headings and accents in cream */
+div.top h1,div.top h1 *,.night h1,.night h1 *,.play h2 em,.play h2 *,div.top .nl-marque,.night .nl-marque,.topbar .nl-marque{color:#F5EFE6!important}
+.play .eyebrow{color:#F5EFE6!important}
+/* buy buttons with white text: bold, so the text counts as large (AA 3:1) */
+a.cta,a.cta *{font-weight:700!important}
+.moods span b{color:#8F4038!important}
+
+/* no flower beside the name, in any footer (charte 0.4) */
+footer .nl-marque ~ svg,footer span:has(> .nl-marque) + svg,footer span:has(> .nl-marque) + img{display:none!important}
+/* the price: a space between « 67 € » and « une seule fois » */
+.amount small{margin-left:.35em!important}
+/* the script's swashes need a little air before the next word */
+mark,.hl,h2 em,h3 em{padding-right:.14em!important;padding-left:.04em!important}

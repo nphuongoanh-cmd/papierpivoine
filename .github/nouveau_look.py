@@ -54,6 +54,8 @@ PALETTE = {
     "#FBEDEA": "#F3E6E1",   # teinte de section rose
     "#F7F0DE": "#EFE5D9",   # teinte de section sable
     "#AFC2D8": "#E9DCCF",   # bleu → sable
+    "#BF5548": "#8F4038",   # pivoine des petits textes → pivoine sombre (AA sur papier et poudre)
+    "#6B6953": "#5E544D",   # gris olive → gris encre (AA)
 }
 RGBA = [(r"rgba\(\s*226\s*,\s*109\s*,\s*95", "rgba(200,100,90")]
 
@@ -123,8 +125,38 @@ def _data_svg(m):
     return "data:image/svg+xml;base64," + base64.b64encode(recolorer(svg).encode("utf-8")).decode("ascii")
 
 
+def _taille(px):
+    """Atelier Fleur is narrow: small sizes go up so every text stays legible (Camélia, Dec 6)."""
+    if px < 11:
+        return px
+    if px <= 18:
+        return max(16.0, px * 1.2)
+    if px < 30:
+        return px * 1.12
+    return px
+
+
+def _px(m):
+    return f"{_taille(float(m.group(1))):.4g}px"
+
+
+def _rem(m):
+    return f"{_taille(float(m.group(1)) * 16):.4g}px"
+
+
+def agrandir(texte):
+    def decl(m):
+        val = re.sub(r"(\d+(?:\.\d+)?)px", _px, m.group(2))
+        val = re.sub(r"(?<![\d.])(\d*\.?\d+)rem", _rem, val)
+        return m.group(1) + val
+    texte = re.sub(r"(font-size\s*:\s*)([^;}\"']+)", decl, texte, flags=re.IGNORECASE)
+    # the font shorthand: « font:800 12px/1.3 … » (only its size, the first px value)
+    return re.sub(r"(font\s*:\s*(?:[a-z]+\s+)*\d*\s*)(\d+(?:\.\d+)?)px",
+                  lambda m: m.group(1) + f"{_taille(float(m.group(2))):.4g}px", texte, flags=re.IGNORECASE)
+
+
 def traiter_css(texte):
-    return recolorer(FONT_FACE.sub("", texte))
+    return agrandir(recolorer(FONT_FACE.sub("", texte)))
 
 
 def traiter_html(texte):
@@ -132,11 +164,13 @@ def traiter_html(texte):
     texte = re.sub(r"(<style[^>]*>)(.*?)(</style>)",
                    lambda m: m.group(1) + traiter_css(m.group(2)) + m.group(3),
                    texte, flags=re.DOTALL | re.IGNORECASE)
-    texte = re.sub(r'style="([^"]*)"', lambda m: 'style="' + recolorer(m.group(1)) + '"', texte)
+    texte = re.sub(r'style="([^"]*)"', lambda m: 'style="' + agrandir(recolorer(m.group(1))) + '"', texte)
     texte = re.sub(r"(<svg\b.*?</svg>)", lambda m: recolorer(m.group(1)), texte, flags=re.DOTALL)
     texte = re.sub(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", _data_svg, texte)
+    # the kit's 7-petal peony drawn inline (signatures, footers): removed, no doodles (charte 0.5)
+    texte = re.sub(r"<svg\b(?:(?!</svg>|<symbol).)*?(?:M62\.7,49\.8|href=\"#peony\")(?:(?!</svg>|<symbol).)*</svg>", "", texte, flags=re.DOTALL)
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
-    texte = re.sub(r"(>\s*)Papier Pivoine(\s*</(?:a|span|b|strong)>)",
+    texte = re.sub(r"(>\s*)Papier[ \u00a0\u202f]Pivoine(\s*</(?:a|span|b|strong|div|p)>)",
                    r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
     # « Camélia » in a heading: Script Bold in deep peony (Camélia, Dec 6)
     texte = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
