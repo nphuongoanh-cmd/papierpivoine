@@ -13,7 +13,7 @@
   --pink:#F1E3DD; --blue:#E9DCCF;
 }
 
-html body{font-family:"Atelier Fleur","EB Garamond",Georgia,serif;font-size:19px;line-height:1.6;color:#2B2521;
+html body{font-family:"Atelier Fleur","EB Garamond",Georgia,serif;font-size:20px;line-height:1.6;color:#2B2521;letter-spacing:.005em;
   font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-weight:400!important;letter-spacing:0!important;font-variation-settings:normal!important}
 h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{color:#C8645A}
@@ -55,3 +55,6 @@ main a:not(.btn):not([class*=btn]):not([class*=card]):not([class*=cta]){color:#2
 /* small labels in a pill: ink text on powder (peony is for large text only) */
 .badge{color:#2B2521!important;background:#EAD3CC!important;font-weight:400!important}
 #ppl-kick{color:#2B2521!important}
+
+/* Atelier Fleur is narrow: the smallest notes stay readable */
+.small,.fsmall,.fine,.says-note,.hero-ctas p,small{font-size:max(15px,.8em)!important}

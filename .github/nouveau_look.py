@@ -18,9 +18,9 @@ Ce que fait ce module, sur chaque page HTML et chaque feuille CSS de _site/ :
      rien (ajouts/nouveau-look/remplacements/, mêmes chemins que dans assets/) ;
   6. remplace le favicon par le « P » dans son disque pivoine.
 
-Atelier Fleur : la licence bureau (desktop) achetée le 24 novembre ne couvre pas le web.
-Ses fichiers ne sont jamais déposés ici sans la licence Webfont pour papierpivoine.fr.
-Une fois la licence achetée : déposer dans ajouts/nouveau-look/polices/ les fichiers
+Atelier Fleur : depuis le 6 décembre 2026, les fichiers webfont (fournis par Camélia avec sa
+licence web) sont dans ajouts/nouveau-look/polices/. Jamais les .otf de la licence bureau.
+Pour une mise à jour de la police : déposer dans ajouts/nouveau-look/polices/ les fichiers
 atelier-fleur-regular.woff2, -italic.woff2, -bold.woff2, -bold-italic.woff2 (noms exacts),
 publier, et la police change toute seule.
 """
@@ -92,6 +92,11 @@ def font_faces():
         face(fam, "normal", "700 1000", "bold")
         face(fam, "italic", "100 600", "italic")
         face(fam, "italic", "700 1000", "bold-italic")
+    # Script: one giant word or one short aside (charte 0.1); only when its files are here
+    for w, f in (("100 600", "script-regular"), ("700 1000", "script-bold")):
+        if (POLICES / f"atelier-fleur-{f}.woff2").exists():
+            faces.append(f"@font-face{{font-family:'Atelier Fleur Script';font-style:normal;font-weight:{w};"
+                         f"font-display:swap;src:url('/assets/nl/polices/atelier-fleur-{f}.woff2') format('woff2')}}")
     # headlines: Regular whatever weight the page asks for (charte 0.1)
     face("Fraunces", "normal", "1 1000", "regular")
     face("Fraunces", "italic", "1 1000", "italic")
