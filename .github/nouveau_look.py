@@ -183,6 +183,11 @@ def traiter_html(texte, chemin=""):
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
     texte = re.sub(r"(>\s*)Papier[ \u00a0\u202f]Pivoine(\s*</(?:a|span|b|strong|div|p)>)",
                    r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
+    # the book title in Script is never in capitals: « Et si… ? », not « ET SI… ? » (Camélia, Dec 6, 13:34)
+    def _titre_script(m):
+        return re.sub(r"(<(?:i|em|mark)\b[^>]*>|<span class=[\"']hl[\"'][^>]*>)(\s*)ET([ \u00a0])SI", r"\1\2Et\3si", m.group(0))
+    texte = re.sub(r"<h[1-3]\b.*?</h[1-3]>", _titre_script, texte, flags=re.DOTALL)
+    texte = re.sub(r"<(mark|span class=[\"']hl[\"'])[^>]*>\s*ET[ \u00a0]SI", lambda m: m.group(0)[:-5] + m.group(0)[-5:].replace("ET", "Et").replace("SI", "si"), texte)
     # « Camélia » in a heading: Script Bold in deep peony (Camélia, Dec 6)
     texte = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
                    lambda m: m.group(1) + re.sub(r"(?<![\w>])Camélia(?![\w<])", '<span class="nl-script">Camélia</span>', m.group(2)) + m.group(3),
