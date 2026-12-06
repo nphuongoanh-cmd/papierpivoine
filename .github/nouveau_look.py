@@ -183,6 +183,8 @@ def traiter_html(texte, chemin=""):
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
     texte = re.sub(r"(>\s*)Papier[ \u00a0\u202f]Pivoine(\s*</(?:a|span|b|strong|div|p)>)",
                    r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
+    # signup forms: « Ton prénom » as the first-name example, never the persona (Camélia, Dec 6, 13:58)
+    texte = texte.replace('placeholder="Clémence"', 'placeholder="Ton prénom"')
     # the book title in Script is never in capitals: « Et si… ? », not « ET SI… ? » (Camélia, Dec 6, 13:34)
     def _titre_script(m):
         return re.sub(r"(<(?:i|em|mark)\b[^>]*>|<span class=[\"']hl[\"'][^>]*>)(\s*)ET([ \u00a0])SI", r"\1\2Et\3si", m.group(0))
