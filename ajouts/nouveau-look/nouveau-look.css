@@ -102,3 +102,18 @@ mark,.hl,h2 em,h3 em{padding-right:.14em!important;padding-left:.04em!important}
 .band-pink .btn.ghost{background:transparent!important;color:#F5EFE6!important;border:1.5px solid #F5EFE6!important}
 footer.site{background:#E9DCCF!important}
 .cta .title{margin-right:.3em}
+
+/* ---- full-site review (Dec 6, 13:40) ---- */
+/* a script accent followed by a word: the script's overhang ate the space (« MentalLéger », « dimanchedu ») */
+.hero h1 .hl,h1 .hl,h1 mark,h1 em,h1 i,h2 .hl,h2 mark{padding-right:.2em!important}
+/* the book shelf: the hidden Bao left an empty gap on the right, so the books sat off-centre */
+.sb-bao,img[src*="bao-endormi-carnet"]{display:none!important}
+.sb-row{justify-content:center!important;padding:0 3%!important}
+.sb-caps .sbc{width:30%}
+/* forest band: one grain tile over the whole band, no visible seam */
+.band-pink{background-size:auto!important;background-repeat:repeat!important}
+/* price: « une seule fois » small next to the big 67 € */
+.amount small{font-size:22px!important;white-space:nowrap}
+/* footer of the book pages: same sand as the other footers, social icons grouped */
+.site-foot{background:#E9DCCF!important}
+.site-foot .fsocial{justify-content:flex-start!important;gap:12px!important}
