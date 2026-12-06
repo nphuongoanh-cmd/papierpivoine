@@ -62,22 +62,25 @@ header.top{background:rgba(245,239,230,.95)!important;border-bottom:1px solid #E
 /* Atelier Fleur is narrow: the smallest notes stay readable */
 .small,.fsmall,.fine,.says-note,.hero-ctas p,small{font-size:max(15px,.8em)!important}
 
-/* Camélia, Dec 6: « Papier Pivoine », « Camélia », the H1 headings and the accents
-   in Atelier Fleur Script Bold, deep peony (large text only: 3.4 : 1 on paper) */
-h1,h1 *,.nl-marque,.nl-script,mark,.hl,.hero h1 .hl,
-h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{
+/* Visual system (Camélia, Dec 6, 13:20): the logo is an image; headings in Atelier Fleur Regular, ink;
+   Script Bold in deep peony for one or two words only (the accents, « Camélia »), never a whole sentence */
+h1,h2,h3{font-family:"Atelier Fleur",Georgia,serif!important;font-weight:400!important;color:#2B2521}
+.nl-script,mark,.hl,.hero h1 .hl,h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{
   font-family:"Atelier Fleur Script","Atelier Fleur",Georgia,serif!important;font-weight:700!important;
   font-style:normal!important;color:#C8645A!important;letter-spacing:0!important}
-h1{line-height:1.15!important}
-.brand .nl-marque{font-size:30px;line-height:1}
-.fbrand .nl-marque{font-size:32px}
+h1{line-height:1.12!important}
+img.nl-logo{display:block!important;height:auto!important;width:210px!important;max-width:52vw!important;border-radius:0!important;border:0!important;box-shadow:none!important;flex:none}
+img.nl-logo.nl-logo-pied{width:190px!important}
+.brand img:not(.nl-logo),.logo img:not(.nl-logo),.fbrand img:not(.nl-logo),.name svg{display:none!important}
+.brand,.logo{gap:0!important}
+@media (max-width:700px){img.nl-logo{width:170px!important}}
 
 /* footer links and small pills: legible, AA */
 .fcol a{font-size:17px!important}
 .pill{background:#8F4038!important;color:#FFFFFF!important}
 
 /* coloured sections (ET SI raspberry, Mon cocon d'hiver navy): the script headings and accents in cream */
-div.top h1,div.top h1 *,.night h1,.night h1 *,.play h2 em,.play h2 *,div.top .nl-marque,.night .nl-marque,.topbar .nl-marque{color:#F5EFE6!important}
+div.top h1,div.top h1 *,.night h1,.night h1 *,.play h2,.play h2 *{color:#F5EFE6!important}
 .play .eyebrow{color:#F5EFE6!important}
 /* buy buttons with white text: bold, so the text counts as large (AA 3:1) */
 a.cta,a.cta *{font-weight:700!important}
@@ -89,3 +92,13 @@ footer .nl-marque ~ svg,footer span:has(> .nl-marque) + svg,footer span:has(> .n
 .amount small{margin-left:.35em!important}
 /* the script's swashes need a little air before the next word */
 mark,.hl,h2 em,h3 em{padding-right:.14em!important;padding-left:.04em!important}
+
+/* the palette in full (visual system): a forest band with fine grain and a cream drawing,
+   rose-clair and sand bands, the footer on sand; sauge and miel live in the drawings */
+.band-pink{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important;background-size:600px!important;color:#F5EFE6!important}
+.band-pink :is(h1,h2,h3,p,li,.eyebrow,.pp-eyebrow,.kick){color:#F5EFE6!important}
+.band-pink img{filter:brightness(0) invert(.96)}
+.band-pink .btn,.band-pink a.btn{background:#F5EFE6!important;color:#2F4A3A!important;border-color:#F5EFE6!important}
+.band-pink .btn.ghost{background:transparent!important;color:#F5EFE6!important;border:1.5px solid #F5EFE6!important}
+footer.site{background:#E9DCCF!important}
+.cta .title{margin-right:.3em}

@@ -48,10 +48,10 @@ PALETTE = {
     "#F2C66D": "#E9DCCF",   # moutarde → sable
     "#EDBB85": "#E9DCCF",   # abricot → sable
     "#DDA9A0": "#EAD3CC",   # rose poudré → poudre
-    "#F8E4DD": "#F1E3DD",   # rose clair
+    "#F8E4DD": "#F3E4DF",   # rose clair
     "#F7D9D3": "#EAD3CC",
     "#F6DCD4": "#EAD3CC",
-    "#FBEDEA": "#F3E6E1",   # teinte de section rose
+    "#FBEDEA": "#F3E4DF",   # teinte de section rose → rose clair
     "#F7F0DE": "#EFE5D9",   # teinte de section sable
     "#AFC2D8": "#E9DCCF",   # bleu → sable
     "#BF5548": "#8F4038",   # pivoine des petits textes → pivoine sombre (AA sur papier et poudre)
@@ -65,10 +65,11 @@ FONT_FACE = re.compile(
 GOOGLE = re.compile(r'<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', re.IGNORECASE)
 
 FAVICONS = {
-    "favicon.png": "p-disque-512.png",
-    "favicon-48.png": "p-disque-48.png",
-    "apple-touch-icon.png": "apple-touch-icon-p-180.png",
+    "favicon.png": "android-512.png",
+    "favicon-48.png": "android-192.png",
+    "apple-touch-icon.png": "apple-touch-icon-180.png",
 }
+SOMBRES = ("et-si/", "mon-cocon-d-hiver/")   # pages whose header and footer sit on a dark colour
 
 
 def _src(style):
@@ -159,7 +160,17 @@ def traiter_css(texte):
     return agrandir(recolorer(FONT_FACE.sub("", texte)))
 
 
-def traiter_html(texte):
+def poser_logos(texte, chemin):
+    """The visual system's logo (Dec 6): horizontal in headers, stacked in footers; cream on dark pages."""
+    c = "creme" if any(chemin.startswith(x) for x in SOMBRES) else "couleur"
+    marque = '<span class="nl-marque">Papier Pivoine</span>'
+    def pied(m):
+        return m.group(0).replace(marque, f'<img class="nl-logo nl-logo-pied" src="/assets/nl/logo-empile-{c}.png" alt="Papier Pivoine" width="190" height="94">')
+    texte = re.sub(r"<footer\b.*?</footer>", pied, texte, flags=re.DOTALL)
+    return texte.replace(marque, f'<img class="nl-logo" src="/assets/nl/logo-horizontal-{c}.png" alt="Papier Pivoine" width="210" height="47">')
+
+
+def traiter_html(texte, chemin=""):
     texte = GOOGLE.sub("", texte)
     texte = re.sub(r"(<style[^>]*>)(.*?)(</style>)",
                    lambda m: m.group(1) + traiter_css(m.group(2)) + m.group(3),
@@ -176,6 +187,7 @@ def traiter_html(texte):
     texte = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
                    lambda m: m.group(1) + re.sub(r"(?<![\w>])Camélia(?![\w<])", '<span class="nl-script">Camélia</span>', m.group(2)) + m.group(3),
                    texte, flags=re.DOTALL)
+    texte = poser_logos(texte, chemin)
     if CSS_URL not in texte and "</head>" in texte:
         texte = texte.replace("</head>", f'<link rel="stylesheet" href="{CSS_URL}">\n</head>', 1)
     return texte
@@ -205,10 +217,10 @@ def appliquer(sortie, pages, erreurs):
     for nom, mq in FAVICONS.items():
         if (sortie / "assets" / nom).exists():
             shutil.copy2(ICI / "marques" / mq, sortie / "assets" / nom)
-    svg = sortie / "assets" / "favicon.svg"
-    if svg.exists():
-        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-                       '<image href="/assets/nl/p-disque-180.png" width="64" height="64"/></svg>')
+    for nom in ("favicon.svg", "favicon.ico"):
+        if (ICI / "marques" / nom).exists():
+            shutil.copy2(ICI / "marques" / nom, sortie / "assets" / nom)
+            shutil.copy2(ICI / "marques" / nom, sortie / nom)
 
     for css_file in sortie.rglob("*.css"):
         if css_file.parent == cible:
@@ -217,7 +229,7 @@ def appliquer(sortie, pages, erreurs):
     faites = []
     for page in pages:
         t = page.read_text(encoding="utf-8")
-        nt = traiter_html(t)
+        nt = traiter_html(t, str(page.relative_to(sortie)))
         if nt != t:
             page.write_text(nt, encoding="utf-8"); faites.append(page)
     if not (cible / "polices" / "eb-garamond-latin-400-normal.woff2").exists():
