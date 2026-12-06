@@ -137,7 +137,11 @@ def traiter_html(texte):
     texte = re.sub(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", _data_svg, texte)
     # the wordmark in live text: « Papier Pivoine » with « Pivoine » in italic
     texte = re.sub(r"(>\s*)Papier Pivoine(\s*</(?:a|span|b|strong)>)",
-                   r'\1Papier <span class="nl-pivoine">Pivoine</span>\2', texte)
+                   r'\1<span class="nl-marque">Papier Pivoine</span>\2', texte)
+    # « Camélia » in a heading: Script Bold in deep peony (Camélia, Dec 6)
+    texte = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
+                   lambda m: m.group(1) + re.sub(r"(?<![\w>])Camélia(?![\w<])", '<span class="nl-script">Camélia</span>', m.group(2)) + m.group(3),
+                   texte, flags=re.DOTALL)
     if CSS_URL not in texte and "</head>" in texte:
         texte = texte.replace("</head>", f'<link rel="stylesheet" href="{CSS_URL}">\n</head>', 1)
     return texte

@@ -58,3 +58,13 @@ main a:not(.btn):not([class*=btn]):not([class*=card]):not([class*=cta]){color:#2
 
 /* Atelier Fleur is narrow: the smallest notes stay readable */
 .small,.fsmall,.fine,.says-note,.hero-ctas p,small{font-size:max(15px,.8em)!important}
+
+/* Camélia, Dec 6: « Papier Pivoine », « Camélia », the H1 headings and the accents
+   in Atelier Fleur Script Bold, deep peony (large text only: 3.4 : 1 on paper) */
+h1,h1 *,.nl-marque,.nl-script,mark,.hl,.hero h1 .hl,
+h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{
+  font-family:"Atelier Fleur Script","Atelier Fleur",Georgia,serif!important;font-weight:700!important;
+  font-style:normal!important;color:#C8645A!important;letter-spacing:0!important}
+h1{line-height:1.15!important}
+.brand .nl-marque{font-size:30px;line-height:1}
+.fbrand .nl-marque{font-size:32px}
