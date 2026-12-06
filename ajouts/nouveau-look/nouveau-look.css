@@ -1,0 +1,57 @@
+/* Papier Pivoine · nouveau look (décembre 2026)
+   Ajouté à chaque page par .github/nouveau_look.py, APRÈS les styles de la page.
+   Police : Atelier Fleur si ses fichiers webfont sont dans ajouts/nouveau-look/polices/
+   (licence Webfont MyFonts pour papierpivoine.fr), sinon EB Garamond (licence libre OFL).
+   Couleurs : CHARTE_GRAPHIQUE section 0.2. Les @font-face sont écrits par le script. */
+
+:root{
+  --nl-encre:#2B2521; --nl-pivoine:#C8645A; --nl-foret:#2F4A3A;
+  --nl-papier:#F5EFE6; --nl-sable:#E9DCCF; --nl-poudre:#EAD3CC;
+  /* the site's own variables, re-pointed */
+  --paper:#F5EFE6; --paper2:#EFE5D9; --ink:#2B2521; --line:#2B2521; --muted:#5E544D;
+  --peony:#C8645A; --peony-dk:#A9524A; --sage:#E9DCCF; --sand:#E9DCCF; --dusty:#EAD3CC;
+  --pink:#F1E3DD; --blue:#E9DCCF;
+}
+
+html body{font-family:"Atelier Fleur","EB Garamond",Georgia,serif;font-size:19px;line-height:1.6;color:#2B2521;
+  font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:400!important;letter-spacing:0!important;font-variation-settings:normal!important}
+h1 em,h2 em,h3 em,h1 i,h2 i,h3 i{color:#C8645A}
+
+/* the mustard highlighter becomes the one italic word */
+mark,.hl,.hero h1 .hl{background:none!important;color:#C8645A!important;font-style:italic;padding:0!important}
+
+/* small labels: spaced small capitals */
+.eyebrow,.pp-eyebrow,.kick{letter-spacing:.16em!important;font-weight:400!important}
+
+/* the handwritten voice becomes the italic aside */
+.hand,.aside{font-style:italic;font-weight:400!important}
+
+/* links: forest, peony underline (AA on paper) */
+main a:not(.btn):not([class*=btn]):not([class*=card]):not([class*=cta]){color:#2F4A3A;text-decoration-color:#C8645A}
+
+/* buttons: deep peony pill, Bold, text large enough for AA large-text */
+.btn,a.btn,button.btn{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:700!important;font-style:normal!important;
+  font-size:19px!important;letter-spacing:.01em;background:#C8645A!important;border-color:#C8645A!important;color:#F5EFE6!important;
+  box-shadow:none!important;transform:none!important;rotate:0deg!important}
+.btn:hover{background:#2F4A3A!important;border-color:#2F4A3A!important}
+.btn.ghost{background:transparent!important;color:#2B2521!important;border:1.5px solid #2B2521!important}
+.btn.ghost:hover{background:#E9DCCF!important;color:#2B2521!important}
+.nav a.cta{background:#C8645A!important;color:#F5EFE6!important}
+
+/* header and the wordmark */
+.top{background:rgba(245,239,230,.95)!important;border-bottom:1px solid #E9DCCF!important}
+.brand b,.brand strong{font-weight:400!important;font-size:24px!important;letter-spacing:0}
+.nl-pivoine{font-style:italic;color:#C8645A}
+.brand img,.logo img{border:0!important;border-radius:50%}
+/* the wordmark stands alone: no flower next to it (charte 0.4) */
+.fbrand img,.fpv{display:none!important}
+.fbrand span{font-size:26px}
+.brand small{font-style:italic;font-weight:400!important}
+
+/* cards: flat paper, fine line */
+.card,.mcard,.step3,.pillar{box-shadow:none!important}
+
+/* small labels in a pill: ink text on powder (peony is for large text only) */
+.badge{color:#2B2521!important;background:#EAD3CC!important;font-weight:400!important}
+#ppl-kick{color:#2B2521!important}

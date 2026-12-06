@@ -37,6 +37,11 @@ sont construits par .github/blog.py : pages des articles, liste, thèmes, flux
 RSS, sitemap. Dès qu'un article est en ligne, « Blog » est ajouté après
 « À propos » dans le menu et le pied de page de chaque page.
 
+── Ajout permanent : le nouveau look (depuis le 2026-12-06) ──────────────────
+Police, couleurs, marques et illustrations de la charte du 24 novembre 2026,
+appliquées à _site/ par .github/nouveau_look.py (fichiers dans
+ajouts/nouveau-look/). Pour revenir à l'ancien look : ACTIF = False dans ce module.
+
 ── Historique : trois correctifs retirés le 2026-07-18 ──────────────────────
 L'outil de design a corrigé trois bugs à la source (vérifié en ligne), rendant
 inutiles les rustines que ce script appliquait auparavant. Retirées :
@@ -57,6 +62,7 @@ import sys
 from pathlib import Path
 
 import blog
+import nouveau_look
 
 RACINE = Path(__file__).resolve().parent.parent
 ENTREE = RACINE / "source"   # le paquet de l'outil, tel quel
@@ -761,6 +767,7 @@ def main():
     for page in pages:
         if 'class="todo"' in page.read_text(encoding="utf-8"):
             print(f"   ⚠ il reste une case « à compléter » dans {page.relative_to(SORTIE)}")
+    nouveau_look.appliquer(SORTIE, pages, erreurs)
     ecrire_llms()
     print("→ vérifications")
     verifier(pages)
