@@ -213,6 +213,9 @@ def traiter_html(texte, chemin=""):
         texte = texte.replace("</head>", '<script>if(Date.now()<Date.parse("2027-01-07"))document.documentElement.classList.add("nl-noel")</script></head>', 1)
     # signup forms: « Ton prénom » as the first-name example, never the persona (Camélia, Dec 6, 13:58)
     texte = texte.replace('placeholder="Clémence"', 'placeholder="Ton prénom"')
+    # social links: only Pinterest and Instagram on the site (Camélia, Dec 7, 20:44)
+    texte = re.sub(r'\s*<a href="https://(?:www\.)?(?:tiktok\.com|youtube\.com|facebook\.com|threads\.com|threads\.net)/[^"]*"[^>]*>[^<]*</a>', '', texte)
+    texte = re.sub(r',\s*"https://(?:www\.)?(?:tiktok\.com|youtube\.com|facebook\.com|threads\.com|threads\.net)/[^"]*"', '', texte)
     # the book title in Script is never in capitals: « Et si… ? », not « ET SI… ? » (Camélia, Dec 6, 13:34)
     def _titre_script(m):
         return re.sub(r"(<(?:i|em|mark)\b[^>]*>|<span class=[\"']hl[\"'][^>]*>)(\s*)ET([ \u00a0])SI", r"\1\2Et\3si", m.group(0))

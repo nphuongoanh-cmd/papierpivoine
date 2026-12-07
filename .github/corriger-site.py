@@ -510,9 +510,11 @@ ICONES = {
     "facebook": ("Facebook", f'<path {_T} d="M15.5 3.5h-2.2A3.8 3.8 0 0 0 9.5 7.3v13.2M7 11h7"/>'),
     "threads": ("Threads", f'<path {_T} d="M16.6 10.8c-.5-2.4-2.2-3.6-4.6-3.6-3 0-4.9 2.1-4.9 4.9s1.9 4.9 4.9 4.9c2.2 0 3.7-1.1 3.7-2.8 0-2-2.2-2.6-4-2.2-1.4.3-2.1 1-2 2 .1 1.1 1.2 1.6 2.3 1.5 1.9-.2 2.8-1.8 2.8-4M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/>'),
 }
+# seulement Pinterest et Instagram sur le site (Camélia, 7 déc. 2026, 20 h 44)
+RESEAUX_GARDES = ("pinterest", "instagram")
 RESEAU = re.compile(r'<a href="(https://(?:fr\.|www\.)?(pinterest|youtube|tiktok|instagram|facebook|threads)\.com[^"]*)"([^>]*)>[^<]*</a>')
 SUITE_RESEAUX = re.compile(r'(?:\s*' + RESEAU.pattern + r')+')
-STYLE_RESEAUX = ("<style>.fsocial{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;"
+STYLE_RESEAUX = ("<style>.fsocial{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-start;"
                  # toute la largeur des deux colonnes, sans les élargir (min-width en %, largeur propre nulle)
                  "flex:none;width:0;min-width:100%;margin-top:-6px}"
                  # tablette et ordinateur : les deux colonnes en grille, la rangée d'icônes sur les deux
@@ -570,6 +572,8 @@ def icones_reseaux(chemin):
         liens = []
         for lien in RESEAU.finditer(m.group(0)):
             url, reseau, attrs = lien.groups()
+            if reseau not in RESEAUX_GARDES:
+                continue
             nom, svg = ICONES[reseau]
             attrs = re.sub(r'\s*style="[^"]*"', "", attrs)
             liens.append(f'<a href="{url}"{attrs} aria-label="{nom}" title="{nom}">'
