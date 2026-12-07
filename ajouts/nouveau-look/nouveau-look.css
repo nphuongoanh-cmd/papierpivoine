@@ -138,12 +138,12 @@ main hr{border:0;height:30px;margin:2.2em auto;background:url(/assets/nl/brin-se
 
 
 /* ==== Dark sections with grain (Camélia, Dec 6, 14:32: « Let's use deep green, deep peony and encre with the filter », « Every section coloured »)
-   sections take turns: forest, deep peony (darkened to #A9524A so cream text passes AA), ink; each with the white grain.
+   sections take turns two by two (Camélia, Dec 7, 08:45: « one color per 2 sections »): forest, deep peony (darkened to #A9524A so cream text passes AA), ink; each with the white grain.
    Cards, forms, book pages and the blog's reading sheet stay light paper so they stay easy to read. ==== */
 html body{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important;color:#F5EFE6}
-main > section:nth-of-type(3n+1){background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important}
-main > section:nth-of-type(3n+2){background:#A9524A url(/assets/nl/grain-blanc.png) repeat!important}
-main > section:nth-of-type(3n+3){background:#2B2521 url(/assets/nl/grain-blanc.png) repeat!important}
+main > section:nth-of-type(6n+1),main > section:nth-of-type(6n+2){background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important}
+main > section:nth-of-type(6n+3),main > section:nth-of-type(6n+4){background:#A9524A url(/assets/nl/grain-blanc.png) repeat!important}
+main > section:nth-of-type(6n+5),main > section:nth-of-type(6n+6){background:#2B2521 url(/assets/nl/grain-blanc.png) repeat!important}
 div.top{background:#A9524A url(/assets/nl/grain-blanc.png) repeat!important}
 div.night{background:#2B2521 url(/assets/nl/grain-blanc.png) repeat!important}
 header.top,header.site-head{background:#2B2521 url(/assets/nl/grain-blanc.png) repeat!important;border-bottom:1px solid rgba(245,239,230,.14)!important}
@@ -159,7 +159,7 @@ main > section::before,main > section::after,div.top::after,div.night::after{dis
 :is(main > section, div.top, div.night, header.bhead, main > article, .bpost-page, .briche, .bpost, .pp-article) :is(main p a:not([class]),p a:not([class]),li a:not([class]),blockquote a:not([class])){color:#F5EFE6!important;text-decoration-color:#F1D9D2!important}
 :is(main > section, div.top, div.night, header.bhead, main > article, .bpost-page, .briche, .bpost, .pp-article) .btn.ghost,:is(main > section, div.top, div.night, header.bhead, main > article, .bpost-page, .briche, .bpost, .pp-article) a.btn.ghost{color:#F5EFE6!important;border-color:#F5EFE6!important;background:transparent!important}
 :is(main > section, div.top, div.night, header.bhead, main > article, .bpost-page, .briche, .bpost, .pp-article) .btn.ghost:hover{background:rgba(245,239,230,.12)!important}
-main > section:nth-of-type(3n+2) :is(.btn:not(.ghost),a.btn:not(.ghost),button.btn){background:#F5EFE6!important;border-color:#F5EFE6!important;color:#8F4038!important}
+main > section:is(:nth-of-type(6n+3),:nth-of-type(6n+4)) :is(.btn:not(.ghost),a.btn:not(.ghost),button.btn){background:#F5EFE6!important;border-color:#F5EFE6!important;color:#8F4038!important}
 div.top :is(.btn:not(.ghost),a.btn:not(.ghost)){background:#F5EFE6!important;border-color:#F5EFE6!important;color:#8F4038!important}
 .nav a,.nav a[aria-current=page],.nav a:hover{color:#F5EFE6!important;text-decoration-color:#F1D9D2!important}
 .nav-toggle span,.burger span,.menu-btn span{background:#F5EFE6!important}
@@ -188,8 +188,13 @@ html body main p.bthemes a:not([class]){color:#2B2521!important;text-decoration:
 svg.edge,div.top > svg:last-child,div.night > svg:last-child{display:none!important}
 /* the book pages' own buttons (.cta) on the coloured sections */
 :is(main > section, div.top, div.night) a.cta{background:#C8645A!important;border-color:#C8645A!important;color:#FFFFFF!important}
-:is(div.top, main > section:nth-of-type(3n+2)) a.cta{background:#F5EFE6!important;border-color:#F5EFE6!important;color:#8F4038!important}
+:is(div.top, main > section:nth-of-type(6n+3), main > section:nth-of-type(6n+4)) a.cta{background:#F5EFE6!important;border-color:#F5EFE6!important;color:#8F4038!important}
 .tape{color:#2B2521!important}
 .weeks li[style*="--grey"] .num{color:#F5EFE6!important}
 .bar{background:#2B2521!important;color:#F5EFE6!important;border-top:1px solid rgba(245,239,230,.18)!important}
 .bar :is(b,strong,span,p,small,div):not(.btn){color:#F5EFE6!important}
+/* the hand-written asides next to the hero drawings (« (à lire sous le plaid) », « (et si tu la vidais sur papier ?) »):
+   cream, in Atelier Fleur Script Bold (Camélia, Dec 7, 08:14) */
+html body .hero-art .note{color:#F5EFE6!important;font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;font-style:normal!important;font-size:34px!important;line-height:1.15!important;z-index:2}
+@media (max-width:700px){html body .hero-art .note{font-size:28px!important}}
+@media (max-width:700px){html body .hero-art img.nl-dessin{height:200px!important;max-height:none!important;width:auto!important;margin:0 auto 8px!important}}
