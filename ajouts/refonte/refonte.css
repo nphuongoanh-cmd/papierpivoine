@@ -1,0 +1,298 @@
+/* Papier Pivoine · pages neuves de la refonte (déc. 2026) : accueil, /parenthese/, /atelier/.
+   Le look clair et douillet de « Ma petite parenthèse » (Camélia, 9 déc. : « Light and cosy, like your freebie »).
+   Papier crème et blanc chaud, titres en Atelier Fleur Script Bold pivoine, cartes arrondies, une seule bande rose.
+   Chargée après nouveau-look.css (refonte.py la remet en dernier). Rien ici ne touche les autres pages. */
+
+body.rf{
+  --encre:#2B2521; --gris:#5E544D; --pivoine:#C8645A; --pf:#A9524A; --pn:#8F4038; --foret:#2F4A3A;
+  --papier:#F5EFE6; --blanc:#FFFCF8; --sable:#E9DCCF; --poudre:#EAD3CC; --rose:#F3E4DF; --trait:#E9DED2;
+  --ombre:0 1px 0 rgba(43,37,33,.04),0 22px 44px -30px rgba(80,48,36,.42);
+  background:var(--papier)!important;color:var(--encre)!important
+}
+body.rf main{display:block;overflow:clip}
+body.rf main :is(h1,h2,h3,p,ul,ol,li,figure,blockquote,dl,dd){margin:0;padding:0}
+body.rf main :is(ul,ol){list-style:none}
+body.rf main img{max-width:100%;height:auto;display:block}
+body.rf main{font-family:"Atelier Fleur","EB Garamond",Georgia,serif}
+body.rf main :where(p,li,blockquote,figcaption,summary,label,button,input){font-family:inherit}
+body.rf main p{font-size:20px;line-height:1.62;color:var(--encre)}
+body.rf main p + p{margin-top:14px}
+body.rf main b{font-weight:700}
+body.rf .nw{white-space:nowrap}
+
+/* ---- sections ---- */
+body.rf main > section.rf-sec{padding:104px 0;background:var(--papier)!important;position:relative}
+body.rf main > section.rf-sec.rf-blanc{background:var(--blanc)!important}
+body.rf main > section.rf-sec.rf-court{padding-bottom:72px}
+body.rf main > section.rf-sec::before,body.rf main > section.rf-sec::after{display:none!important}
+body.rf .rf-wrap{max-width:1180px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+body.rf .rf-etroit{max-width:820px}
+body.rf .rf-centre{text-align:center}
+body.rf .rf-tete{text-align:center;max-width:760px;margin:0 auto 52px}
+body.rf .rf-tete .rf-lead{margin-top:18px}
+
+/* ---- type ---- */
+body.rf .rf-sur{font-size:15px!important;letter-spacing:.2em;text-transform:uppercase;color:var(--pf)!important;margin:0 0 12px!important;line-height:1.5!important}
+body.rf .rf-sur .nl-brin{margin:0 auto 6px}
+body.rf .rf-titre{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;font-style:normal!important;
+  color:var(--pivoine)!important;font-size:clamp(42px,4.6vw,62px)!important;line-height:1.12!important;letter-spacing:0!important;margin:0!important;text-wrap:balance}
+body.rf .rf-titre-hero{font-size:clamp(56px,6.4vw,88px)!important;line-height:1.02!important;margin:4px 0 22px!important}
+body.rf .rf-titre-carte{font-size:clamp(34px,3.2vw,42px)!important}
+body.rf .rf-lead{font-size:22px!important;line-height:1.55!important;color:#3B322D!important}
+body.rf .rf-note{font-size:18px!important;font-style:italic;color:var(--gris)!important;text-align:center;margin-top:28px!important}
+body.rf .rf-note-grande{font-size:21px!important;max-width:680px;margin:36px auto 0!important}
+body.rf .rf-aparte{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700;color:var(--pivoine)!important;font-size:24px!important;line-height:1.25!important}
+body.rf .rf-signature{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700;color:var(--pivoine)!important;font-size:38px!important;margin-top:22px!important}
+body.rf .rf-devise{font-family:"Atelier Fleur","EB Garamond",serif!important;font-weight:400!important;color:var(--encre)!important;
+  font-size:24px!important;line-height:1.35!important;margin:0 0 30px!important;max-width:520px;padding-bottom:22px;border-bottom:1px solid var(--trait)}
+body.rf .rf-devise .rf-s{font-family:"Atelier Fleur Script",serif!important;font-weight:700;color:var(--pivoine);font-size:1.32em;line-height:1;margin:0 .2em 0 -.08em}
+body.rf .rf-etape{font-size:16px!important;font-style:italic;color:var(--gris)!important;margin-bottom:18px!important}
+
+/* ---- buttons and links ---- */
+body.rf .rf-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 30px;
+  font-size:19px;font-weight:700;line-height:1.2;text-decoration:none!important;cursor:pointer;border:1.5px solid transparent;
+  transition:background .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+body.rf .rf-btn-plein{background:var(--pf)!important;color:#fff!important;border-color:var(--pf)!important;box-shadow:0 12px 24px -14px rgba(143,64,56,.8)}
+body.rf .rf-btn-plein:hover{background:var(--pn)!important;border-color:var(--pn)!important;transform:translateY(-1px)}
+body.rf .rf-btn-trait{background:transparent!important;color:var(--pn)!important;border-color:#D9A79F!important}
+body.rf .rf-btn-trait:hover{background:var(--rose)!important;border-color:var(--pivoine)!important}
+body.rf .rf-btn:focus-visible,body.rf .rf-lien:focus-visible{outline:3px solid #2F4A3A;outline-offset:3px}
+body.rf .rf-lien{color:var(--pn)!important;font-size:19px;text-decoration:underline;text-decoration-color:#DDA9A0;text-underline-offset:4px;text-decoration-thickness:1.5px}
+body.rf .rf-lien:hover{text-decoration-color:var(--pn)}
+body.rf p.rf-centre{margin-top:40px!important;display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center}
+body.rf .rf-boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px!important}
+
+/* ---- hero ---- */
+body.rf main > section.rf-hero{padding:64px 0 104px;
+  background:radial-gradient(900px 520px at 78% 18%,#FBF6EF 0%,rgba(251,246,239,0) 62%),var(--papier)!important}
+body.rf .rf-hero-grille{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:center}
+body.rf .rf-hero-txt .rf-lead{margin-bottom:22px!important}
+body.rf .rf-coches{display:grid;gap:10px;margin:0 0 28px!important}
+body.rf .rf-coches li{display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.45}
+body.rf .rf-coche{flex:none;margin-top:3px}
+
+/* the fan of real pages, and the forest badge */
+body.rf .rf-eventail{position:relative;width:100%;max-width:540px;margin:0 auto;aspect-ratio:540/600}
+body.rf .rf-eventail img{position:absolute;background:#fff;border-radius:6px;
+  box-shadow:0 1px 1px rgba(43,37,33,.06),0 26px 50px -24px rgba(80,48,36,.55)}
+body.rf .rf-eventail .rf-e3{width:52%;left:44%;top:14%;transform:rotate(9deg)}
+body.rf .rf-eventail .rf-e2{width:52%;left:2%;top:12%;transform:rotate(-9deg)}
+body.rf .rf-eventail .rf-e1{width:60%;left:20%;top:3%;transform:rotate(-1.5deg);z-index:2;border-radius:8px}
+body.rf .rf-badge{position:absolute;right:0;bottom:4%;z-index:3;width:138px;height:138px;border-radius:50%;background:var(--foret);color:#F5EFE6;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);
+  box-shadow:0 16px 30px -16px rgba(20,35,26,.8)}
+body.rf .rf-badge-s{font-family:"Atelier Fleur Script",serif;font-weight:700;font-size:40px;line-height:1;color:#F5EFE6}
+body.rf .rf-badge-c{font-family:"Atelier Fleur",serif;font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;color:#F5EFE6}
+body.rf .rf-eventail-petit{max-width:420px}
+body.rf .rf-eventail-petit .rf-badge{width:118px;height:118px}
+body.rf .rf-eventail-petit .rf-badge-s{font-size:34px}
+
+/* ---- forms ---- */
+body.rf .rf-form{max-width:560px}
+body.rf .rf-champs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+body.rf .rf-champ{display:block}
+body.rf .rf-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.rf .rf-form input{width:100%;box-sizing:border-box;height:58px;border-radius:999px;border:1.5px solid #DCCDBE;background:#fff;
+  padding:0 22px;font:inherit;font-family:"Atelier Fleur",serif;font-size:19px;color:var(--encre);transition:border-color .2s,box-shadow .2s}
+body.rf .rf-form input::placeholder{color:#7A6E66;opacity:1}
+body.rf .rf-form input:focus{outline:none;border-color:var(--pivoine);box-shadow:0 0 0 4px rgba(200,100,90,.18)}
+body.rf .rf-form .rf-btn{width:100%;padding:18px 30px;font-size:20px}
+body.rf .rf-err{color:var(--pn)!important;font-size:17px!important;min-height:0;margin:8px 0 0!important}
+body.rf .rf-err:empty{display:none}
+body.rf .rf-micro{font-size:16px!important;line-height:1.5!important;color:var(--gris)!important;margin-top:12px!important}
+body.rf .rf-form-colonne .rf-champs{grid-template-columns:1fr}
+
+/* ---- the ten pages ---- */
+body.rf .rf-pages{display:grid;gap:20px}
+body.rf .rf-pages-grille{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.rf .rf-pages-defile{grid-template-columns:repeat(5,minmax(0,1fr))}
+body.rf .rf-pg{background:#fff;border:1px solid var(--trait);border-radius:20px;padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--ombre)}
+body.rf .rf-blanc .rf-pg{background:var(--papier)}
+body.rf .rf-pg-img{display:block;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(43,37,33,.05),0 10px 20px -14px rgba(80,48,36,.5);margin-bottom:6px}
+body.rf .rf-pg-img img{width:100%}
+body.rf .rf-chip{align-self:flex-start;display:inline-block;font-size:15px;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px 3px;border-radius:999px;line-height:1.5}
+body.rf .rf-chip-decouvrir{background:var(--rose);color:var(--pn)}
+body.rf .rf-chip-jouer{background:#EFE5D9;color:#4A3F37}
+body.rf .rf-chip-colorier{background:#E3EADC;color:var(--foret)}
+body.rf .rf-chip-ecrire{background:#F6E7D3;color:#7A4F1E}
+body.rf .rf-chip-vide{display:none}
+body.rf .rf-pg-t{font-size:19px;font-weight:700;line-height:1.3}
+body.rf .rf-pg-d{font-size:17px;line-height:1.45;color:#4A403A}
+body.rf .rf-pg-m{font-size:16px;font-style:italic;color:var(--gris);margin-top:auto}
+body.rf .rf-glisse{display:none}
+body.rf .rf-comptes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:36px!important}
+body.rf .rf-comptes li{background:#fff;border:1px solid var(--trait);border-radius:999px;padding:8px 18px;font-size:18px}
+body.rf .rf-blanc .rf-comptes li{background:var(--papier)}
+body.rf .rf-comptes b{color:var(--pf);font-size:20px;margin-right:4px}
+
+/* ---- books ---- */
+body.rf .rf-livres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+body.rf .rf-livre{background:var(--blanc);border:1px solid var(--trait);border-radius:26px;padding:36px 30px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:var(--ombre)}
+body.rf .rf-livre-couv{display:block;width:62%;margin:0 auto 26px;transform:rotate(-2deg);transition:transform .3s}
+body.rf .rf-livre:hover .rf-livre-couv{transform:rotate(0) translateY(-4px)}
+body.rf .rf-livre-couv img{width:100%;border-radius:3px 6px 6px 3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04),0 26px 40px -22px rgba(60,40,30,.65),-6px 0 0 -2px rgba(43,37,33,.05)}
+body.rf .rf-livre-pour{font-size:15px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--pf)!important}
+body.rf .rf-livre-t{font-family:"Atelier Fleur Script",serif!important;font-weight:700!important;font-size:40px!important;line-height:1.1!important;margin:6px 0 10px!important}
+body.rf .rf-livre-t a{color:var(--pivoine)!important;text-decoration:none!important;font:inherit!important}
+body.rf .rf-livre-l{font-size:19px!important;line-height:1.5!important}
+body.rf .rf-livre .rf-aparte{font-size:23px!important;margin-top:8px!important}
+body.rf .rf-livre-prix{font-size:17px!important;color:var(--gris)!important;margin:16px 0 18px!important}
+body.rf .rf-livre .rf-btn{margin-top:auto}
+
+/* ---- two columns: a drawing and a text ---- */
+body.rf .rf-duo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+body.rf .rf-duo-inverse{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+body.rf .rf-duo-img{position:relative}
+body.rf .rf-duo-img > img{width:78%;margin:0 auto}
+body.rf .rf-duo-txt .rf-titre{margin-bottom:20px!important}
+body.rf .rf-duo-txt .rf-lead{margin-bottom:14px!important}
+body.rf .rf-duo-txt .rf-btn{margin-top:14px}
+body.rf .rf-bientot-img .rf-badge{right:6%;bottom:8%}
+body.rf .rf-quiz-img > img{width:64%;transform:rotate(-3deg);border-radius:8px;box-shadow:0 1px 1px rgba(43,37,33,.06),0 30px 50px -26px rgba(80,48,36,.55)}
+
+/* ---- testimonials ---- */
+body.rf .rf-mots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1000px;margin:0 auto}
+body.rf .rf-mot{background:var(--papier);border-radius:26px;padding:40px 40px 34px;position:relative}
+body.rf .rf-mot::before{content:"“";position:absolute;top:-6px;left:28px;font-family:"Atelier Fleur Script",serif;font-weight:700;font-size:110px;line-height:1;color:#E0B4AA}
+body.rf .rf-mot blockquote{font-style:italic;font-size:21px;line-height:1.6;color:var(--encre);position:relative}
+body.rf .rf-mot figcaption{margin-top:18px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--pf)}
+
+/* ---- the one rose band ---- */
+body.rf .rf-bande{background:var(--rose);border-radius:34px;padding:64px 72px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;position:relative;overflow:hidden}
+body.rf .rf-bande .rf-titre{margin-bottom:12px!important}
+body.rf .rf-bande .rf-lead{margin-bottom:26px!important}
+body.rf .rf-bande-img{position:relative;min-height:340px}
+body.rf .rf-bande-img > img:first-child{width:72%;margin:0 auto;transform:rotate(4deg);border-radius:8px;background:#fff;box-shadow:0 30px 50px -26px rgba(80,48,36,.6);position:relative;z-index:2}
+body.rf .rf-bande-brin{position:absolute;right:-6%;bottom:-18%;width:46%!important;opacity:.55;transform:rotate(-12deg)}
+
+/* ---- /parenthese/ only ---- */
+body.rf .rf-reco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.rf .rf-reco li{background:var(--papier);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;font-size:20px;line-height:1.5}
+body.rf .rf-reco img{height:76px!important;width:auto!important}
+body.rf .rf-resultats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 28px!important}
+body.rf .rf-resultats li{background:var(--papier);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+body.rf .rf-resultats b{color:var(--pn);font-size:18px}
+body.rf .rf-resultats span{font-size:17px;font-style:italic;color:#4A403A;line-height:1.4}
+body.rf .rf-etapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:none}
+body.rf .rf-etapes li{background:var(--blanc);border:1px solid var(--trait);border-radius:24px;padding:32px 30px;position:relative;display:flex;flex-direction:column;gap:8px;box-shadow:var(--ombre)}
+body.rf .rf-etapes img{position:absolute;right:24px;top:22px;height:64px!important;width:auto!important}
+body.rf .rf-num{width:42px;height:42px;border-radius:50%;background:var(--pf);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin-bottom:18px}
+body.rf .rf-etapes b{font-size:22px}
+body.rf .rf-etapes span:not(.rf-num){font-size:19px;line-height:1.5;color:#3B322D}
+body.rf .rf-faq{display:grid;gap:12px}
+body.rf .rf-faq details{background:var(--blanc);border:1px solid var(--trait);border-radius:20px;padding:0 26px;transition:background .2s}
+body.rf .rf-faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:20px;font-weight:700;position:relative}
+body.rf .rf-faq summary::-webkit-details-marker{display:none}
+body.rf .rf-faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--pn);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;transition:transform .2s}
+body.rf .rf-faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+body.rf .rf-faq details p{padding:0 0 22px;font-size:19px}
+
+/* ---- merci, téléchargement ---- */
+body.rf .rf-conseils{display:grid;gap:14px;counter-reset:c}
+body.rf .rf-conseils li{background:var(--papier);border-radius:22px;padding:24px 28px 24px 78px;position:relative;display:flex;flex-direction:column;gap:4px;font-size:19px;line-height:1.5;counter-increment:c}
+body.rf .rf-conseils li::before{content:counter(c);position:absolute;left:24px;top:22px;width:36px;height:36px;border-radius:50%;background:var(--pf);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+body.rf .rf-conseils b{font-size:20px}
+body.rf .rf-conseils a{color:var(--pn)}
+body.rf .rf-fichiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px!important}
+body.rf .rf-fichier{background:#fff;border:1px solid var(--trait);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--ombre)}
+body.rf .rf-fichier b{font-size:23px}
+body.rf .rf-fichier-m{font-size:16px;font-style:italic;color:var(--gris)}
+body.rf .rf-fichier > span:not(.rf-chip):not(.rf-fichier-m){font-size:18px;line-height:1.5}
+body.rf .rf-fichier .rf-btn{margin-top:auto;align-self:stretch}
+body.rf .rf-choix{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+body.rf .rf-choix p{background:var(--blanc);border-radius:20px;padding:20px 24px;font-size:18px;margin:0!important}
+body.rf .rf-partage{margin-top:36px;background:var(--papier);border-radius:24px;padding:28px;text-align:center}
+body.rf .rf-partage-lien{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:14px!important}
+body.rf .rf-partage-lien span{font-style:italic;font-size:20px;margin-right:8px}
+body.rf .rf-partage-lien .rf-btn{padding:10px 20px;font-size:17px}
+body.rf .rf-suite{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+body.rf .rf-suite-carte{flex:0 1 460px;background:var(--blanc);border:1px solid var(--trait);border-radius:26px;padding:30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none!important;color:var(--encre)!important;box-shadow:var(--ombre)}
+body.rf .rf-suite-carte b{font-family:"Atelier Fleur Script",serif;font-size:38px;color:var(--pivoine);line-height:1.2}
+body.rf .rf-suite-carte > span{font-size:19px}
+body.rf .rf-suite-carte > img{height:56px!important;width:auto!important;margin-bottom:6px}
+body.rf .rf-suite-couv{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+body.rf .rf-suite-couv img{width:84px!important;border-radius:2px 4px 4px 2px;box-shadow:0 14px 22px -14px rgba(60,40,30,.7)}
+body.rf .rf-suite-couv img:nth-child(1){transform:rotate(-4deg)}
+body.rf .rf-suite-couv img:nth-child(3){transform:rotate(4deg)}
+
+/* ---- /atelier/ ---- */
+body.rf .rf-attentes{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin-top:56px}
+body.rf .rf-attente{background:var(--blanc);border:1px solid var(--trait);border-radius:28px;padding:40px 36px;box-shadow:var(--ombre);display:flex;flex-direction:column}
+body.rf .rf-attente > img{height:72px!important;width:auto!important;margin-bottom:18px}
+body.rf .rf-attente .rf-titre{margin-bottom:12px!important}
+body.rf .rf-attente > p:not(.rf-sur){margin-bottom:22px!important}
+body.rf .rf-attente .rf-form{margin-top:auto}
+
+/* ---- tablet ---- */
+@media (max-width:1020px){
+  body.rf .rf-pages-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.rf .rf-livres{gap:18px}
+  body.rf .rf-livre{padding:28px 20px 26px}
+  body.rf .rf-bande{padding:52px 44px}
+  body.rf .rf-hero-grille{gap:40px}
+}
+@media (max-width:860px){
+  body.rf main > section.rf-sec{padding:76px 0}
+  body.rf main > section.rf-hero{padding:36px 0 76px}
+  body.rf .rf-wrap{padding:0 24px}
+  body.rf .rf-hero-grille,body.rf .rf-duo,body.rf .rf-duo-inverse,body.rf .rf-bande{grid-template-columns:1fr;gap:36px}
+  body.rf .rf-hero-img{order:-1}
+  body.rf .rf-eventail{max-width:400px}
+  body.rf .rf-duo-inverse .rf-duo-img{order:-1}
+  body.rf .rf-duo-img > img{width:52%}
+  body.rf .rf-livres{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+  body.rf .rf-reco,body.rf .rf-etapes,body.rf .rf-fichiers,body.rf .rf-attentes,body.rf .rf-mots,body.rf .rf-choix{grid-template-columns:1fr}
+  body.rf .rf-bande-img{min-height:0;order:-1}
+  body.rf .rf-bande-img > img:first-child{width:46%}
+  body.rf .rf-bande-brin{display:none}
+  /* the ten pages: one swipeable row on the home page */
+  body.rf .rf-pages-defile{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 24px 18px;margin:0 -24px;scrollbar-width:none}
+  body.rf .rf-pages-defile::-webkit-scrollbar{display:none}
+  body.rf .rf-pages-defile .rf-pg{flex:0 0 58%;scroll-snap-align:center}
+  body.rf .rf-glisse{display:block;text-align:center;font-size:16px!important;font-style:italic;color:var(--gris)!important;margin-top:6px!important}
+  body.rf .rf-pages-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (max-width:560px){
+  body.rf main > section.rf-sec{padding:64px 0}
+  body.rf main > section.rf-hero{padding:28px 0 64px}
+  body.rf .rf-wrap{padding:0 20px}
+  body.rf .rf-titre{font-size:40px!important}
+  body.rf .rf-titre-hero{font-size:54px!important;margin-bottom:16px!important}
+  body.rf .rf-lead{font-size:20px!important}
+  body.rf .rf-devise{font-size:21px!important;margin-bottom:22px!important;padding-bottom:18px}
+  body.rf .rf-champs{grid-template-columns:1fr}
+  body.rf .rf-eventail{max-width:260px}
+  body.rf .rf-badge{width:96px;height:96px;right:-6%}
+  body.rf .rf-bientot-img .rf-badge{right:4%}
+  body.rf .rf-badge-s{font-size:28px}
+  body.rf .rf-badge-c{font-size:15px;letter-spacing:.06em;margin-top:2px}
+  body.rf .rf-bande{padding:40px 24px;border-radius:28px}
+  body.rf .rf-bande-img > img:first-child{width:56%}
+  body.rf .rf-mot{padding:36px 26px 28px}
+  body.rf .rf-pages-defile .rf-pg{flex-basis:66%}
+  body.rf .rf-resultats{grid-template-columns:1fr}
+  body.rf .rf-etapes li{padding:28px 24px}
+  body.rf .rf-conseils li{padding:22px 20px 22px 70px}
+  body.rf .rf-btn{white-space:normal;text-align:center}
+}
+body.rf .rf-bande .rf-sur{color:var(--pn)!important}
+
+/* ---- /liens/ (her Instagram bio link) ---- */
+body.rf .rf-liens .rf-titre-hero{font-size:clamp(46px,5.4vw,70px)!important}
+body.rf .rf-liens-liste{display:grid;gap:16px;margin-top:40px!important}
+body.rf .rf-lien-carte{background:var(--blanc);border:1px solid var(--trait);border-radius:24px;padding:22px;display:grid;grid-template-columns:112px 1fr;gap:22px;align-items:center;box-shadow:var(--ombre)}
+body.rf .rf-lien-cadeau{background:#fff;border-color:#E7C9C1;box-shadow:0 0 0 3px var(--rose),var(--ombre)}
+body.rf .rf-lien-simple{grid-template-columns:1fr}
+body.rf .rf-lien-img{width:112px!important;border-radius:6px;box-shadow:0 14px 24px -16px rgba(60,40,30,.6);transform:rotate(-2deg)}
+body.rf .rf-lien-dessin{box-shadow:none;transform:none;border-radius:0}
+body.rf .rf-lien-txt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+body.rf .rf-lien-txt b{font-size:24px;line-height:1.25}
+body.rf .rf-lien-txt > span:not(.rf-chip){font-size:18px;line-height:1.5;color:#3B322D}
+body.rf .rf-lien-txt .rf-btn{margin-top:8px;padding:11px 22px;font-size:18px}
+@media (max-width:560px){
+  body.rf .rf-lien-carte{grid-template-columns:84px 1fr;gap:16px;padding:18px}
+  body.rf .rf-lien-simple{grid-template-columns:1fr}
+  body.rf .rf-lien-img{width:84px!important}
+}
+body.rf .rf-lien-txt .rf-chip{background:none;padding:0;border-radius:0;letter-spacing:.14em;color:var(--pf)}
+body.rf .rf-lien-txt .rf-chip-colorier{color:var(--foret)}

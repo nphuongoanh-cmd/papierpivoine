@@ -63,6 +63,7 @@ from pathlib import Path
 
 import blog
 import nouveau_look
+import refonte
 
 RACINE = Path(__file__).resolve().parent.parent
 ENTREE = RACINE / "source"   # le paquet de l'outil, tel quel
@@ -201,8 +202,9 @@ def ajouter_anti_debord(chemin):
 # est coupée dans les résultats). Accord de Camélia du 2026-10-19. Remplacent
 # celles des paquets, pour la recherche (description) et le partage (og:).
 DESCRIPTIONS = {
-    "index.html": "Exercices d’écriture douce pour hypersensibles et introverties : une newsletter "
-                  "gratuite, une semaine offerte, Mental Léger et des carnets d’activités.",
+    # accueil refait le 9 décembre 2026 (refonte.py) : le cahier offert, les carnets, le journal
+    "index.html": "Des carnets d’activités et d’écriture douce pour les femmes hypersensibles et introverties. "
+                  "Ton cahier de dix activités à imprimer est offert.",
     "7-permissions-pivoine/index.html": "Les sept petites permissions de Papier Pivoine : Poser, Intimité, "
                                         "Vérité, Observer, Imperfection, Nature, Émerveillement. "
                                         "Pour chaque page que tu écris.",
@@ -596,10 +598,11 @@ def icones_reseaux(chemin):
 # les nouvelles pages et les articles du blog y entrent tout seuls.
 LLMS_INTRO = (
     "# Papier Pivoine\n\n"
-    "> Papier Pivoine, de Camélia Nguyen : des pages d’écriture douce pour les femmes "
-    "hypersensibles et introverties, qui ressentent tout et se rechargent au calme. "
-    "Une lettre gratuite chaque premier dimanche du mois, la première semaine de Mental Léger "
-    "offerte, Mental Léger (six semaines d’écriture douce, 5 à 10 minutes par jour) et un blog.\n\n"
+    "> Papier Pivoine, de Camélia Nguyen : des carnets d’activités et des pages d’écriture douce pour "
+    "les femmes hypersensibles et introverties, qui ressentent tout et se rechargent au calme. "
+    "Un cahier de dix activités à imprimer offert (Ma petite parenthèse), trois carnets d’activités "
+    "vendus sur Amazon (Le cocon d’automne, Mon cocon d’hiver, ET SI… ?), une newsletter gratuite, "
+    "Mental Léger (six semaines d’écriture douce, 5 à 10 minutes par jour) et un blog.\n\n"
     "C’est une pratique douce, pas un soin : elle ne remplace ni un avis médical ni un suivi "
     "psychologique. En France, le 3114 répond 24 h/24, gratuitement.\n"
 )
@@ -737,6 +740,9 @@ def main():
     print("→ pages gardées en ligne (/activites/, /et-si/, /le-cocon-dautomne/)")
     garder_pages()
 
+    print("→ refonte : accueil, /parenthese/ et /atelier/ (refonte.py)")
+    refonte.construire(SORTIE, erreurs)
+
     print("→ blog")
     blog_en_ligne = blog.construire(ENTREE, SORTIE, erreurs)
 
@@ -772,6 +778,7 @@ def main():
         if 'class="todo"' in page.read_text(encoding="utf-8"):
             print(f"   ⚠ il reste une case « à compléter » dans {page.relative_to(SORTIE)}")
     nouveau_look.appliquer(SORTIE, pages, erreurs)
+    refonte.finaliser(SORTIE, pages, erreurs)
     ecrire_llms()
     print("→ vérifications")
     verifier(pages)

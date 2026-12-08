@@ -166,8 +166,8 @@ def traiter_css(texte):
 
 
 def poser_logos(texte, chemin):
-    """The visual system's logo (Dec 6): horizontal in headers, stacked in footers; cream on dark pages."""
-    c = "creme"   # every header and footer is dark since Dec 6, 14:32 (coloured sections)
+    """The visual system's logo (Dec 6): horizontal in headers, stacked in footers."""
+    c = "couleur"   # light header and footer since the light look of Dec 9 (cream from Dec 6, 14:32 to Dec 9)
     marque = '<span class="nl-marque">Papier Pivoine</span>'
     def pied(m):
         return m.group(0).replace(marque, f'<img class="nl-logo nl-logo-pied" src="/assets/nl/logo-empile-{c}.png" alt="Papier Pivoine" width="190" height="94">')
@@ -225,6 +225,19 @@ def traiter_html(texte, chemin=""):
     texte = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
                    lambda m: m.group(1) + re.sub(r"(?<![\w>])Camélia(?![\w<])", '<span class="nl-script">Camélia</span>', m.group(2)) + m.group(3),
                    texte, flags=re.DOTALL)
+    # short section titles in Script Bold, deep peony, like « Ma petite parenthèse » (Camélia, Dec 9: « Light and
+    # cosy, like your freebie »); the blog's reading titles and the new pages (body.rf) keep their own
+    if not chemin.replace("\\", "/").startswith("blog/") and '<body class="rf' not in texte:
+        def _h2(m):
+            ouvre, contenu = m.group(1), m.group(2)
+            if "nl-h2-script" in ouvre or len(re.sub(r"<[^>]+>|\s+", " ", contenu).strip()) > 44:
+                return m.group(0)
+            if 'class="' in ouvre:
+                ouvre = ouvre.replace('class="', 'class="nl-h2-script ', 1)
+            else:
+                ouvre = ouvre[:-1] + ' class="nl-h2-script">'
+            return ouvre + contenu + "</h2>"
+        texte = re.sub(r"(<h2\b[^>]*>)(.*?)</h2>", _h2, texte, flags=re.DOTALL)
     texte = poser_logos(texte, chemin)
     if CSS_URL not in texte and "</head>" in texte:
         texte = texte.replace("</head>", f'<link rel="stylesheet" href="{CSS_URL}">\n</head>', 1)

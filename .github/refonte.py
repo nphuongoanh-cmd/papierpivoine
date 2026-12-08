@@ -1,0 +1,822 @@
+"""Refonte de papierpivoine.fr : le look clair et douillet de « Ma petite parenthèse » (déc. 2026).
+
+Camélia, 8 déc. 2026, 23 h 39 : « re-design my website to a pretty, aesthetic, visually appealing and
+pleasing one that converts viewers to buyers or newsletter subscribers ». Ses réponses (9 déc.) :
+« Light and cosy, like your freebie » · « Freebie pages yes, site decoration no » (les pages du cahier
+montrent ses dessins ; la décoration du site vient de HYGGE, Folky Foliage, Sweet Doodles et de ses doodles,
+jamais de Fun Flowers) · « Freebie, books, journal » pour l'accueil · « Show them with a waiting list »
+pour la lettre papier et les cahiers faits main.
+
+Ce module, appelé par corriger-site.py :
+  - construire() écrit les pages neuves dans _site/ (accueil, /parenthese/ et ses pages merci et
+    téléchargement, /atelier/ quand ses deux formulaires Kit existent), avec l'en-tête et le pied de page
+    de /apropos/, et copie leurs images et les trois PDF du cahier ;
+  - finaliser() écrit refonte.css, met la feuille des pages neuves après celle du nouveau look, et pose
+    le nouveau menu et la colonne « Découvrir » du pied de page sur toutes les pages.
+Les textes du cahier viennent de sa page « Ma petite parenthèse » (zip du 6 déc.), avec les trois
+corrections de STRATEGIE (réponses 80 et 91 à 93) : pas de fichiers de polices de bureau, « ma newsletter »,
+et la ligne « je lis tout » remplacée dans les PDF par sa phrase « Ça me fait toujours plaisir de te lire. »
+"""
+import datetime
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+ICI = RACINE / "ajouts" / "refonte"
+CSS_URL = "/assets/nl/refonte.css"
+SITE = "https://papierpivoine.fr"
+
+# ── Formulaires Kit ───────────────────────────────────────────────────────────
+KIT_PARENTHESE = "10255299"   # formulaire « Ma petite parenthèse » (numéro de sa page du 6 déc.)
+# Listes d'attente de L'Atelier : à remplir avec les numéros des deux formulaires créés dans Kit.
+# Tant qu'ils sont vides, /atelier/ n'est pas publiée et n'apparaît ni dans le menu ni ailleurs.
+KIT_ATTENTE_CAHIERS = ""
+KIT_ATTENTE_LETTRE = ""
+ATELIER_EN_LIGNE = bool(KIT_ATTENTE_CAHIERS and KIT_ATTENTE_LETTRE)
+APERCU = False                # True : construit aussi /atelier/ pour une capture d'écran (jamais publié ainsi)
+
+NBSP, NNBSP = " ", " "
+E = html.escape
+
+
+# ── Typographie française, sur le texte seulement (jamais dans les balises) ──
+def _typo_texte(t):
+    t = t.replace("'", "’")
+    t = re.sub(r"[  ]([?!;:])", NNBSP + r"\1", t)
+    t = re.sub(r"«[  ]?", "«" + NBSP, t)
+    t = re.sub(r"[  ]?»", NBSP + "»", t)
+    t = re.sub(r"(\d) (€|%|min\b|pages\b|Mo\b)", r"\1" + NBSP + r"\2", t)
+    t = re.sub(r"\be-mail(s?)\b", r'<span class="nw">e-mail\1</span>', t)
+    return t
+
+
+def typo(fragment):
+    morceaux = re.split(r"(<[^>]+>)", fragment)
+    return "".join(m if m.startswith("<") else _typo_texte(m) for m in morceaux)
+
+
+# ── Les données ───────────────────────────────────────────────────────────────
+P = "/assets/rf/parenthese/ma-petite-parenthese-p{}.webp"
+D = "/assets/rf/dessins/{}.webp"
+
+ACTIVITES = [  # ses dix activités, mot pour mot (sa page du 6 déc.)
+    ("03", "decouvrir", "Se découvrir", "Quelle parenthèse es-tu ?", "Six questions, quatre résultats, aucun mauvais.", "5 min"),
+    ("05", "jouer", "Jouer", "Les petites douceurs", "Douze mots cachés dans une grille : tisane, plaid, bougie…", "10 min"),
+    ("06", "colorier", "Colorier", "Mon petit jardin", "Les couleurs de ton humeur du jour.", "sans chrono"),
+    ("07", "ecrire", "Écrire", "Cinq petites joies", "Cinq moments de ta semaine qui t'ont fait du bien, même minuscules.", "5 min"),
+    ("08", "jouer", "Jouer", "Tu préfères… ?", "Version cocon : réponds sans trop réfléchir.", "3 min"),
+    ("09", "ecrire", "Écrire", "Je garde, je laisse", "Ce qui t'a nourrie, et ce que tu poses là, sans regret.", "10 min"),
+    ("10", "jouer", "Jouer", "Le sudoku tout doux", "Niveau facile, promis.", "15 min"),
+    ("11", "jouer", "Jouer", "Le chemin du thé", "Un labyrinthe qui finit par une tasse de thé.", "5 min"),
+    ("12", "colorier", "Colorier", "L'heure du thé", "Quatre tasses fleuries.", "sans chrono"),
+    ("13", "ecrire", "Écrire", "Ma matinée idéale", "Ta matinée parfaite, sans contrainte ni horaire.", "10 min"),
+]
+
+LIVRES = {  # textes du site (1er nov. 2026, SITE_PAPIERPIVOINE), couvertures du site
+    "hiver": dict(url="/mon-cocon-d-hiver/", titre="Mon cocon d'hiver", pour="Pour les mois froids",
+                  ligne="L'hiver te demande un peu plus qu'aux autres ?", aparte="(les deux cocons, un par saison)",
+                  img="/assets/pp-2026/img/carnet-mon-cocon-d-hiver.webp",
+                  alt="Couverture du carnet Mon cocon d’hiver : une femme écrit sur un canapé vert, un chat et un chien endormis à ses pieds"),
+    "automne": dict(url="/le-cocon-dautomne/", titre="Le cocon d'automne", pour="Pour la saison des plaids",
+                    ligne="Un carnet bien-être pour celles qui ressentent tout un peu fort.", aparte="(et Bao dort sur neuf pages)",
+                    img="/assets/pp-2026/img/carnet-le-cocon-d-automne.webp",
+                    alt="Couverture du carnet Le cocon d’automne : une femme lit sur un canapé vert, un chat et un chien endormis à ses pieds"),
+    "etsi": dict(url="/et-si/", titre="ET SI… ?", titre_script="Et si… ?", pour="Pour une tête qui pense trop",
+                 ligne="Une page pour sortir les « et si… » de ta tête.", aparte="(pour toi, ou pour l'amie qui pense trop)",
+                 img="/assets/pp-2026/img/carnet-et-si.webp",
+                 alt="Couverture du cahier ET SI… ? : une femme les yeux fermés, des nuages « et si… ? » au-dessus de sa tête, sur fond framboise"),
+}
+
+
+def ordre_livres(jour=None):
+    """Le carnet de la saison d'abord : l'hiver de décembre à mars, l'automne de septembre à novembre."""
+    mois = (jour or datetime.date.today()).month
+    if mois in (12, 1, 2, 3):
+        return ["hiver", "automne", "etsi"]
+    return ["automne", "hiver", "etsi"]
+
+
+# ── Petits morceaux ───────────────────────────────────────────────────────────
+COCHE = ('<svg class="rf-coche" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="11" fill="#F3E4DF"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" '
+         'stroke="#A9524A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def brin():
+    return '<span class="nl-brin" aria-hidden="true"></span>'
+
+
+def surtitre(texte, avec_brin=True):
+    return f'<p class="rf-sur">{brin() + "<br>" if avec_brin else ""}{texte}</p>'
+
+
+def formulaire(ident, bouton="Je reçois mon cahier", kit=KIT_PARENTHESE, note=None, classe=""):
+    note = note if note is not None else (
+        "<b>100 % gratuit.</b> Tu recevras aussi ma newsletter, avec de nouvelles activités à imprimer "
+        "et un petit mot de moi. Désinscription en un clic, à tout moment.")
+    return f'''<form class="rf-form {classe}" id="{ident}" action="https://app.kit.com/forms/{kit}/subscriptions" method="post" novalidate>
+  <div class="rf-champs">
+    <label class="rf-champ"><span class="rf-lbl">Ton prénom</span><input name="fields[first_name]" type="text" autocomplete="given-name" autocapitalize="words" placeholder="Ton prénom" required></label>
+    <label class="rf-champ"><span class="rf-lbl">Ton adresse e-mail</span><input name="email_address" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="Ton adresse e-mail" required></label>
+  </div>
+  <button class="rf-btn rf-btn-plein" type="submit">{bouton} <span aria-hidden="true">→</span></button>
+  <p class="rf-err" role="alert" aria-live="polite"></p>
+  <p class="rf-micro">{note}</p>
+</form>'''
+
+
+SCRIPT_FORMULAIRES = """<script>
+document.querySelectorAll("form.rf-form").forEach(function (f) {
+  f.addEventListener("submit", function (ev) {
+    var p = f.querySelector("[name='fields[first_name]']"), e = f.querySelector("[name=email_address]"), err = f.querySelector(".rf-err");
+    err.textContent = "";
+    if (!p.value.trim()) { err.textContent = "Il manque ton pr\\u00e9nom\\u202f: c\\u2019est pour savoir comment t\\u2019appeler."; p.focus(); ev.preventDefault(); return; }
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e.value.trim())) { err.textContent = "Il manque quelque chose dans ton adresse e-mail\\u202f: elle ressemble \\u00e0 prenom@exemple.fr."; e.focus(); ev.preventDefault(); return; }
+    if (f.dataset.sent) { ev.preventDefault(); return; }
+    f.dataset.sent = "1";
+    var b = f.querySelector("button"); b.textContent = "Un instant\\u2026"; b.setAttribute("aria-busy", "true");
+  });
+});
+</script>"""
+
+
+def eventail(petit=False):
+    return f'''<div class="rf-eventail{' rf-eventail-petit' if petit else ''}" aria-hidden="true">
+  <img class="rf-e3" src="{P.format('05')}" width="520" height="739" alt="">
+  <img class="rf-e2" src="{P.format('03')}" width="520" height="739" alt="">
+  <img class="rf-e1" src="{P.format('01')}" width="720" height="1023" alt="">
+  <span class="rf-badge"><span class="rf-badge-s">offert</span><span class="rf-badge-c">10 activités</span></span>
+</div>'''
+
+
+def coches():
+    items = ["Un cahier de 16 pages, prêt à imprimer chez toi",
+             "Un quiz tout doux : « Quelle parenthèse es-tu ? »",
+             "Un guide illustré pour en faire un vrai petit livret"]
+    return '<ul class="rf-coches">' + "".join(f"<li>{COCHE}<span>{i}</span></li>" for i in items) + "</ul>"
+
+
+def cartes_pages(avec_texte):
+    out = []
+    for n, cle, cat, titre, texte, temps in ACTIVITES:
+        out.append(f'''<li class="rf-pg">
+  <span class="rf-pg-img"><img src="{P.format(n)}" width="520" height="739" alt="Page du cahier : {E(titre.replace("'", "’"))}" loading="lazy"></span>
+  <span class="rf-chip rf-chip-{cle}">{cat}</span>
+  <span class="rf-pg-t">{titre}</span>
+  {f'<span class="rf-pg-d">{texte}</span>' if avec_texte else ''}
+  <span class="rf-pg-m">{temps}</span>
+</li>''')
+    return "\n".join(out)
+
+
+COMPTES = ('<ul class="rf-comptes"><li><b>3</b> pages pour écrire</li><li><b>2</b> coloriages</li>'
+           '<li><b>4</b> jeux</li><li><b>1</b> quiz pour te découvrir</li></ul>')
+
+
+def carte_livre(cle):
+    l = LIVRES[cle]
+    return f'''<article class="rf-livre">
+  <a class="rf-livre-couv" href="{l['url']}"><img src="{l['img']}" width="600" height="900" alt="{E(l['alt'])}" loading="lazy"></a>
+  <p class="rf-livre-pour">{l['pour']}</p>
+  <h3 class="rf-livre-t"><a href="{l['url']}">{l.get('titre_script', l['titre'])}</a></h3>
+  <p class="rf-livre-l">{l['ligne']}</p>
+  <p class="rf-aparte">{l['aparte']}</p>
+  <p class="rf-livre-prix">14,95 € · broché, sur Amazon</p>
+  <a class="rf-btn rf-btn-trait" href="{l['url']}">Découvrir le carnet</a>
+</article>'''
+
+
+def bande_finale(ident="rf-f2", titre="Ta parenthèse t'attend.",
+                 texte="Dix activités douces, un quiz pour te découvrir, et un guide pour en faire un vrai petit livret."):
+    return f'''<section class="rf-sec rf-creme" id="inscription">
+  <div class="rf-wrap">
+    <div class="rf-bande">
+      <div class="rf-bande-txt">
+        {surtitre("Ma petite parenthèse", False)}
+        <h2 class="rf-titre">{titre}</h2>
+        <p class="rf-lead">{texte}</p>
+        {formulaire(ident)}
+      </div>
+      <div class="rf-bande-img" aria-hidden="true">
+        <img src="{P.format('01')}" width="720" height="1023" alt="" loading="lazy">
+        <img class="rf-bande-brin" src="{D.format('branche')}" width="500" height="761" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+# ── Pages ─────────────────────────────────────────────────────────────────────
+def tete(titre, description, chemin, image, robots=False, jsonld=None):
+    url = SITE + chemin
+    lignes = [
+        "<!doctype html>", '<html lang="fr"><head>',
+        '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+        f"<title>{E(titre)}</title>",
+        f'<meta name="description" content="{E(description)}">',
+        '<meta name="robots" content="noindex">' if robots else f'<link rel="canonical" href="{url}">',
+        '<meta property="og:type" content="website"><meta property="og:site_name" content="Papier Pivoine">',
+        f'<meta property="og:title" content="{E(titre)}"><meta property="og:description" content="{E(description)}">',
+        f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{image}">',
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+        '<meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">',
+        '<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">',
+        '<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">',
+        '<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">',
+        '<link rel="stylesheet" href="/assets/pp-2026/site.css">',
+        f'<link rel="stylesheet" href="{CSS_URL}">',
+    ]
+    if jsonld:
+        lignes.append('<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    lignes.append("</head>")
+    return "\n".join(lignes)
+
+
+ORGA = {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "Papier Pivoine", "url": f"{SITE}/",
+        "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/favicon.png"},
+        "founder": {"@id": f"{SITE}/#camelia"},
+        "sameAs": ["https://fr.pinterest.com/papierpivoine/", "https://www.instagram.com/papierpivoine/"]}
+CAMELIA = {"@type": "Person", "@id": f"{SITE}/#camelia", "name": "Camélia Nguyen", "alternateName": "Camélia",
+           "url": f"{SITE}/apropos/", "worksFor": {"@id": f"{SITE}/#organization"}}
+
+
+def page(classe, titre, description, chemin, image, corps, en_tete, pied, robots=False, jsonld=None, script=""):
+    return (tete(titre, description, chemin, image, robots, jsonld) +
+            f'\n<body class="rf {classe}">\n{en_tete}\n<main id="contenu">\n{typo(corps)}\n</main>\n{pied}\n'
+            f"{SCRIPT_FORMULAIRES}\n{script}\n</body></html>\n")
+
+
+SCRIPT_COPIER = """<script>
+document.querySelectorAll("[data-copier]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var t = b.getAttribute("data-copier");
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Lien copi\\u00e9"; }, function () { window.prompt("Copie ce lien\\u202f:", t); });
+  });
+});
+</script>"""
+
+
+def accueil(en_tete, pied):
+    livres = ordre_livres()
+    corps = f'''
+<section class="rf-sec rf-hero rf-creme" id="cadeau">
+  <div class="rf-wrap rf-hero-grille">
+    <div class="rf-hero-txt">
+      <h1 class="rf-devise">Pour celles qui <span class="rf-s">ressentent tout</span> et se rechargent au calme.</h1>
+      <p class="rf-sur rf-sur-hero">Un cadeau pour toi · gratuit</p>
+      <p class="rf-titre rf-titre-hero" role="heading" aria-level="2">Ma petite parenthèse</p>
+      <p class="rf-lead">Dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme. Écrire, colorier, jouer, un petit quiz : sans écran, sans score.</p>
+      {coches()}
+      {formulaire("rf-f1")}
+    </div>
+    <div class="rf-hero-img">{eventail()}</div>
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Ce qui t'attend")}
+      <h2 class="rf-titre">Dix parenthèses à piocher</h2>
+      <p class="rf-lead">Pas d'ordre, pas de bonne réponse. Pioche la page qui te fait envie, selon l'énergie du moment.</p>
+    </div>
+    <ul class="rf-pages rf-pages-defile">
+{cartes_pages(False)}
+    </ul>
+    <p class="rf-glisse" aria-hidden="true">Glisse pour voir les dix pages</p>
+    {COMPTES}
+    <p class="rf-centre"><a class="rf-btn rf-btn-plein" href="#inscription">Je reçois mon cahier <span aria-hidden="true">→</span></a> <a class="rf-lien" href="/parenthese/">Tout voir en détail</a></p>
+  </div>
+</section>
+
+<section class="rf-sec rf-creme" id="carnets">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("La Bibliothèque")}
+      <h2 class="rf-titre">Mes carnets d'activités</h2>
+      <p class="rf-lead">Dans chaque carnet, des pages d'écriture guidées pour poser ce que tu ressens, et autour, des coloriages, des jeux et de petits tests pour les soirs où écrire te semble trop. Tu les ouvres pour le plaisir, un dimanche de pluie ou à la pause déjeuner. Pour toi, ou pour l'amie qui ressent tout.</p>
+    </div>
+    <div class="rf-livres">
+{"".join(carte_livre(c) for c in livres)}
+    </div>
+    <p class="rf-centre"><a class="rf-lien" href="/activites/">Par où commencer ? Voir les trois carnets</a></p>
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc" id="bientot">
+  <div class="rf-wrap rf-duo">
+    <div class="rf-duo-img rf-bientot-img">
+      <img src="{D.format('carnet-ouvert')}" width="900" height="909" alt="" loading="lazy">
+      <span class="rf-badge rf-badge-bientot" aria-hidden="true"><span class="rf-badge-s">bientôt</span><span class="rf-badge-c">janvier</span></span>
+    </div>
+    <div class="rf-duo-txt">
+      {surtitre("Bientôt · un nouveau carnet")}
+      <h2 class="rf-titre">Le carnet de celle qui ressent tout</h2>
+      <p class="rf-lead">C'est un journal guidé, avec 52 jeux d'écriture douce rangés par saison, pour se recharger au calme. Les jeux sont souvent joyeux et parfois un peu plus profonds, et aucun n'est obligatoire.</p>
+      <p>Il arrive en janvier, à 14,95 €. Je l'annoncerai d'abord dans ma newsletter.</p>
+      <p><a class="rf-btn rf-btn-plein" href="#inscription">Je veux être prévenue <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap rf-duo rf-duo-inverse">
+    <div class="rf-duo-txt">
+      {surtitre("Un petit mot")}
+      <h2 class="rf-titre">Moi, c'est Camélia</h2>
+      <p>Je suis hypersensible et introvertie, les deux. Des livres de développement perso, j'en ai acheté et commencé plusieurs dizaines. J'en ai fini certains, pas d'autres, et au final je ne sais pas si j'en ai vraiment appliqué quelque chose sur le long terme. J'avais envie de jouer, pas de « travailler sur moi ».</p>
+      <p>Alors j'ai fait ces pages pour moi d'abord, avec Bao endormi à côté de mon carnet.</p>
+      <p><a class="rf-btn rf-btn-trait" href="/apropos/">Mon histoire</a></p>
+    </div>
+    <div class="rf-duo-img"><img src="{D.format('theiere')}" width="700" height="724" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Ma newsletter")}
+      <h2 class="rf-titre">Ce qu'elles en disent</h2>
+    </div>
+    <div class="rf-mots">
+      <figure class="rf-mot"><blockquote>« Merci pour tes newsletters qui sont de réelles bouffées d'air frais. J'aimais déjà écrire et je tenais mon journal de pensée mais là c'est encore mieux avec les sujets que tu abordes. Merci du fond du cœur. »</blockquote><figcaption>Virginie</figcaption></figure>
+      <figure class="rf-mot"><blockquote>« J'adore vraiment vos mails et vos écrits, j'en ai déjà réalisé plusieurs et avec un retour en arrière sur mes écrits cela m'a permis de réaliser beaucoup de choses. »</blockquote><figcaption>Nathalie</figcaption></figure>
+    </div>
+    <p class="rf-note">Quelques-uns des mots reçus par e-mail et par message, recopiés tels quels.</p>
+  </div>
+</section>
+
+{bande_finale()}
+'''
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        ORGA, CAMELIA,
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "Papier Pivoine", "url": f"{SITE}/", "inLanguage": "fr",
+         "publisher": {"@id": f"{SITE}/#organization"}},
+        {"@type": "ItemList", "name": "Les carnets d’activités de Papier Pivoine", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": SITE + LIVRES[c]["url"], "name": LIVRES[c]["titre"].replace("'", "’")}
+            for i, c in enumerate(livres)]}]}
+    return page("rf-accueil", "Carnets et écriture douce pour hypersensibles · Papier Pivoine",
+                "Des carnets d’activités et d’écriture douce pour les femmes hypersensibles et introverties. "
+                "Ton cahier de dix activités à imprimer est offert.",
+                "/", "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, jsonld=jsonld)
+
+
+FAQ = [
+    ("C'est vraiment gratuit ?", "Oui, entièrement. Je te demande seulement ton prénom et ton adresse e-mail, pour pouvoir t'envoyer ton cahier."),
+    ("Il me faut une imprimante ?", "Une imprimante classique suffit, en couleur ou en noir et blanc. Tu peux imprimer tout le cahier, ou seulement les pages qui te tentent. Sans imprimante, une boutique de reprographie le fera pour quelques centimes."),
+    ("Je n'ai jamais fait de livret, c'est compliqué ?", "Pas du tout. Je t'envoie un petit guide avec un dessin pour chaque geste. Et si tu préfères faire simple, imprime les pages à plat : ça marche très bien aussi."),
+    ("Je vais recevoir beaucoup d'e-mails ?", "Non. Ma newsletter de temps en temps, avec une nouvelle activité à imprimer et un petit mot de moi. Jamais de spam, jamais de pression."),
+    ("Je peux me désinscrire ?", "Bien sûr. Un lien t'attend en bas de chaque e-mail : un clic, et c'est fait."),
+    ("Que deviennent mes données ?", "Ton prénom et ton e-mail servent uniquement à t'envoyer ma newsletter. Ils ne sont jamais vendus ni partagés."),
+    ("Je peux l'offrir à une amie ?", "Oui : envoie-lui papierpivoine.fr/parenthese, elle recevra son propre cahier."),
+]
+
+
+def parenthese(en_tete, pied):
+    resultats = [("jardin", "La parenthèse jardin", "tu te recharges dehors"),
+                 ("cocon", "La parenthèse cocon", "ton refuge, c'est le dedans"),
+                 ("reveuse", "La parenthèse rêveuse", "tu respires dans ton monde intérieur"),
+                 ("compagnie", "La parenthèse douce compagnie", "tu te ressources à quelques-unes, dans un calme partagé")]
+    corps = f'''
+<section class="rf-sec rf-hero rf-creme" id="cadeau">
+  <div class="rf-wrap rf-hero-grille">
+    <div class="rf-hero-txt">
+      <p class="rf-sur rf-sur-hero">Un cadeau pour toi · gratuit</p>
+      <h1 class="rf-titre rf-titre-hero">Ma petite parenthèse</h1>
+      <p class="rf-lead">Dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme. Écrire, colorier, jouer, un petit quiz : sans écran, sans score.</p>
+      {coches()}
+      {formulaire("rf-f1")}
+    </div>
+    <div class="rf-hero-img">{eventail()}</div>
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Pour qui")}
+      <h2 class="rf-titre">Tu te reconnais ? Moi aussi.</h2>
+    </div>
+    <ul class="rf-reco">
+      <li><img src="{D.format('lune')}" width="240" height="225" alt="" loading="lazy"><span>Autour de toi, ça se calme. Ta tête, pas encore.</span></li>
+      <li><img src="{D.format('plaid')}" width="240" height="159" alt="" loading="lazy"><span>Tu as besoin de calme pour te recharger, et le téléphone ne te repose pas vraiment.</span></li>
+      <li><img src="{D.format('tasse-soucoupe')}" width="240" height="213" alt="" loading="lazy"><span>Tu rêves d'un moment rien qu'à toi, où personne ne note rien.</span></li>
+    </ul>
+    <p class="rf-note rf-note-grande">C'est pour ces moments-là que j'ai fait ce petit cahier : pour moi d'abord, puis pour mes amies, et maintenant pour toi.</p>
+  </div>
+</section>
+
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Ce qui t'attend")}
+      <h2 class="rf-titre">Dix parenthèses à piocher</h2>
+      <p class="rf-lead">Pas d'ordre, pas de bonne réponse. Pioche la page qui te fait envie, selon l'énergie du moment.</p>
+    </div>
+    <ul class="rf-pages rf-pages-grille">
+{cartes_pages(True)}
+    </ul>
+    {COMPTES}
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap rf-duo">
+    <div class="rf-duo-img rf-quiz-img"><img src="{P.format('04')}" width="520" height="739" alt="Page du cahier : Ta parenthèse à toi, les quatre résultats du quiz" loading="lazy"></div>
+    <div class="rf-duo-txt">
+      {surtitre("Le petit plus")}
+      <h2 class="rf-titre">Quelle parenthèse es-tu ?</h2>
+      <p class="rf-lead">Six questions tendres pour découvrir ce qui te recharge vraiment. Il n'y a que de jolis résultats.</p>
+      <ul class="rf-resultats">
+        {"".join(f'<li class="rf-res-{c}"><b>{t}</b><span>{d}</span></li>' for c, t, d in resultats)}
+      </ul>
+      <p><a class="rf-btn rf-btn-plein" href="#inscription">Je découvre la mienne <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Comment ça marche")}
+      <h2 class="rf-titre">Trois gestes, et c'est sur ta table</h2>
+    </div>
+    <ol class="rf-etapes">
+      <li><span class="rf-num">1</span><img src="{D.format('carnet-stylo')}" width="240" height="280" alt="" loading="lazy"><b>Tu t'inscris</b><span>Ton prénom, ton e-mail : dix secondes.</span></li>
+      <li><span class="rf-num">2</span><img src="{D.format('tasse-bureau')}" width="240" height="363" alt="" loading="lazy"><b>Tu confirmes</b><span>Un clic dans l'e-mail que je t'envoie, et ton cahier arrive juste après.</span></li>
+      <li><span class="rf-num">3</span><img src="{D.format('fauteuil')}" width="240" height="237" alt="" loading="lazy"><b>Tu imprimes, tu t'installes</b><span>À plat, ou plié en petit livret grâce au guide illustré.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap rf-duo rf-duo-inverse">
+    <div class="rf-duo-txt">
+      {surtitre("Qui t'écrit")}
+      <h2 class="rf-titre">Bonjour, moi c'est Camélia</h2>
+      <p>Je ressens tout, moi aussi, et je me recharge au calme. Derrière Papier Pivoine, pas d'équipe : ma table, du papier, une tisane, et mon chat Bao, testeur en chef très sérieux.</p>
+      <p>Je fabrique des cahiers d'activités tout doux, imprimés, pliés et agrafés à la main. Celui-ci, je te l'offre.</p>
+      <p class="rf-signature">Camélia (et Bao)</p>
+    </div>
+    <div class="rf-duo-img"><img src="{D.format('theiere')}" width="700" height="724" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap rf-etroit">
+    <div class="rf-tete">
+      {surtitre("Tes questions")}
+      <h2 class="rf-titre">Avant de te lancer</h2>
+    </div>
+    <div class="rf-faq">
+      {"".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in FAQ)}
+    </div>
+  </div>
+</section>
+
+{bande_finale()}
+'''
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        ORGA, CAMELIA,
+        {"@type": "WebPage", "@id": f"{SITE}/parenthese/", "name": "Ma petite parenthèse", "url": f"{SITE}/parenthese/",
+         "inLanguage": "fr", "isPartOf": {"@id": f"{SITE}/#website"}, "publisher": {"@id": f"{SITE}/#organization"}},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q.replace("'", "’"),
+             "acceptedAnswer": {"@type": "Answer", "text": r.replace("'", "’")}} for q, r in FAQ]}]}
+    return page("rf-parenthese", "Ma petite parenthèse · un cahier gratuit à imprimer · Papier Pivoine",
+                "Dix activités douces à imprimer : écrire, colorier, jouer, un quiz pour te découvrir. "
+                "Gratuit, sans écran, avec un guide pour faire un petit livret.",
+                "/parenthese/", "/assets/rf/og-ma-petite-parenthese.jpg", corps, en_tete, pied, jsonld=jsonld)
+
+
+def _adresse():
+    adresse = "camelia@camelianguyen.fr"
+    return "".join(f"&#{ord(c)};" for c in adresse)
+
+
+def merci(en_tete, pied):
+    corps = f'''
+<section class="rf-sec rf-creme rf-court">
+  <div class="rf-wrap rf-etroit rf-centre">
+    <p class="rf-etape">Étape 2 sur 3</p>
+    {surtitre("Presque fini")}
+    <h1 class="rf-titre rf-titre-hero">Encore un clic</h1>
+    <p class="rf-lead">Je viens de t'envoyer un e-mail pour vérifier ton adresse. Ouvre-le, clique sur le lien, et ton cahier arrive juste après.</p>
+    <p class="rf-boutons">
+      <a class="rf-btn rf-btn-plein" href="https://mail.google.com/mail/u/0/#search/from%3Acamelia%40camelianguyen.fr" target="_blank" rel="noopener">Ouvrir Gmail</a>
+      <a class="rf-btn rf-btn-trait" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener">Ouvrir Outlook</a>
+      <a class="rf-btn rf-btn-trait" href="https://mail.yahoo.com/" target="_blank" rel="noopener">Ouvrir Yahoo</a>
+    </p>
+    <p class="rf-note">S'il n'est pas là, regarde dans les promotions ou les indésirables. Il vient de : <b>{_adresse()}</b></p>
+  </div>
+</section>
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap rf-etroit">
+    <div class="rf-tete">
+      {surtitre("Petit conseil")}
+      <h2 class="rf-titre">Pour que mes e-mails arrivent au bon endroit</h2>
+    </div>
+    <ol class="rf-conseils">
+      <li><b>Tu l'as trouvé dans les promotions ou les indésirables ?</b><span>Glisse-le dans ta boîte principale : mes prochains e-mails arriveront au bon endroit.</span></li>
+      <li><b>Toujours rien après cinq minutes ?</b><span>Vérifie l'adresse que tu as tapée, ou <a href="/parenthese/#cadeau">réinscris-toi ici</a>. Et ajoute {_adresse()} à tes contacts.</span></li>
+    </ol>
+    <p class="rf-note rf-centre">En attendant, viens me dire bonjour sur Instagram : <a href="https://www.instagram.com/papierpivoine/" target="_blank" rel="noopener">@papierpivoine</a></p>
+  </div>
+</section>
+'''
+    return page("rf-merci", "Presque fini · Ma petite parenthèse · Papier Pivoine",
+                "Encore un clic dans l’e-mail que je viens de t’envoyer, et ton cahier arrive.",
+                "/parenthese/merci/", "/assets/rf/og-ma-petite-parenthese.jpg", corps, en_tete, pied, robots=True)
+
+
+def _taille_pdf(nom):
+    f = ICI / "fichiers" / nom
+    mo = f.stat().st_size / 1_000_000 if f.exists() else 0
+    return f"{mo:.1f}".replace(".", ",") + " Mo"
+
+
+def telechargement(en_tete, pied):
+    fichiers = [
+        ("Ma-petite-parenthese_pages.pdf", "Le plus simple", "Le cahier, à plat", "PDF · 16 pages",
+         "Imprime-le en A4 en choisissant « Ajuster à la page », ou feuillette-le sur ta tablette."),
+        ("Ma-petite-parenthese_livret-A4.pdf", "", "Le livret à plier", "PDF · 4 feuilles A4 recto verso",
+         "Pour un vrai petit cahier A5, plié et agrafé, comme mes cahiers faits main."),
+        ("Ma-petite-parenthese_guide-impression.pdf", "", "Le guide d'impression", "PDF · 2 pages A4 illustrées",
+         "Avec des dessins : les bons réglages, le pliage et l'agrafage."),
+    ]
+    cartes = "".join(f'''<li class="rf-fichier">
+  {f'<span class="rf-chip rf-chip-decouvrir">{chip}</span>' if chip else '<span class="rf-chip rf-chip-vide"></span>'}
+  <b>{titre}</b><span class="rf-fichier-m">{meta} · {_taille_pdf(nom)}</span><span>{texte}</span>
+  <a class="rf-btn rf-btn-plein" href="/parenthese/fichiers/{nom}" download>Télécharger <span aria-hidden="true">↓</span></a>
+</li>''' for nom, chip, titre, meta, texte in fichiers)
+    atelier = (f'''<a class="rf-suite-carte" href="/atelier/"><img src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+      <b>L'Atelier</b><span>Mes petits cahiers faits à ma table, pliés et agrafés un par un.</span><span class="rf-lien">Découvrir</span></a>''' if ATELIER_EN_LIGNE else "")
+    livres = "".join(f'<img src="{LIVRES[c]["img"]}" width="600" height="900" alt="" loading="lazy">' for c in ordre_livres())
+    corps = f'''
+<section class="rf-sec rf-creme rf-court">
+  <div class="rf-wrap rf-etroit rf-centre">
+    <p class="rf-etape">C'est confirmé</p>
+    {surtitre("Bienvenue")}
+    <h1 class="rf-titre rf-titre-hero">Ton cahier est là</h1>
+    <p class="rf-lead">Te voilà. Voici ta petite parenthèse : trois fichiers à télécharger maintenant. Je te les ai aussi envoyés par e-mail, pour les retrouver quand tu veux.</p>
+  </div>
+  <div class="rf-wrap">
+    <ul class="rf-fichiers">{cartes}</ul>
+    <div class="rf-choix">
+      <p><b>Envie de simplicité ?</b> Prends le cahier à plat et imprime seulement les pages qui te tentent.</p>
+      <p><b>Tu aimes le joli papier ?</b> Prends le livret et le guide : en quinze minutes, tu as un vrai petit cahier.</p>
+    </div>
+  </div>
+</section>
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap rf-etroit">
+    <div class="rf-tete">
+      {surtitre("Et maintenant ?")}
+      <h2 class="rf-titre">Ta première parenthèse</h2>
+    </div>
+    <ol class="rf-conseils">
+      <li><b>Commence par le quiz</b><span>Page 3 : six questions pour découvrir quelle parenthèse tu es. Cinq minutes, une tisane, un crayon.</span></li>
+      <li><b>Partage ton résultat</b><span>Jardin, cocon, rêveuse ou douce compagnie ? Dis-le-moi en story avec <a href="https://www.instagram.com/papierpivoine/" target="_blank" rel="noopener">@papierpivoine</a> : ça me fait toujours sourire.</span></li>
+      <li><b>Guette ta boîte mail</b><span>La suite arrive dans ta boîte mail : une nouvelle activité à imprimer et un petit mot de moi.</span></li>
+    </ol>
+    <div class="rf-partage">
+      <p><b>Une amie qui ressent tout, elle aussi ?</b> Envoie-lui ce lien : elle recevra son propre cahier.</p>
+      <p class="rf-partage-lien"><span>papierpivoine.fr/parenthese</span>
+        <button type="button" class="rf-btn rf-btn-trait" data-copier="https://papierpivoine.fr/parenthese/">Copier le lien</button>
+        <a class="rf-btn rf-btn-trait" href="https://wa.me/?text=Un%20petit%20cahier%20gratuit%20%C3%A0%20imprimer%20pour%20souffler%20un%20peu%20%3A%20https%3A%2F%2Fpapierpivoine.fr%2Fparenthese%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="rf-btn rf-btn-trait" href="mailto:?subject=Ma%20petite%20parenth%C3%A8se&amp;body=Un%20petit%20cahier%20gratuit%20%C3%A0%20imprimer%20%3A%20https%3A%2F%2Fpapierpivoine.fr%2Fparenthese%2F">E-mail</a>
+      </p>
+    </div>
+  </div>
+</section>
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap">
+    <div class="rf-suite">
+      <a class="rf-suite-carte rf-suite-livres" href="/activites/"><span class="rf-suite-couv">{livres}</span>
+      <b>La Bibliothèque</b><span>Mes livres d'activités, 138 à 160 pages, sur Amazon.</span><span class="rf-lien">Découvrir</span></a>
+      {atelier}
+    </div>
+  </div>
+</section>
+'''
+    return page("rf-telechargement", "Ton cahier est là · Ma petite parenthèse · Papier Pivoine",
+                "Tes trois fichiers à télécharger : le cahier à plat, le livret à plier et le guide d’impression.",
+                "/parenthese/telechargement/", "/assets/rf/og-ma-petite-parenthese.jpg", corps, en_tete, pied, robots=True,
+                script=SCRIPT_COPIER)
+
+
+def atelier(en_tete, pied):
+    note = "Tu recevras aussi ma newsletter. Désinscription en un clic, à tout moment."
+    corps = f'''
+<section class="rf-sec rf-hero rf-creme">
+  <div class="rf-wrap rf-etroit rf-centre">
+    {surtitre("L'Atelier · bientôt")}
+    <h1 class="rf-titre rf-titre-hero">L'Atelier</h1>
+    <p class="rf-lead">Mes petits cahiers faits à ma table, pliés et agrafés un par un.</p>
+    <p>Ils ne sont pas encore en vente, et la lettre papier non plus. Si l'un des deux te fait envie, laisse-moi ton adresse : je te préviendrai en premier si je me lance.</p>
+  </div>
+  <div class="rf-wrap rf-attentes">
+    <article class="rf-attente">
+      <img src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+      <p class="rf-sur">Les cahiers faits main</p>
+      <h2 class="rf-titre rf-titre-carte">Mes petits cahiers</h2>
+      <p>Des cahiers d'activités imprimés chez moi, puis pliés et agrafés à la main, un par un.</p>
+      {formulaire("rf-a1", "Préviens-moi", KIT_ATTENTE_CAHIERS or KIT_PARENTHESE, note, "rf-form-colonne")}
+    </article>
+    <article class="rf-attente">
+      <img src="{D.format('post-it')}" width="240" height="240" alt="" loading="lazy">
+      <p class="rf-sur">La lettre papier</p>
+      <h2 class="rf-titre rf-titre-carte">Une lettre, sur papier</h2>
+      <p>Une jolie lettre de ma part, dans ta boîte aux lettres. Je réfléchis encore à ce qu'il y aura dedans, au rythme et au prix.</p>
+      {formulaire("rf-a2", "Préviens-moi", KIT_ATTENTE_LETTRE or KIT_PARENTHESE, note, "rf-form-colonne")}
+    </article>
+  </div>
+</section>
+<section class="rf-sec rf-blanc">
+  <div class="rf-wrap rf-duo">
+    <div class="rf-duo-img">{eventail(petit=True)}</div>
+    <div class="rf-duo-txt">
+      {surtitre("En attendant")}
+      <h2 class="rf-titre">Fais ton propre petit livret</h2>
+      <p class="rf-lead">Ma petite parenthèse, c'est dix activités à imprimer et un guide illustré pour les plier et les agrafer en un petit cahier A5.</p>
+      <p><a class="rf-btn rf-btn-plein" href="/parenthese/">Je reçois mon cahier <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+'''
+    return page("rf-atelier", "L’Atelier · cahiers faits main et lettre papier · Papier Pivoine",
+                "Mes petits cahiers faits à ma table, pliés et agrafés un par un, et une lettre sur papier : "
+                "pas encore en vente. Laisse ton adresse pour être prévenue.",
+                "/atelier/", "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied)
+
+
+def liens(en_tete, pied):
+    """La page du lien de sa bio Instagram (noindex) : le cahier offert d'abord, puis les carnets."""
+    cartes = [f'''<li class="rf-lien-carte rf-lien-cadeau">
+  <img class="rf-lien-img" src="{P.format('01')}" width="720" height="1023" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-decouvrir">Offert · pour commencer</span>
+  <b>Ma petite parenthèse</b><span>Dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme.</span>
+  <a class="rf-btn rf-btn-plein" href="/parenthese/">Je reçois mon cahier <span aria-hidden="true">→</span></a></span>
+</li>''']
+    for c in ordre_livres():
+        l = LIVRES[c]
+        cartes.append(f'''<li class="rf-lien-carte">
+  <img class="rf-lien-img rf-lien-couv" src="{l['img']}" width="600" height="900" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-jouer">Carnet d'activités · 14,95 €</span>
+  <b>{l['titre']}</b><span>{l['ligne']}</span>
+  <a class="rf-btn rf-btn-trait" href="{l['url']}">Découvrir le carnet</a></span>
+</li>''')
+    cartes.append(f'''<li class="rf-lien-carte">
+  <img class="rf-lien-img rf-lien-dessin" src="{D.format('carnet-ouvert')}" width="900" height="909" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-colorier">Bientôt · en janvier</span>
+  <b>Le carnet de celle qui ressent tout</b><span>Un journal guidé, avec 52 jeux d'écriture douce rangés par saison. Je l'annoncerai d'abord dans ma newsletter.</span>
+  <a class="rf-btn rf-btn-trait" href="/#bientot">En savoir plus</a></span>
+</li>''')
+    if ATELIER_EN_LIGNE:
+        cartes.append(f'''<li class="rf-lien-carte">
+  <img class="rf-lien-img rf-lien-dessin" src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-ecrire">Bientôt</span>
+  <b>L'Atelier</b><span>Mes petits cahiers faits à ma table, pliés et agrafés un par un, et une lettre sur papier.</span>
+  <a class="rf-btn rf-btn-trait" href="/atelier/">Être prévenue</a></span>
+</li>''')
+    cartes.append('''<li class="rf-lien-carte rf-lien-simple">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-ecrire">Gratuit</span>
+  <b>Ma newsletter</b><span>Un thème de saison, un exercice d'écriture guidé, mes réflexions et mes nouvelles.</span>
+  <a class="rf-btn rf-btn-trait" href="/newsletter/">Recevoir la newsletter</a></span>
+</li>
+<li class="rf-lien-carte rf-lien-simple">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-jouer">Le programme · 67 €</span>
+  <b>Mental Léger</b><span>Six semaines d'écriture pour alléger ton esprit. 80 pages à imprimer ou à remplir à l'écran, et une petite appli qui te dit quelle page ouvrir.</span>
+  <a class="rf-btn rf-btn-trait" href="/ecriture/">Découvrir le programme</a></span>
+</li>''')
+    corps = f'''
+<section class="rf-sec rf-creme rf-court rf-liens">
+  <div class="rf-wrap rf-etroit rf-centre">
+    <h1 class="rf-titre rf-titre-hero">Pour quand ta tête est trop pleine</h1>
+    <p class="rf-lead">De l'écriture douce pour les femmes hypersensibles et introverties. Un stylo, quelques minutes, et une page rien qu'à toi.</p>
+  </div>
+  <div class="rf-wrap rf-etroit">
+    <ul class="rf-liens-liste">
+{"".join(cartes)}
+    </ul>
+    <p class="rf-centre"><a class="rf-lien" href="/">Tout l'univers Papier Pivoine</a></p>
+  </div>
+</section>
+'''
+    return page("rf-liens-page", "Mes liens · Papier Pivoine",
+                "Le cahier offert, les carnets d’activités, la newsletter et Mental Léger de Papier Pivoine.",
+                "/liens/", "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, robots=True)
+
+
+# ── Construire, puis finir ────────────────────────────────────────────────────
+EN_TETE = re.compile(r'<a class="skip".*?</header>', re.S)
+PIED = re.compile(r'<footer class="site">.*?</footer>', re.S)
+
+
+def construire(sortie, erreurs):
+    modele = (sortie / "apropos" / "index.html").read_text(encoding="utf-8")
+    haut, bas = EN_TETE.search(modele), PIED.search(modele)
+    if not (haut and bas):
+        erreurs.append("refonte : en-tête ou pied de page de /apropos/ introuvable")
+        return []
+    en_tete = haut.group(0).replace(' aria-current="page"', "").replace(" aria-current=page", "")
+    pied = bas.group(0)
+
+    # images et fichiers
+    for sous in ("parenthese", "dessins"):
+        cible = sortie / "assets" / "rf" / sous
+        cible.mkdir(parents=True, exist_ok=True)
+        for f in (ICI / "img" / sous).glob("*.webp"):
+            shutil.copy2(f, cible / f.name)
+    for f in (ICI / "img").glob("og-*.jpg"):
+        shutil.copy2(f, sortie / "assets" / "rf" / f.name)
+    pdf = sortie / "parenthese" / "fichiers"
+    pdf.mkdir(parents=True, exist_ok=True)
+    for f in (ICI / "fichiers").glob("*.pdf"):
+        shutil.copy2(f, pdf / f.name)
+
+    pages = {"index.html": accueil(en_tete, pied),
+             "parenthese/index.html": parenthese(en_tete, pied),
+             "parenthese/merci/index.html": merci(en_tete, pied),
+             "parenthese/merci.html": merci(en_tete, pied),
+             "parenthese/telechargement/index.html": telechargement(en_tete, pied),
+             "parenthese/telechargement.html": telechargement(en_tete, pied),
+             "liens/index.html": liens(en_tete, pied)}
+    if ATELIER_EN_LIGNE or APERCU:
+        pages["atelier/index.html"] = atelier(en_tete, pied)
+    for chemin, contenu in pages.items():
+        f = sortie / chemin
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(contenu, encoding="utf-8")
+
+    plan = sortie / "sitemap.xml"
+    xml = plan.read_text(encoding="utf-8")
+    jour = datetime.date.today().isoformat()
+    for chemin in ["/parenthese/"] + (["/atelier/"] if ATELIER_EN_LIGNE else []):
+        if f"papierpivoine.fr{chemin}</loc>" not in xml:
+            xml = xml.replace("</urlset>", f"  <url><loc>{SITE}{chemin}</loc><lastmod>{jour}</lastmod></url>\n</urlset>")
+    plan.write_text(xml, encoding="utf-8")
+    print(f"   {len(pages)} pages neuves (accueil, /parenthese/{', /atelier/' if 'atelier/index.html' in pages else ''})")
+    return list(pages)
+
+
+def _chemin_de(page, sortie):
+    rel = str(page.relative_to(sortie)).replace("\\", "/")
+    if rel == "index.html":
+        return "/"
+    return "/" + rel.removesuffix("index.html")
+
+
+AC = ' aria-current="page"'
+
+
+def menu(courant):
+    items = [("/", "Accueil"), ("/activites/", "Carnets d’activités")]
+    if ATELIER_EN_LIGNE:
+        items.append(("/atelier/", "L’Atelier"))
+    items += [("/newsletter/", "Newsletter"), ("/apropos/", "À propos"), ("/blog/", "Blog")]
+    def actif(url):
+        if url == "/":
+            return courant == "/"
+        return courant.startswith(url) or (url == "/activites/" and courant in ("/le-cocon-dautomne/", "/mon-cocon-d-hiver/", "/et-si/"))
+    liens = "".join(f'<a href="{u}"{AC if actif(u) else ""}>{t}</a>' for u, t in items)
+    cta = f'<a class="rf-cta" href="/parenthese/"{AC if courant.startswith("/parenthese/") else ""}>Ton cadeau</a>'
+    return liens + cta
+
+
+def decouvrir():
+    items = [("/parenthese/", "Ma petite parenthèse"), ("/activites/", "Carnets d’activités")]
+    if ATELIER_EN_LIGNE:
+        items.append(("/atelier/", "L’Atelier"))
+    items += [("/ecriture/", "Programme d’écriture"), ("/semaine-offerte/", "La semaine offerte"),
+              ("/7-permissions-pivoine/", "7 permissions PIVOINE"), ("/apropos/", "À propos"), ("/blog/", "Blog")]
+    return "".join(f'<a href="{u}">{t}</a>' for u, t in items)
+
+
+NAV = re.compile(r'(<nav class="(m?nav)"[^>]*>)(.*?)(</nav>)', re.S)
+DECOUVRIR = re.compile(r'(<div class="pp-eyebrow">Découvrir</div><div class="fcol">)(.*?)(</div>)', re.S)
+
+
+def finaliser(sortie, pages, erreurs):
+    (sortie / "assets" / "nl" / "refonte.css").write_text((ICI / "refonte.css").read_text(encoding="utf-8"), encoding="utf-8")
+    lien_css = f'<link rel="stylesheet" href="{CSS_URL}">'
+    menus = 0
+    for p in pages:
+        if not p.exists():
+            continue
+        t = p.read_text(encoding="utf-8")
+        nt = t
+        if lien_css in nt:  # la feuille des pages neuves en dernier, après celle du nouveau look
+            nt = nt.replace(lien_css + "\n", "").replace(lien_css, "")
+            nt = nt.replace("</head>", lien_css + "\n</head>", 1)
+        courant = _chemin_de(p, sortie)
+        if 'class="nav"' in nt or 'class="mnav"' in nt:
+            nt = NAV.sub(lambda m: m.group(1) + menu(courant) + m.group(4), nt)
+            menus += 1
+        nt = DECOUVRIR.sub(lambda m: m.group(1) + decouvrir() + m.group(3), nt)
+        if nt != t:
+            p.write_text(nt, encoding="utf-8")
+    print(f"→ refonte : feuille refonte.css, nouveau menu sur {menus} pages")
