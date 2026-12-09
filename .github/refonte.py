@@ -284,28 +284,13 @@ def accueil(en_tete, pied):
       <p class="rf-lead">Dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme. Écrire, colorier, jouer, un petit quiz : sans écran, sans score.</p>
       {coches()}
       {formulaire("rf-f1")}
+      <p class="rf-hero-lien"><a class="rf-lien" href="/parenthese/#pages">Tout voir en détail</a></p>
     </div>
     <div class="rf-hero-img">{eventail()}</div>
   </div>
 </section>
 
-<section class="rf-sec rf-sable">
-  <div class="rf-wrap">
-    <div class="rf-tete">
-      {surtitre("Ce qui t'attend")}
-      <h2 class="rf-titre">Dix parenthèses à <span class="rf-s">piocher</span></h2>
-      <p class="rf-lead">Pas d'ordre, pas de bonne réponse. Pioche la page qui te fait envie, selon l'énergie du moment.</p>
-    </div>
-    <ul class="rf-pages rf-pages-defile">
-{cartes_pages(False)}
-    </ul>
-    <p class="rf-glisse" aria-hidden="true">Glisse pour voir les dix pages</p>
-    {COMPTES}
-    <p class="rf-centre"><a class="rf-btn rf-btn-plein" href="#inscription">Je reçois mon cahier <span aria-hidden="true">→</span></a> <a class="rf-lien" href="/parenthese/">Tout voir en détail</a></p>
-  </div>
-</section>
-
-<section class="rf-sec rf-creme" id="carnets">
+<section class="rf-sec rf-sable" id="carnets">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("La Bibliothèque")}
@@ -422,7 +407,7 @@ def parenthese(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-creme">
+<section class="rf-sec rf-creme" id="pages">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Ce qui t'attend")}
@@ -812,7 +797,7 @@ def avis_accueil():
         f'<figcaption><span class="rf-amazon-nom">{_sans_typo(v["nom"])}</span> · avis Amazon du {v["date"]}</figcaption></figure>'
         for v in AVIS_AMAZON_AUTOMNE)
     return f'''
-<section class="rf-sec rf-sable" id="avis">
+<section class="rf-sec rf-creme" id="avis">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Sur Instagram et sur Amazon")}
