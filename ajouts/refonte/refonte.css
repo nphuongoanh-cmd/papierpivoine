@@ -297,3 +297,66 @@ body.rf .rf-lien-txt .rf-btn{margin-top:8px;padding:11px 22px;font-size:18px}
 }
 body.rf .rf-lien-txt .rf-chip{background:none;padding:0;border-radius:0;letter-spacing:.14em;color:var(--pf)}
 body.rf .rf-lien-txt .rf-chip-colorier{color:var(--foret)}
+
+
+/* ==== Dec 9, morning: her palette in its own balance (Camélia: « a bit too pink … use also deep forest green,
+   encre and other colors of my color palette »; SYSTEME_VISUEL: 60 % Papier and Sable, 25 % Encre,
+   10 % Forêt or Poudre, 5 % Pivoine, Sauge and Miel as touches). Titles back to Regular ink with one or two
+   words in Script; forest buttons and labels; sand sections; one forest band; the ink footer is in nouveau-look.css.
+   And only drawings from the sets she bought (refonte.py). ==== */
+body.rf{--sable:#E9DCCF;--sauge:#7A8B6F;--miel:#A97536;--clair:#FAF6F0}
+body.rf main > section.rf-sec.rf-sable{background:var(--sable)!important}
+body.rf main > section.rf-sec.rf-foret{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important;color:#F5EFE6}
+body.rf .rf-titre{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:400!important;color:var(--encre)!important;
+  font-size:clamp(36px,3.8vw,52px)!important;line-height:1.2!important}
+body.rf .rf-titre .rf-s{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;color:var(--pivoine)!important;
+  font-size:1.3em;line-height:.9;margin:0 .14em 0 .04em;white-space:nowrap}
+body.rf .rf-titre-hero{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;color:var(--pivoine)!important;
+  font-size:clamp(56px,6.4vw,88px)!important;line-height:1.02!important}
+body.rf .rf-titre-grand{font-size:clamp(44px,5vw,66px)!important;line-height:1.14!important;margin:4px 0 22px!important}
+body.rf .rf-titre-carte{font-size:clamp(30px,2.8vw,38px)!important}
+body.rf .rf-livre-t{font-family:"Atelier Fleur","EB Garamond",serif!important;font-weight:400!important;font-size:30px!important;line-height:1.2!important}
+body.rf .rf-livre-t a{color:var(--encre)!important}
+body.rf .rf-sur{color:var(--foret)!important}
+body.rf .rf-btn-plein{background:var(--foret)!important;border-color:var(--foret)!important;color:#F5EFE6!important;box-shadow:0 12px 24px -14px rgba(20,35,26,.7)}
+body.rf .rf-btn-plein:hover{background:var(--encre)!important;border-color:var(--encre)!important}
+body.rf .rf-btn-trait{color:var(--encre)!important;border-color:rgba(43,37,33,.32)!important}
+body.rf .rf-btn-trait:hover{background:var(--sable)!important;border-color:var(--encre)!important}
+body.rf .rf-lien{color:var(--foret)!important;text-decoration-color:var(--sauge)}
+body.rf .rf-lien:hover{text-decoration-color:var(--foret)}
+body.rf .rf-puce{width:22px!important;height:auto!important;flex:none;margin-top:5px}
+body.rf .rf-chip-decouvrir{background:var(--poudre);color:#7E3A33}
+body.rf .rf-chip-jouer{background:#F1E4CF;color:#6E4A1A}
+body.rf .rf-chip-colorier{background:#E2E8DB;color:var(--foret)}
+body.rf .rf-chip-ecrire{background:var(--sable);color:var(--encre)}
+body.rf :is(.rf-pg,.rf-livre,.rf-etapes li,.rf-faq details,.rf-fichier,.rf-suite-carte,.rf-attente,.rf-lien-carte,.rf-choix p,.rf-mot){background:var(--clair)!important}
+body.rf .rf-sable :is(.rf-pg,.rf-livre,.rf-etapes li,.rf-faq details,.rf-fichier,.rf-suite-carte,.rf-attente,.rf-lien-carte,.rf-choix p,.rf-mot,.rf-reco li,.rf-resultats li,.rf-conseils li,.rf-partage){background:var(--papier)!important}
+body.rf .rf-comptes li{background:var(--clair)}
+body.rf .rf-sable .rf-comptes li{background:var(--papier)}
+body.rf .rf-comptes b{color:var(--foret)}
+body.rf .rf-mot::before{color:var(--miel);opacity:.45}
+body.rf .rf-mot figcaption{color:var(--foret)}
+body.rf .rf-num,body.rf .rf-conseils li::before{background:var(--foret)!important;color:#F5EFE6!important}
+body.rf .rf-faq summary::after{background:var(--sable);color:var(--foret)}
+body.rf .rf-resultats b{color:var(--foret)}
+body.rf .rf-etapes img{width:96px!important;height:56px!important;object-fit:contain;object-position:right top}
+body.rf .rf-foret :is(p,.rf-lead,li){color:#F5EFE6!important}
+body.rf .rf-foret .rf-sur,body.rf .rf-foret .rf-titre{color:#F5EFE6!important}
+body.rf .rf-foret .rf-titre .rf-s{color:#F1D9D2!important}
+body.rf .rf-foret .nl-brin{background-image:url(/assets/nl/brin-creme.png)!important}
+html.nl-noel body.rf .rf-foret .nl-brin{background-image:url(/assets/nl/brin-noel-creme.png)!important}
+body.rf .rf-foret .rf-btn-plein{background:#A9524A!important;border-color:#A9524A!important;color:#FFFFFF!important}
+body.rf .rf-foret .rf-btn-plein:hover{background:#8F4038!important;border-color:#8F4038!important}
+body.rf .rf-badge-bientot{background:#8A5C25}
+body.rf .rf-bande{background:var(--sable)}
+body.rf .rf-bande .rf-sur{color:var(--foret)!important}
+body.rf .rf-bande-brin{opacity:.8}
+body.rf .rf-lien-cadeau{border-color:#C9D2C0;box-shadow:0 0 0 3px #E2E8DB,var(--ombre)}
+body.rf .rf-lien-txt .rf-chip{color:var(--foret)}
+@media (max-width:560px){
+  body.rf .rf-titre{font-size:34px!important}
+  body.rf .rf-titre-hero{font-size:54px!important}
+  body.rf .rf-titre-grand{font-size:42px!important}
+}
+/* on sand, the Script words take the deep peony #A9524A (3.9 : 1, AA for large text), as on the peony bands of Dec 6 */
+body.rf :is(.rf-sable,.rf-bande) :is(.rf-titre .rf-s,.rf-signature,.rf-aparte){color:#A9524A!important}

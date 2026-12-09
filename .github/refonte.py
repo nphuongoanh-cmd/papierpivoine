@@ -100,9 +100,8 @@ def ordre_livres(jour=None):
 
 
 # ── Petits morceaux ───────────────────────────────────────────────────────────
-COCHE = ('<svg class="rf-coche" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
-         '<circle cx="12" cy="12" r="11" fill="#F3E4DF"/><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" '
-         'stroke="#A9524A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# the bullet: a small flower from « 80 Sweet Little Illustrations » (bought), in sage
+COCHE = '<img class="rf-puce" src="/assets/rf/dessins/fleur-puce.webp" width="96" height="82" alt="">'
 
 
 def brin():
@@ -181,7 +180,7 @@ def carte_livre(cle):
     return f'''<article class="rf-livre">
   <a class="rf-livre-couv" href="{l['url']}"><img src="{l['img']}" width="600" height="900" alt="{E(l['alt'])}" loading="lazy"></a>
   <p class="rf-livre-pour">{l['pour']}</p>
-  <h3 class="rf-livre-t"><a href="{l['url']}">{l.get('titre_script', l['titre'])}</a></h3>
+  <h3 class="rf-livre-t"><a href="{l['url']}">{l['titre']}</a></h3>
   <p class="rf-livre-l">{l['ligne']}</p>
   <p class="rf-aparte">{l['aparte']}</p>
   <p class="rf-livre-prix">14,95 € · broché, sur Amazon</p>
@@ -189,7 +188,7 @@ def carte_livre(cle):
 </article>'''
 
 
-def bande_finale(ident="rf-f2", titre="Ta parenthèse t'attend.",
+def bande_finale(ident="rf-f2", titre='Ta <span class="rf-s">parenthèse</span> t\'attend.',
                  texte="Dix activités douces, un quiz pour te découvrir, et un guide pour en faire un vrai petit livret."):
     return f'''<section class="rf-sec rf-creme" id="inscription">
   <div class="rf-wrap">
@@ -276,11 +275,11 @@ def accueil(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Ce qui t'attend")}
-      <h2 class="rf-titre">Dix parenthèses à piocher</h2>
+      <h2 class="rf-titre">Dix parenthèses à <span class="rf-s">piocher</span></h2>
       <p class="rf-lead">Pas d'ordre, pas de bonne réponse. Pioche la page qui te fait envie, selon l'énergie du moment.</p>
     </div>
     <ul class="rf-pages rf-pages-defile">
@@ -296,7 +295,7 @@ def accueil(en_tete, pied):
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("La Bibliothèque")}
-      <h2 class="rf-titre">Mes carnets d'activités</h2>
+      <h2 class="rf-titre">Mes <span class="rf-s">carnets</span> d'activités</h2>
       <p class="rf-lead">Dans chaque carnet, des pages d'écriture guidées pour poser ce que tu ressens, et autour, des coloriages, des jeux et de petits tests pour les soirs où écrire te semble trop. Tu les ouvres pour le plaisir, un dimanche de pluie ou à la pause déjeuner. Pour toi, ou pour l'amie qui ressent tout.</p>
     </div>
     <div class="rf-livres">
@@ -306,15 +305,15 @@ def accueil(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-blanc" id="bientot">
+<section class="rf-sec rf-foret" id="bientot">
   <div class="rf-wrap rf-duo">
     <div class="rf-duo-img rf-bientot-img">
-      <img src="{D.format('carnet-ouvert')}" width="900" height="909" alt="" loading="lazy">
+      <img src="{D.format('carnet-ouvert-creme')}" width="900" height="909" alt="" loading="lazy">
       <span class="rf-badge rf-badge-bientot" aria-hidden="true"><span class="rf-badge-s">bientôt</span><span class="rf-badge-c">janvier</span></span>
     </div>
     <div class="rf-duo-txt">
       {surtitre("Bientôt · un nouveau carnet")}
-      <h2 class="rf-titre">Le carnet de celle qui ressent tout</h2>
+      <h2 class="rf-titre">Le carnet de celle qui <span class="rf-s">ressent tout</span></h2>
       <p class="rf-lead">C'est un journal guidé, avec 52 jeux d'écriture douce rangés par saison, pour se recharger au calme. Les jeux sont souvent joyeux et parfois un peu plus profonds, et aucun n'est obligatoire.</p>
       <p>Il arrive en janvier, à 14,95 €. Je l'annoncerai d'abord dans ma newsletter.</p>
       <p><a class="rf-btn rf-btn-plein" href="#inscription">Je veux être prévenue <span aria-hidden="true">→</span></a></p>
@@ -326,7 +325,7 @@ def accueil(en_tete, pied):
   <div class="rf-wrap rf-duo rf-duo-inverse">
     <div class="rf-duo-txt">
       {surtitre("Un petit mot")}
-      <h2 class="rf-titre">Moi, c'est Camélia</h2>
+      <h2 class="rf-titre">Moi, c'est <span class="rf-s">Camélia</span></h2>
       <p>Je suis hypersensible et introvertie, les deux. Des livres de développement perso, j'en ai acheté et commencé plusieurs dizaines. J'en ai fini certains, pas d'autres, et au final je ne sais pas si j'en ai vraiment appliqué quelque chose sur le long terme. J'avais envie de jouer, pas de « travailler sur moi ».</p>
       <p>Alors j'ai fait ces pages pour moi d'abord, avec Bao endormi à côté de mon carnet.</p>
       <p><a class="rf-btn rf-btn-trait" href="/apropos/">Mon histoire</a></p>
@@ -335,11 +334,11 @@ def accueil(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Ma newsletter")}
-      <h2 class="rf-titre">Ce qu'elles en disent</h2>
+      <h2 class="rf-titre">Ce qu'elles en <span class="rf-s">disent</span></h2>
     </div>
     <div class="rf-mots">
       <figure class="rf-mot"><blockquote>« Merci pour tes newsletters qui sont de réelles bouffées d'air frais. J'aimais déjà écrire et je tenais mon journal de pensée mais là c'est encore mieux avec les sujets que tu abordes. Merci du fond du cœur. »</blockquote><figcaption>Virginie</figcaption></figure>
@@ -394,16 +393,16 @@ def parenthese(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Pour qui")}
-      <h2 class="rf-titre">Tu te reconnais ? Moi aussi.</h2>
+      <h2 class="rf-titre">Tu te reconnais ? <span class="rf-s">Moi aussi.</span></h2>
     </div>
     <ul class="rf-reco">
-      <li><img src="{D.format('lune')}" width="240" height="225" alt="" loading="lazy"><span>Autour de toi, ça se calme. Ta tête, pas encore.</span></li>
-      <li><img src="{D.format('plaid')}" width="240" height="159" alt="" loading="lazy"><span>Tu as besoin de calme pour te recharger, et le téléphone ne te repose pas vraiment.</span></li>
-      <li><img src="{D.format('tasse-soucoupe')}" width="240" height="213" alt="" loading="lazy"><span>Tu rêves d'un moment rien qu'à toi, où personne ne note rien.</span></li>
+      <li><img src="{D.format('lune-feuillue')}" width="300" height="383" alt="" loading="lazy"><span>Autour de toi, ça se calme. Ta tête, pas encore.</span></li>
+      <li><img src="{D.format('bougie')}" width="300" height="649" alt="" loading="lazy"><span>Tu as besoin de calme pour te recharger, et le téléphone ne te repose pas vraiment.</span></li>
+      <li><img src="{D.format('tasse-fumante')}" width="300" height="520" alt="" loading="lazy"><span>Tu rêves d'un moment rien qu'à toi, où personne ne note rien.</span></li>
     </ul>
     <p class="rf-note rf-note-grande">C'est pour ces moments-là que j'ai fait ce petit cahier : pour moi d'abord, puis pour mes amies, et maintenant pour toi.</p>
   </div>
@@ -413,7 +412,7 @@ def parenthese(en_tete, pied):
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Ce qui t'attend")}
-      <h2 class="rf-titre">Dix parenthèses à piocher</h2>
+      <h2 class="rf-titre">Dix parenthèses à <span class="rf-s">piocher</span></h2>
       <p class="rf-lead">Pas d'ordre, pas de bonne réponse. Pioche la page qui te fait envie, selon l'énergie du moment.</p>
     </div>
     <ul class="rf-pages rf-pages-grille">
@@ -423,12 +422,12 @@ def parenthese(en_tete, pied):
   </div>
 </section>
 
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap rf-duo">
     <div class="rf-duo-img rf-quiz-img"><img src="{P.format('04')}" width="520" height="739" alt="Page du cahier : Ta parenthèse à toi, les quatre résultats du quiz" loading="lazy"></div>
     <div class="rf-duo-txt">
       {surtitre("Le petit plus")}
-      <h2 class="rf-titre">Quelle parenthèse es-tu ?</h2>
+      <h2 class="rf-titre">Quelle <span class="rf-s">parenthèse</span> es-tu ?</h2>
       <p class="rf-lead">Six questions tendres pour découvrir ce qui te recharge vraiment. Il n'y a que de jolis résultats.</p>
       <ul class="rf-resultats">
         {"".join(f'<li class="rf-res-{c}"><b>{t}</b><span>{d}</span></li>' for c, t, d in resultats)}
@@ -442,21 +441,21 @@ def parenthese(en_tete, pied):
   <div class="rf-wrap">
     <div class="rf-tete">
       {surtitre("Comment ça marche")}
-      <h2 class="rf-titre">Trois gestes, et c'est sur ta table</h2>
+      <h2 class="rf-titre">Trois gestes, et c'est sur ta <span class="rf-s">table</span></h2>
     </div>
     <ol class="rf-etapes">
-      <li><span class="rf-num">1</span><img src="{D.format('carnet-stylo')}" width="240" height="280" alt="" loading="lazy"><b>Tu t'inscris</b><span>Ton prénom, ton e-mail : dix secondes.</span></li>
-      <li><span class="rf-num">2</span><img src="{D.format('tasse-bureau')}" width="240" height="363" alt="" loading="lazy"><b>Tu confirmes</b><span>Un clic dans l'e-mail que je t'envoie, et ton cahier arrive juste après.</span></li>
-      <li><span class="rf-num">3</span><img src="{D.format('fauteuil')}" width="240" height="237" alt="" loading="lazy"><b>Tu imprimes, tu t'installes</b><span>À plat, ou plié en petit livret grâce au guide illustré.</span></li>
+      <li><span class="rf-num">1</span><img src="{D.format('coeur-aile')}" width="318" height="175" alt="" loading="lazy"><b>Tu t'inscris</b><span>Ton prénom, ton e-mail : dix secondes.</span></li>
+      <li><span class="rf-num">2</span><img src="{D.format('noeud')}" width="320" height="146" alt="" loading="lazy"><b>Tu confirmes</b><span>Un clic dans l'e-mail que je t'envoie, et ton cahier arrive juste après.</span></li>
+      <li><span class="rf-num">3</span><img src="{D.format('tasse-soucoupe')}" width="237" height="154" alt="" loading="lazy"><b>Tu imprimes, tu t'installes</b><span>À plat, ou plié en petit livret grâce au guide illustré.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap rf-duo rf-duo-inverse">
     <div class="rf-duo-txt">
       {surtitre("Qui t'écrit")}
-      <h2 class="rf-titre">Bonjour, moi c'est Camélia</h2>
+      <h2 class="rf-titre">Bonjour, moi c'est <span class="rf-s">Camélia</span></h2>
       <p>Je ressens tout, moi aussi, et je me recharge au calme. Derrière Papier Pivoine, pas d'équipe : ma table, du papier, une tisane, et mon chat Bao, testeur en chef très sérieux.</p>
       <p>Je fabrique des cahiers d'activités tout doux, imprimés, pliés et agrafés à la main. Celui-ci, je te l'offre.</p>
       <p class="rf-signature">Camélia (et Bao)</p>
@@ -469,7 +468,7 @@ def parenthese(en_tete, pied):
   <div class="rf-wrap rf-etroit">
     <div class="rf-tete">
       {surtitre("Tes questions")}
-      <h2 class="rf-titre">Avant de te lancer</h2>
+      <h2 class="rf-titre">Avant de te <span class="rf-s">lancer</span></h2>
     </div>
     <div class="rf-faq">
       {"".join(f'<details><summary>{q}</summary><p>{r}</p></details>' for q, r in FAQ)}
@@ -503,7 +502,7 @@ def merci(en_tete, pied):
   <div class="rf-wrap rf-etroit rf-centre">
     <p class="rf-etape">Étape 2 sur 3</p>
     {surtitre("Presque fini")}
-    <h1 class="rf-titre rf-titre-hero">Encore un clic</h1>
+    <h1 class="rf-titre rf-titre-grand">Encore un <span class="rf-s">clic</span></h1>
     <p class="rf-lead">Je viens de t'envoyer un e-mail pour vérifier ton adresse. Ouvre-le, clique sur le lien, et ton cahier arrive juste après.</p>
     <p class="rf-boutons">
       <a class="rf-btn rf-btn-plein" href="https://mail.google.com/mail/u/0/#search/from%3Acamelia%40camelianguyen.fr" target="_blank" rel="noopener">Ouvrir Gmail</a>
@@ -513,11 +512,11 @@ def merci(en_tete, pied):
     <p class="rf-note">S'il n'est pas là, regarde dans les promotions ou les indésirables. Il vient de : <b>{_adresse()}</b></p>
   </div>
 </section>
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap rf-etroit">
     <div class="rf-tete">
       {surtitre("Petit conseil")}
-      <h2 class="rf-titre">Pour que mes e-mails arrivent au bon endroit</h2>
+      <h2 class="rf-titre">Pour que mes e-mails arrivent au bon <span class="rf-s">endroit</span></h2>
     </div>
     <ol class="rf-conseils">
       <li><b>Tu l'as trouvé dans les promotions ou les indésirables ?</b><span>Glisse-le dans ta boîte principale : mes prochains e-mails arriveront au bon endroit.</span></li>
@@ -552,7 +551,7 @@ def telechargement(en_tete, pied):
   <b>{titre}</b><span class="rf-fichier-m">{meta} · {_taille_pdf(nom)}</span><span>{texte}</span>
   <a class="rf-btn rf-btn-plein" href="/parenthese/fichiers/{nom}" download>Télécharger <span aria-hidden="true">↓</span></a>
 </li>''' for nom, chip, titre, meta, texte in fichiers)
-    atelier = (f'''<a class="rf-suite-carte" href="/atelier/"><img src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+    atelier = (f'''<a class="rf-suite-carte" href="/atelier/"><img src="{D.format('petite-maison')}" width="360" height="162" alt="" loading="lazy">
       <b>L'Atelier</b><span>Mes petits cahiers faits à ma table, pliés et agrafés un par un.</span><span class="rf-lien">Découvrir</span></a>''' if ATELIER_EN_LIGNE else "")
     livres = "".join(f'<img src="{LIVRES[c]["img"]}" width="600" height="900" alt="" loading="lazy">' for c in ordre_livres())
     corps = f'''
@@ -560,7 +559,7 @@ def telechargement(en_tete, pied):
   <div class="rf-wrap rf-etroit rf-centre">
     <p class="rf-etape">C'est confirmé</p>
     {surtitre("Bienvenue")}
-    <h1 class="rf-titre rf-titre-hero">Ton cahier est là</h1>
+    <h1 class="rf-titre rf-titre-grand">Ton <span class="rf-s">cahier</span> est là</h1>
     <p class="rf-lead">Te voilà. Voici ta petite parenthèse : trois fichiers à télécharger maintenant. Je te les ai aussi envoyés par e-mail, pour les retrouver quand tu veux.</p>
   </div>
   <div class="rf-wrap">
@@ -571,11 +570,11 @@ def telechargement(en_tete, pied):
     </div>
   </div>
 </section>
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap rf-etroit">
     <div class="rf-tete">
       {surtitre("Et maintenant ?")}
-      <h2 class="rf-titre">Ta première parenthèse</h2>
+      <h2 class="rf-titre">Ta première <span class="rf-s">parenthèse</span></h2>
     </div>
     <ol class="rf-conseils">
       <li><b>Commence par le quiz</b><span>Page 3 : six questions pour découvrir quelle parenthèse tu es. Cinq minutes, une tisane, un crayon.</span></li>
@@ -620,27 +619,27 @@ def atelier(en_tete, pied):
   </div>
   <div class="rf-wrap rf-attentes">
     <article class="rf-attente">
-      <img src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+      <img src="{D.format('carnet-ouvert')}" width="900" height="909" alt="" loading="lazy">
       <p class="rf-sur">Les cahiers faits main</p>
-      <h2 class="rf-titre rf-titre-carte">Mes petits cahiers</h2>
+      <h2 class="rf-titre rf-titre-carte">Mes petits <span class="rf-s">cahiers</span></h2>
       <p>Des cahiers d'activités imprimés chez moi, puis pliés et agrafés à la main, un par un.</p>
       {formulaire("rf-a1", "Préviens-moi", KIT_ATTENTE_CAHIERS or KIT_PARENTHESE, note, "rf-form-colonne")}
     </article>
     <article class="rf-attente">
-      <img src="{D.format('post-it')}" width="240" height="240" alt="" loading="lazy">
+      <img src="{D.format('coeur-aile')}" width="318" height="175" alt="" loading="lazy">
       <p class="rf-sur">La lettre papier</p>
-      <h2 class="rf-titre rf-titre-carte">Une lettre, sur papier</h2>
+      <h2 class="rf-titre rf-titre-carte">Une lettre, sur <span class="rf-s">papier</span></h2>
       <p>Une jolie lettre de ma part, dans ta boîte aux lettres. Je réfléchis encore à ce qu'il y aura dedans, au rythme et au prix.</p>
       {formulaire("rf-a2", "Préviens-moi", KIT_ATTENTE_LETTRE or KIT_PARENTHESE, note, "rf-form-colonne")}
     </article>
   </div>
 </section>
-<section class="rf-sec rf-blanc">
+<section class="rf-sec rf-sable">
   <div class="rf-wrap rf-duo">
     <div class="rf-duo-img">{eventail(petit=True)}</div>
     <div class="rf-duo-txt">
       {surtitre("En attendant")}
-      <h2 class="rf-titre">Fais ton propre petit livret</h2>
+      <h2 class="rf-titre">Fais ton propre petit <span class="rf-s">livret</span></h2>
       <p class="rf-lead">Ma petite parenthèse, c'est dix activités à imprimer et un guide illustré pour les plier et les agrafer en un petit cahier A5.</p>
       <p><a class="rf-btn rf-btn-plein" href="/parenthese/">Je reçois mon cahier <span aria-hidden="true">→</span></a></p>
     </div>
@@ -677,7 +676,7 @@ def liens(en_tete, pied):
 </li>''')
     if ATELIER_EN_LIGNE:
         cartes.append(f'''<li class="rf-lien-carte">
-  <img class="rf-lien-img rf-lien-dessin" src="{D.format('agrafeuse')}" width="240" height="107" alt="" loading="lazy">
+  <img class="rf-lien-img rf-lien-dessin" src="{D.format('petite-maison')}" width="360" height="162" alt="" loading="lazy">
   <span class="rf-lien-txt"><span class="rf-chip rf-chip-ecrire">Bientôt</span>
   <b>L'Atelier</b><span>Mes petits cahiers faits à ma table, pliés et agrafés un par un, et une lettre sur papier.</span>
   <a class="rf-btn rf-btn-trait" href="/atelier/">Être prévenue</a></span>
@@ -695,7 +694,7 @@ def liens(en_tete, pied):
     corps = f'''
 <section class="rf-sec rf-creme rf-court rf-liens">
   <div class="rf-wrap rf-etroit rf-centre">
-    <h1 class="rf-titre rf-titre-hero">Pour quand ta tête est trop pleine</h1>
+    <h1 class="rf-titre rf-titre-grand">Pour quand ta tête est <span class="rf-s">trop pleine</span></h1>
     <p class="rf-lead">De l'écriture douce pour les femmes hypersensibles et introverties. Un stylo, quelques minutes, et une page rien qu'à toi.</p>
   </div>
   <div class="rf-wrap rf-etroit">

@@ -143,65 +143,77 @@ main hr{border:0;height:30px;margin:2.2em auto;background:url(/assets/nl/brin-se
    cream and cream on white; light header and footer with the colour logo; one soft rose band at most.
    The new pages (home, /parenthese/, /atelier/) have their own sheet, refonte.css, built on the same rules. ==== */
 html body{background:#F5EFE6!important;color:#2B2521}
-body:not(.rf) main > section:nth-of-type(odd){background:#F5EFE6!important}
-body:not(.rf) main > section:nth-of-type(even){background:#FFFCF8!important}
-body:not(.rf) main > section{background-image:none!important}
+body:not(.rf) main > section:not(.band-pink):nth-of-type(odd){background:#F5EFE6!important}
+body:not(.rf) main > section:not(.band-pink):nth-of-type(even){background:#E9DCCF!important}
+body:not(.rf) main > section:not(.band-pink){background-image:none!important}
 /* the waves and angled edges drawn in the old section colours */
 main > section::before,main > section::after,div.top::after,div.night::after{display:none!important}
 svg.edge,div.top > svg:last-child,div.night > svg:last-child{display:none!important}
 /* the book pages' coloured heroes (ET SI… ?, Mon cocon d'hiver) become rose clair and cream */
-div.top{background:#F3E4DF!important}
+div.top{background:#E9DCCF!important}
 div.night{background:#FFFCF8!important}
 div.top h1,div.top h1 *,.night h1,.night h1 *,.play h2,.play h2 *{color:#2B2521!important}
 div.top :is(p,li,small,.eyebrow,.kick,.hand,.aside),.night :is(p,li,small,.eyebrow,.kick),.play .eyebrow{color:#2B2521!important}
 div.top :is(h1 em,h1 i,mark,.hl,.nl-script),.night :is(h1 em,h1 i,mark,.hl,.nl-script){color:#C8645A!important}
 /* header and footer */
-header.top,header.site-head{background:rgba(255,252,248,.96)!important;border-bottom:1px solid #EADFD3!important;backdrop-filter:saturate(1.2) blur(6px)}
+header.top,header.site-head{background:rgba(245,239,230,.97)!important;border-bottom:1px solid #E2D4C4!important;backdrop-filter:saturate(1.2) blur(6px)}
 header.top .burger,header.top .nav-toggle,header.site-head button{color:#2B2521!important}
 .nav-toggle span,.burger span,.menu-btn span{background:#2B2521!important}
 .nav a{color:#2B2521!important}
-.nav a.rf-cta{background:#A9524A!important;color:#FFFFFF!important;border-radius:999px;padding:9px 20px!important;font-weight:700!important;text-decoration:none!important;line-height:1.2}
-.nav a.rf-cta:hover,.nav a.rf-cta[aria-current=page]{background:#8F4038!important;color:#FFFFFF!important;text-decoration:none!important}
-.mnav a.rf-cta{color:#8F4038!important;font-weight:700!important}
-footer,footer.site,footer.site-foot{background:#EFE6DA!important;color:#2B2521!important;border-top:1px solid #E4D7C9}
-footer :is(a,p,li,h4,small,span){color:#2B2521!important}
-footer :is(.pp-eyebrow,.ftag,.tag){color:#8F4038!important}
-footer :is(.fsocial a){background:transparent!important;border-color:rgba(43,37,33,.28)!important;color:#2B2521!important}
+.nav a.rf-cta{background:#2F4A3A!important;color:#FFFFFF!important;border-radius:999px;padding:9px 20px!important;font-weight:700!important;text-decoration:none!important;line-height:1.2}
+.nav a.rf-cta:hover,.nav a.rf-cta[aria-current=page]{background:#2B2521!important;color:#FFFFFF!important;text-decoration:none!important}
+.mnav a.rf-cta{color:#2F4A3A!important;font-weight:700!important}
+footer,footer.site,footer.site-foot{background:#2B2521!important;color:#F5EFE6!important;border-top:0}
+footer :is(a,p,li,h4,small,span){color:#EFE6DA!important}
+footer :is(.pp-eyebrow,.ftag,.tag){color:#E9DCCF!important}
+footer :is(.fsocial a){background:transparent!important;border-color:rgba(245,239,230,.4)!important;color:#F5EFE6!important}
+footer svg{color:#F5EFE6}
 .bar{background:#FFFCF8!important;color:#2B2521!important;border-top:1px solid #EADFD3!important;box-shadow:0 -10px 30px -20px rgba(80,48,36,.35)}
 .bar :is(b,strong,span,p,small,div):not(.btn){color:#2B2521!important}
 /* her small sprig above the section labels, deep peony; the pine sprig in December */
-.nl-brin{background-image:url(/assets/nl/brin-pivoine.png)!important}
+.nl-brin{background-image:url(/assets/nl/brin-sauge.png)!important}
 html.nl-noel .nl-brin{background-image:url(/assets/nl/brin-noel.png)!important}
 img.nl-dessin{filter:none!important}
-/* short section titles in Script Bold, deep peony (tagged by nouveau_look.py), like the freebie */
-h2.nl-h2-script{font-family:"Atelier Fleur Script","Atelier Fleur",Georgia,serif!important;font-weight:700!important;font-style:normal!important;
-  color:#C8645A!important;font-size:clamp(40px,4.4vw,58px)!important;line-height:1.12!important;letter-spacing:0!important}
-h2.nl-h2-script :is(em,i,mark,.hl,.nl-script,span){font:inherit!important;color:inherit!important;background:none!important;padding:0!important}
-h2.nl-h2-script .nl-gap{display:none!important}
 /* cards: rounded, a soft shadow; white on cream sections, cream on white sections */
-body:not(.rf) main > section:nth-of-type(odd) :is(.card,.pillar,.quote,.says figure,.steps li,.ways div,.recog li,.values .card,.reads .card,.faq details,.giftbox,.offer,.letter,.mot,.step3,.facts li,.weeks li,.pf-tile,.chap,.mcard,.pp-answer,.pp-offer,.pp-help,.pp-ex,.pp-q,.pp-quote,.pp-src,.next,.gift,.price,.inside4 .feat){background:#FFFCF8!important}
+body:not(.rf) main > section:nth-of-type(odd) :is(.card,.pillar,.quote,.says figure,.steps li,.ways div,.recog li,.values .card,.reads .card,.faq details,.giftbox,.offer,.letter,.mot,.step3,.facts li,.weeks li,.pf-tile,.chap,.mcard,.pp-answer,.pp-offer,.pp-help,.pp-ex,.pp-q,.pp-quote,.pp-src,.next,.gift,.price,.inside4 .feat){background:#FAF6F0!important}
 body:not(.rf) main > section:nth-of-type(even) :is(.card,.pillar,.quote,.says figure,.steps li,.ways div,.recog li,.values .card,.reads .card,.faq details,.giftbox,.offer,.letter,.mot,.step3,.facts li,.weeks li,.pf-tile,.chap,.mcard,.pp-answer,.pp-offer,.pp-help,.pp-ex,.pp-q,.pp-quote,.pp-src,.next,.gift,.price,.inside4 .feat){background:#F5EFE6!important}
 body:not(.rf) main :is(.card,.pillar,.quote,.says figure,.steps li,.ways div,.recog li,.values .card,.reads .card,.giftbox,.offer,.letter,.mot,.step3,.pf-tile,.chap,.mcard,.next,.gift){border-radius:22px!important;border:1px solid #EADFD3!important;box-shadow:0 1px 0 rgba(43,37,33,.04),0 22px 44px -32px rgba(80,48,36,.42)!important}
 body:not(.rf) main .faq details{border-radius:18px!important;border:1px solid #EADFD3!important}
-/* the old forest band becomes the one soft rose band */
-.band-pink{background:#F3E4DF!important;background-image:none!important;color:#2B2521!important}
-.band-pink :is(h1,h2,h3,p,li,.eyebrow,.pp-eyebrow,.kick){color:#2B2521!important}
-.band-pink img{filter:none!important}
-.band-pink .btn,.band-pink a.btn{background:#A9524A!important;color:#FFFFFF!important;border-color:#A9524A!important}
-.band-pink .btn.ghost{background:transparent!important;color:#8F4038!important;border:1.5px solid #C8645A!important}
 /* buttons: deep peony pills, white text (AA) */
-.btn,a.btn,button.btn,a.cta{background:#A9524A!important;border-color:#A9524A!important;color:#FFFFFF!important;border-radius:999px!important}
-.btn:hover,a.cta:hover{background:#8F4038!important;border-color:#8F4038!important}
-.btn.ghost,a.btn.ghost{background:transparent!important;color:#8F4038!important;border:1.5px solid #D9A79F!important}
-.btn.ghost:hover{background:#F3E4DF!important}
+.btn,a.btn,button.btn,a.cta{background:#2F4A3A!important;border-color:#2F4A3A!important;color:#F5EFE6!important;border-radius:999px!important}
+.btn:hover,a.cta:hover{background:#2B2521!important;border-color:#2B2521!important}
+.btn.ghost,a.btn.ghost{background:transparent!important;color:#2B2521!important;border:1.5px solid rgba(43,37,33,.32)!important}
+.btn.ghost:hover{background:#E9DCCF!important}
 /* the hand-written asides next to the hero drawings: Script Bold, deep peony */
 html body .hero-art .note{color:#C8645A!important;font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;font-style:normal!important;font-size:34px!important;line-height:1.15!important;z-index:2}
 @media (max-width:700px){html body .hero-art .note{font-size:28px!important}}
 @media (max-width:700px){html body .hero-art img.nl-dessin{height:200px!important;max-height:none!important;width:auto!important;margin:0 auto 8px!important}}
-.chips a[aria-current=page]{background:#A9524A!important;border-color:#A9524A!important;color:#FFFFFF!important}
+.chips a[aria-current=page]{background:#2F4A3A!important;border-color:#2F4A3A!important;color:#F5EFE6!important}
 .tape{color:#2B2521!important}
 /* the book pages' own light-on-colour text (ET SI… ?, Mon cocon d'hiver), now on light paper */
 div.top a:not(.btn):not(.cta),.night a:not(.btn):not(.cta){color:#2B2521!important}
 section.hero .lead .title,section.hero .title{color:#8F4038!important}
 section.play :is(p,li,small,dt,dd,figcaption){color:#2B2521!important}
 section.play :is(.aside,.hand){color:#C8645A!important}
+/* Dec 9, morning: her palette in its balance on every page (Camélia: « a bit too pink »): forest buttons, sand sections,
+   the forest band of her visual system back, an ink footer with the cream logo, the sage sprig; the pop-up's button too */
+[id^=ppl] button[type=submit],[id^=ppl] .ppl-btn{background:#2F4A3A!important;border-color:#2F4A3A!important;color:#F5EFE6!important}
+.band-pink .nl-brin{display:none}
+footer .nl-logo{filter:none!important}
+html body #ppl-btn{background:#2F4A3A!important;border-color:#2F4A3A!important;color:#F5EFE6!important}
+html body #ppl-btn:hover{background:#2B2521!important}
+html body #ppl-kick,html body .ppl-done-kick{background:#E9DCCF!important;color:#2F4A3A!important}
+/* the « Commence par un cadeau » box, the objection notes and the small badges: sand and paper rather than pink */
+body:not(.rf) main > section:nth-of-type(odd) div.nl{background:#E9DCCF!important}
+body:not(.rf) main > section:nth-of-type(even) div.nl{background:#F5EFE6!important}
+body:not(.rf) main article.note{background:#FAF6F0!important}
+body:not(.rf) main span.badge{background:#E9DCCF!important;color:#2B2521!important}
+/* on sand (the even sections and the book heroes), the Script accents and numbers take the deep peony #A9524A (AA large) */
+body:not(.rf) main > section:nth-of-type(even) :is(h1,h2,h3,h4) :is(em,i,mark,.hl,.nl-script),
+body:not(.rf) main > section:nth-of-type(even) :is(.hl,.nl-script,span.n),
+div.top :is(h1,h2,h3) :is(em,i,mark,.hl,.nl-script),div.top :is(.hl,.nl-script){color:#A9524A!important}
+/* the small labels in forest, as on the new pages; cream on the forest band */
+body:not(.rf) main :is(.eyebrow,.kick,.pp-eyebrow){color:#2F4A3A!important}
+body:not(.rf) main .band-pink :is(.eyebrow,.kick,.pp-eyebrow){color:#F5EFE6!important}
+/* the forest band keeps its forest and its grain inside the alternation */
+body:not(.rf) main > section.band-pink{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important}
