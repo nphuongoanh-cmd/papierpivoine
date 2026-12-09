@@ -772,13 +772,13 @@ def _video_avis(a):
 # Les avis Amazon de Le cocon d'automne (captures de Camélia, 9 déc.), mot pour mot : titre et texte tels
 # qu'Amazon les affiche, le prénom (ou le pseudo) tel qu'il apparaît, la date ; ni étoiles ni « Achat vérifié ».
 AVIS_AMAZON_AUTOMNE = [
-    dict(nom="Véronique", date="10 novembre 2026",
+    dict(nom="Véronique", date="10 novembre 2026", etoiles=5,
          titre="Un rituel chaque ~ une parenthèse à s’offrir",
          texte=["Ce carnet m’apporte énormément au quotidien. Il me permet de faire une pause, de prendre un moment rien que pour moi et de me recentrer. J’aime beaucoup son côté joliment décoré, tout en restant simple et agréable à utiliser. J’étais justement à la recherche d’un outil du quotidien qui soit à la fois joli, pratique et épuré, quelque chose dont je ne me lasse pas au fil du temps. Et c’est exactement ce que j’ai trouvé avec ce carnet. Il est devenu un petit rendez-vous avec moi-même que j’apprécie chaque jour."]),
-    dict(nom="La dévoreuses de livres", date="19 novembre 2026",
+    dict(nom="La dévoreuses de livres", date="19 novembre 2026", etoiles=5,
          titre="Un vrai moment pour soi",
          texte=["C'est une très belle découverte. J'étais un peu sceptique au départ mais finalement j'adore car c'est vraiment un carnet cocooning...et j'en avais bien besoin. Il y a des jeux du coloriage de l'écriture et c'est vraiment ça qui est super. Très différent des autres carnets. D'ailleurs je vais m'acheter les autres carnets également 🥰"]),
-    dict(nom="Elodie", date="12 novembre 2026",
+    dict(nom="Elodie", date="12 novembre 2026", etoiles=5,
          titre="Une parenthèse bien-être",
          texte=["Ce carnet aurait pu s'appeler \"un temps pour soi\"", "Une véritable parenthèse qui fait du bien 🥰"]),
 ]
@@ -786,6 +786,16 @@ AVIS_AMAZON_AUTOMNE = [
 
 def _sans_typo(t):
     return brut(html.escape(t, quote=False))
+
+
+# Les étoiles qu'elle a vraiment données sur Amazon (Camélia, 9 déc. : « Yes please »), en miel, jamais une moyenne.
+ETOILE = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.85 6.03 6.62.78-4.9 '
+          '4.53 1.3 6.54L12 17.2l-5.87 3.28 1.3-6.54-4.9-4.53 6.62-.78z"/></svg>')
+
+
+def etoiles(n):
+    vides = ETOILE.replace("<svg ", '<svg class="rf-etoile-vide" ')
+    return f'<p class="rf-amazon-etoiles" role="img" aria-label="{n} étoiles sur 5">{ETOILE * n}{vides * (5 - n)}</p>'
 
 
 def avis_accueil():
@@ -797,7 +807,7 @@ def avis_accueil():
         f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>'
         for a in AVIS_HIVER)
     amazon = "".join(
-        f'<figure class="rf-amazon"><p class="rf-amazon-titre">{_sans_typo(v["titre"])}</p>'
+        f'<figure class="rf-amazon">{etoiles(v["etoiles"])}<p class="rf-amazon-titre">{_sans_typo(v["titre"])}</p>'
         f'<blockquote>{"".join("<p>" + _sans_typo(p) + "</p>" for p in v["texte"])}</blockquote>'
         f'<figcaption><span class="rf-amazon-nom">{_sans_typo(v["nom"])}</span> · avis Amazon du {v["date"]}</figcaption></figure>'
         for v in AVIS_AMAZON_AUTOMNE)

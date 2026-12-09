@@ -393,6 +393,9 @@ body.rf .rf-avis-livre cite{font-style:italic}
 body.rf .rf-avis-livre-2{margin-top:64px}
 body.rf .rf-amazon-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;max-width:1080px;margin:0 auto 18px}
 body.rf .rf-amazon{margin:0;background:#F5EFE6;border-radius:18px;padding:24px 24px 20px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
+body.rf .rf-amazon-etoiles{display:flex;gap:3px;margin:0 0 10px;color:#A97536}
+body.rf .rf-amazon-etoiles svg{display:block;width:18px;height:18px;fill:currentColor}
+body.rf .rf-amazon-etoiles .rf-etoile-vide{fill:none;stroke:currentColor;stroke-width:1.6}
 body.rf .rf-amazon-titre{margin:0 0 10px;font-size:21px;font-weight:700;line-height:1.3;color:#2B2521}
 body.rf .rf-amazon blockquote{margin:0;padding:0;border:0;font-style:normal;font-size:18px;line-height:1.55;color:#2B2521}
 body.rf .rf-amazon blockquote p{margin:0 0 .6em}
