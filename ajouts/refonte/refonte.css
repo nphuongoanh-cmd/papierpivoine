@@ -360,3 +360,27 @@ body.rf .rf-lien-txt .rf-chip{color:var(--foret)}
 }
 /* on sand, the Script words take the deep peony #A9524A (3.9 : 1, AA for large text), as on the peony bands of Dec 6 */
 body.rf :is(.rf-sable,.rf-bande) :is(.rf-titre .rf-s,.rf-signature,.rf-aparte){color:#A9524A!important}
+
+/* « Ce qu'elles en disent » on /mon-cocon-d-hiver/ (Dec 9): the creators' videos and captions.
+   That page isn't a body.rf page, so these rules are scoped to the section itself. */
+section.rf-avis{padding:40px 0 100px}
+section.rf-avis h2{text-align:center}
+.rf-avis .rf-avis-grille{display:grid;gap:36px;margin-top:34px}
+.rf-avis .rf-avis-2{grid-template-columns:1fr 1fr}
+.rf-avis .rf-avis-carte{margin:0;background:#FAF6F0;border-radius:18px;padding:28px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
+.rf-avis .rf-avis-1 .rf-avis-carte{max-width:920px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start}
+.rf-avis .rf-avis-2 .rf-avis-video{max-width:300px;margin:0 auto 24px}
+.rf-avis .rf-avis-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#2B2521;object-fit:cover}
+.rf-avis .rf-avis-legende{margin:0;padding:0;border:0;quotes:none;font-style:normal;color:#2B2521;font-size:19px;line-height:1.6}
+.rf-avis .rf-avis-legende::before{content:"«";display:block;font-size:56px;line-height:.8;color:#A97536;opacity:.55;margin-bottom:6px}
+.rf-avis .rf-avis-legende p{margin:0 0 .75em}
+.rf-avis .rf-avis-qui{margin:18px 0 2px;font-size:18px}
+.rf-avis .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
+.rf-avis .rf-avis-mention{margin:0;font-size:16px;color:#5C524B}
+@media (max-width:860px){
+  .rf-avis .rf-avis-2{grid-template-columns:1fr}
+  .rf-avis .rf-avis-1 .rf-avis-carte{grid-template-columns:1fr;gap:22px}
+  section.rf-avis{padding:32px 0 76px}
+  .rf-avis .rf-avis-carte{padding:20px}
+  .rf-avis .rf-avis-video{max-width:300px;margin:0 auto}
+}

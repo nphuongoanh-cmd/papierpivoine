@@ -711,6 +711,42 @@ def liens(en_tete, pied):
 
 
 # ── Construire, puis finir ────────────────────────────────────────────────────
+# « Ce qu'elles en disent » sur /mon-cocon-d-hiver/ : la vidéo et la légende de chaque créatrice
+# (TEMOIGNAGES, « Collaborators' words about the books »). Les légendes restent mot pour mot,
+# telles qu'elles les ont écrites, sans typographie ajoutée (Camélia, 9 déc. : « keep the wording
+# exactly as it is »). La vidéo de Sarah est hébergée sur le site (son accord du 29 nov.).
+AVIS_HIVER = [
+    dict(compte="readandcie", lien="https://www.instagram.com/readandcie/",
+         video="/assets/rf/avis/readandcie-mon-cocon-d-hiver.mp4",
+         affiche="/assets/rf/avis/readandcie-mon-cocon-d-hiver.webp",
+         mention="en collaboration avec Papier Pivoine",
+         legende=[
+             "Lorsque j'ai reçu ce carnet et que j'ai pris le temps de le découvrir, j'ai tout de suite compris que j'allais prendre du plaisir.",
+             "Entre le travail d'écriture autour de soi, les petits quiz hivernaux, ce carnet est une véritable invitation à prendre soin de soi.",
+             "J'y ai découvert un univers rempli de douceur et de bienveillance, qui est la pour nous aider à relâcher la pression, à mieux nous connaître, et à nous accorder un moment rien qu'à nous.",
+             "C'est un concept qui peut convenir à beaucoup de personnes, (et pas uniquement aux plus anxieuses).",
+             "C'est aussi une très jolie idée de cadeau à glisser sous le sapin à Noël.",
+         ]),
+]
+
+
+def section_avis(avis):
+    cartes = []
+    for a in avis:
+        legende = "".join(f"<p>{html.escape(ligne, quote=False)}</p>" for ligne in a["legende"])
+        cartes.append(
+            f'<figure class="rf-avis-carte">'
+            f'<div class="rf-avis-video"><video controls playsinline preload="none" width="360" height="640" '
+            f'poster="{a["affiche"]}" aria-label="La vidéo de @{a["compte"]} sur Mon cocon d’hiver">'
+            f'<source src="{a["video"]}" type="video/mp4"></video></div>'
+            f'<figcaption><blockquote class="rf-avis-legende">{legende}</blockquote>'
+            f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
+            f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>')
+    return (f'<section class="rf-avis" id="elles-en-parlent"><div class="wrap">'
+            f'<h2>Ce qu’elles en <mark>disent</mark></h2>'
+            f'<div class="rf-avis-grille rf-avis-{len(avis)}">{"".join(cartes)}</div></div></section>\n')
+
+
 EN_TETE = re.compile(r'<a class="skip".*?</header>', re.S)
 PIED = re.compile(r'<footer class="site">.*?</footer>', re.S)
 
@@ -732,6 +768,11 @@ def construire(sortie, erreurs):
             shutil.copy2(f, cible / f.name)
     for f in (ICI / "img").glob("og-*.jpg"):
         shutil.copy2(f, sortie / "assets" / "rf" / f.name)
+    avis = sortie / "assets" / "rf" / "avis"
+    avis.mkdir(parents=True, exist_ok=True)
+    for f in (ICI / "avis").glob("*"):
+        if f.suffix in (".mp4", ".webp"):
+            shutil.copy2(f, avis / f.name)
     pdf = sortie / "parenthese" / "fichiers"
     pdf.mkdir(parents=True, exist_ok=True)
     for f in (ICI / "fichiers").glob("*.pdf"):
@@ -802,6 +843,19 @@ DECOUVRIR = re.compile(r'(<div class="pp-eyebrow">Découvrir</div><div class="fc
 def finaliser(sortie, pages, erreurs):
     (sortie / "assets" / "nl" / "refonte.css").write_text((ICI / "refonte.css").read_text(encoding="utf-8"), encoding="utf-8")
     lien_css = f'<link rel="stylesheet" href="{CSS_URL}">'
+    hiver = sortie / "mon-cocon-d-hiver" / "index.html"
+    if AVIS_HIVER and hiver.exists():
+        t = hiver.read_text(encoding="utf-8")
+        ancre = '<section class="notes">'
+        if 'class="rf-avis"' in t:
+            pass
+        elif ancre in t:
+            t = t.replace(ancre, section_avis(AVIS_HIVER) + ancre, 1)
+            if lien_css not in t:
+                t = t.replace("</head>", lien_css + "\n</head>", 1)
+            hiver.write_text(t, encoding="utf-8")
+        else:
+            erreurs.append("refonte : « Ce que tu te dis peut-être » introuvable sur /mon-cocon-d-hiver/, avis non ajoutés")
     menus = 0
     for p in pages:
         if not p.exists():
