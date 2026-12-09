@@ -218,7 +218,8 @@ body.rf .rf-suite-couv img:nth-child(3){transform:rotate(4deg)}
 /* ---- /atelier/ ---- */
 body.rf .rf-attentes{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1000px;margin-top:56px}
 body.rf .rf-attente{background:var(--blanc);border:1px solid var(--trait);border-radius:28px;padding:40px 36px;box-shadow:var(--ombre);display:flex;flex-direction:column}
-body.rf .rf-attente > img{height:72px!important;width:auto!important;margin-bottom:18px}
+/* each drawing keeps its own shape (the column card used to stretch it to the card's width), and the two fit the same small box: the wide stapler and the square notes look the same size */
+body.rf .rf-attente > img{align-self:flex-start;width:112px!important;height:62px!important;max-width:none!important;object-fit:contain;object-position:left bottom;margin-bottom:20px}
 body.rf .rf-attente .rf-titre{margin-bottom:12px!important}
 body.rf .rf-attente > p:not(.rf-sur){margin-bottom:22px!important}
 body.rf .rf-attente .rf-form{margin-top:auto}
