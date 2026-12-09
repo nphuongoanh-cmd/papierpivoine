@@ -217,3 +217,12 @@ body:not(.rf) main :is(.eyebrow,.kick,.pp-eyebrow){color:#2F4A3A!important}
 body:not(.rf) main .band-pink :is(.eyebrow,.kick,.pp-eyebrow){color:#F5EFE6!important}
 /* the forest band keeps its forest and its grain inside the alternation */
 body:not(.rf) main > section.band-pink{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important}
+/* Dec 9: with « Semaine offerte » back in the menu, the full menu needs a little over 900 px;
+   from 701 to 900 px (tablets held upright) the menu folds into the burger, as on phones, instead of wrapping */
+@media (min-width:701px) and (max-width:900px){
+ .nav{display:none!important}
+ .burger{display:inline-flex!important}
+ .top.open .mnav{display:flex;flex-direction:column;flex-basis:100%;padding:2px 0 8px}
+ .mnav a{font-size:16px;padding:13px 2px;min-height:44px;display:flex;align-items:center;color:var(--ink-soft);text-decoration:none;border-top:1px solid var(--border-faint)}
+ .mnav a[aria-current=page]{color:var(--peony)}
+}

@@ -652,12 +652,18 @@ def atelier(en_tete, pied):
 
 
 def liens(en_tete, pied):
-    """La page du lien de sa bio Instagram (noindex) : le cahier offert d'abord, puis les carnets."""
+    """La page du lien de sa bio Instagram (noindex) : le cahier offert d'abord, puis la semaine offerte
+    (Camélia, 9 déc. : « both », Mental Léger se vend par elle), puis les carnets."""
     cartes = [f'''<li class="rf-lien-carte rf-lien-cadeau">
   <img class="rf-lien-img" src="{P.format('01')}" width="720" height="1023" alt="" loading="lazy">
   <span class="rf-lien-txt"><span class="rf-chip rf-chip-decouvrir">Offert · pour commencer</span>
   <b>Ma petite parenthèse</b><span>Dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme.</span>
   <a class="rf-btn rf-btn-plein" href="/parenthese/">Je reçois mon cahier <span aria-hidden="true">→</span></a></span>
+</li>''', '''<li class="rf-lien-carte rf-lien-semaine">
+  <img class="rf-lien-img" src="/assets/rf/semaine/semaine-offerte-couverture.webp" width="360" height="506" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-colorier">Offerte</span>
+  <b>Ta première semaine d'écriture douce</b><span>Cinq jours pour vider ta tête, trier ce qui pèse et revenir au calme, cinq ou dix minutes chacun. 23 pages à imprimer ou à remplir à l'écran, dans ta boîte mail tout de suite.</span>
+  <a class="rf-btn rf-btn-plein" href="/semaine-offerte/">Je reçois ma semaine <span aria-hidden="true">→</span></a></span>
 </li>''']
     for c in ordre_livres():
         l = LIVRES[c]
@@ -705,7 +711,7 @@ def liens(en_tete, pied):
 </section>
 '''
     return page("rf-liens-page", "Mes liens · Papier Pivoine",
-                "Le cahier offert, les carnets d’activités, la newsletter et Mental Léger de Papier Pivoine.",
+                "Le cahier offert, la semaine offerte, les carnets d’activités, la newsletter et Mental Léger de Papier Pivoine.",
                 "/liens/", "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, robots=True)
 
 
@@ -843,7 +849,7 @@ def construire(sortie, erreurs):
     pied = bas.group(0)
 
     # images et fichiers
-    for sous in ("parenthese", "dessins"):
+    for sous in ("parenthese", "dessins", "semaine"):
         cible = sortie / "assets" / "rf" / sous
         cible.mkdir(parents=True, exist_ok=True)
         for f in (ICI / "img" / sous).glob("*.webp"):
@@ -899,7 +905,7 @@ def menu(courant):
     items = [("/", "Accueil"), ("/activites/", "Carnets d’activités")]
     if ATELIER_EN_LIGNE:
         items.append(("/atelier/", "L’Atelier"))
-    items += [("/newsletter/", "Newsletter"), ("/apropos/", "À propos"), ("/blog/", "Blog")]
+    items += [("/semaine-offerte/", "Semaine offerte"), ("/newsletter/", "Newsletter"), ("/apropos/", "À propos"), ("/blog/", "Blog")]
     def actif(url):
         if url == "/":
             return courant == "/"
