@@ -914,6 +914,13 @@ def construire(sortie, erreurs):
     pdf.mkdir(parents=True, exist_ok=True)
     for f in (ICI / "fichiers").glob("*.pdf"):
         shutil.copy2(f, pdf / f.name)
+    # Images des e-mails de bienvenue de Kit (9 déc. 2026) : les e-mails les chargent depuis
+    # papierpivoine.fr/assets/emails/…, donc ne pas les supprimer ni les renommer.
+    for f in (ICI / "emails").rglob("*"):
+        if f.is_file() and f.suffix in (".jpg", ".png"):
+            cible = sortie / "assets" / "emails" / f.relative_to(ICI / "emails")
+            cible.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, cible)
 
     pages = {"index.html": accueil(en_tete, pied),
              "parenthese/index.html": parenthese(en_tete, pied),
