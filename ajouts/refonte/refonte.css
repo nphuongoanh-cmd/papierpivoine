@@ -381,6 +381,8 @@ section.rf-avis h2{text-align:center}
 /* the same videos on the home page, « Ce qu'elles disent des carnets » (Dec 9) */
 body.rf .rf-avis-accueil{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;max-width:980px;margin:0 auto 28px}
 body.rf .rf-hero-lien{margin:14px 0 0}
+body.rf .rf-hero-maquette{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+@media (max-width:760px){body.rf .rf-hero-maquette{max-width:440px}}
 body.rf section[id]{scroll-margin-top:74px}
 body.rf .rf-avis-mini{margin:0;background:#FAF6F0;border-radius:18px;padding:24px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
 body.rf .rf-avis-mini .rf-avis-portrait{max-width:250px;margin:0 auto 20px}

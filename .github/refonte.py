@@ -31,6 +31,15 @@ SITE = "https://papierpivoine.fr"
 
 # ── Formulaires Kit ───────────────────────────────────────────────────────────
 KIT_PARENTHESE = "10255299"   # formulaire « Ma petite parenthèse » (numéro de sa page du 6 déc.)
+KIT_SEMAINE = "10001703"      # formulaire de la semaine offerte (celui de /semaine-offerte/)
+# Camélia, 9 déc. : l'e-mail de livraison du cahier n'est pas encore à jour dans Kit, et ce formulaire
+# envoie la semaine offerte. Tant que PARENTHESE_EN_PAUSE vaut True, le site offre la semaine offerte
+# partout où il offrait le cahier (accueil, /liens/, « Ton cadeau », pied de page). False dès que l'e-mail est prêt.
+PARENTHESE_EN_PAUSE = True
+SEMAINE_COUV = "/assets/rf/semaine/semaine-offerte-couverture.webp"
+SEMAINE_MAQUETTE = "/assets/pp-2026/img/mental-leger-semaine-offerte.webp"
+SEMAINE_TEXTE = ("Cinq jours pour vider ta tête, trier ce qui pèse et revenir au calme, cinq ou dix minutes chacun. "
+                 "23 pages à imprimer ou à remplir à l'écran, dans ta boîte mail tout de suite.")
 # Listes d'attente de L'Atelier : à remplir avec les numéros des deux formulaires créés dans Kit.
 # Tant qu'ils sont vides, /atelier/ n'est pas publiée et n'apparaît ni dans le menu ni ailleurs.
 KIT_ATTENTE_CAHIERS = ""
@@ -202,6 +211,42 @@ def carte_livre(cle):
 </article>'''
 
 
+def hero_semaine():
+    """Le haut de l'accueil pendant la pause du cahier : la semaine offerte, ses mots d'avant le 9 déc."""
+    return f'''<section class="rf-sec rf-hero rf-creme" id="cadeau">
+  <div class="rf-wrap rf-hero-grille">
+    <div class="rf-hero-txt">
+      <h1 class="rf-devise">Pour celles qui <span class="rf-s">ressentent tout</span> et se rechargent au calme.</h1>
+      <p class="rf-sur rf-sur-hero">Un cadeau pour toi · gratuit</p>
+      <p class="rf-titre rf-titre-grand" role="heading" aria-level="2">Ta première semaine d'écriture <span class="rf-s">douce</span></p>
+      <p class="rf-lead">{SEMAINE_TEXTE}</p>
+      {formulaire("rf-f1", "Je reçois ma semaine", KIT_SEMAINE)}
+    </div>
+    <div class="rf-hero-img"><img class="rf-hero-maquette" src="{SEMAINE_MAQUETTE}" width="1200" height="882" alt="La première semaine de Mental Léger : la couverture et deux pages"></div>
+  </div>
+</section>'''
+
+
+def bande_semaine():
+    """La dernière boîte d'inscription de l'accueil pendant la pause du cahier (même ancre #inscription)."""
+    return f'''<section class="rf-sec rf-creme" id="inscription">
+  <div class="rf-wrap">
+    <div class="rf-bande">
+      <div class="rf-bande-txt">
+        {surtitre("La première semaine, offerte", False)}
+        <h2 class="rf-titre">Ta première semaine d'écriture <span class="rf-s">douce</span></h2>
+        <p class="rf-lead">23 pages à imprimer ou à remplir à l'écran, dans ta boîte mail tout de suite.</p>
+        {formulaire("rf-f2", "Je reçois ma semaine", KIT_SEMAINE)}
+      </div>
+      <div class="rf-bande-img" aria-hidden="true">
+        <img src="{SEMAINE_COUV}" width="360" height="506" alt="" loading="lazy">
+        <img class="rf-bande-brin" src="{D.format('branche')}" width="500" height="761" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
 def bande_finale(ident="rf-f2", titre='Ta <span class="rf-s">parenthèse</span> t\'attend.',
                  texte="Dix activités douces, un quiz pour te découvrir, et un guide pour en faire un vrai petit livret."):
     return f'''<section class="rf-sec rf-creme" id="inscription">
@@ -274,8 +319,7 @@ document.querySelectorAll("[data-copier]").forEach(function (b) {
 
 def accueil(en_tete, pied):
     livres = ordre_livres()
-    corps = f'''
-<section class="rf-sec rf-hero rf-creme" id="cadeau">
+    hero = hero_semaine() if PARENTHESE_EN_PAUSE else f'''<section class="rf-sec rf-hero rf-creme" id="cadeau">
   <div class="rf-wrap rf-hero-grille">
     <div class="rf-hero-txt">
       <h1 class="rf-devise">Pour celles qui <span class="rf-s">ressentent tout</span> et se rechargent au calme.</h1>
@@ -288,7 +332,9 @@ def accueil(en_tete, pied):
     </div>
     <div class="rf-hero-img">{eventail()}</div>
   </div>
-</section>
+</section>'''
+    corps = f'''
+{hero}
 
 <section class="rf-sec rf-sable" id="carnets">
   <div class="rf-wrap">
@@ -347,7 +393,7 @@ def accueil(en_tete, pied):
   </div>
 </section>
 
-{bande_finale()}
+{bande_semaine() if PARENTHESE_EN_PAUSE else bande_finale()}
 '''
     jsonld = {"@context": "https://schema.org", "@graph": [
         ORGA, CAMELIA,
@@ -665,6 +711,9 @@ def liens(en_tete, pied):
   <b>Ta première semaine d'écriture douce</b><span>Cinq jours pour vider ta tête, trier ce qui pèse et revenir au calme, cinq ou dix minutes chacun. 23 pages à imprimer ou à remplir à l'écran, dans ta boîte mail tout de suite.</span>
   <a class="rf-btn rf-btn-plein" href="/semaine-offerte/">Je reçois ma semaine <span aria-hidden="true">→</span></a></span>
 </li>''']
+    if PARENTHESE_EN_PAUSE:  # le cahier attend son e-mail de livraison : la semaine offerte devient le cadeau du haut
+        cartes = [cartes[1].replace("rf-lien-carte rf-lien-semaine", "rf-lien-carte rf-lien-cadeau rf-lien-semaine")
+                           .replace(">Offerte</span>", ">Offerte · pour commencer</span>")]
     for c in ordre_livres():
         l = LIVRES[c]
         cartes.append(f'''<li class="rf-lien-carte">
@@ -911,12 +960,13 @@ def menu(courant):
             return courant == "/"
         return courant.startswith(url) or (url == "/activites/" and courant in ("/le-cocon-dautomne/", "/mon-cocon-d-hiver/", "/et-si/"))
     liens = "".join(f'<a href="{u}"{AC if actif(u) else ""}>{t}</a>' for u, t in items)
-    cta = f'<a class="rf-cta" href="/parenthese/"{AC if courant.startswith("/parenthese/") else ""}>Ton cadeau</a>'
+    cadeau = "/semaine-offerte/" if PARENTHESE_EN_PAUSE else "/parenthese/"
+    cta = f'<a class="rf-cta" href="{cadeau}"{AC if courant.startswith(cadeau) else ""}>Ton cadeau</a>'
     return liens + cta
 
 
 def decouvrir():
-    items = [("/parenthese/", "Ma petite parenthèse"), ("/activites/", "Carnets d’activités")]
+    items = ([] if PARENTHESE_EN_PAUSE else [("/parenthese/", "Ma petite parenthèse")]) + [("/activites/", "Carnets d’activités")]
     if ATELIER_EN_LIGNE:
         items.append(("/atelier/", "L’Atelier"))
     items += [("/ecriture/", "Programme d’écriture"), ("/semaine-offerte/", "La semaine offerte"),
