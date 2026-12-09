@@ -370,13 +370,27 @@ section.rf-avis h2{text-align:center}
 .rf-avis .rf-avis-carte{margin:0;background:#FAF6F0;border-radius:18px;padding:28px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
 .rf-avis .rf-avis-1 .rf-avis-carte{max-width:920px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:start}
 .rf-avis .rf-avis-2 .rf-avis-video{max-width:300px;margin:0 auto 24px}
-.rf-avis .rf-avis-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#2B2521;object-fit:cover}
+.rf-avis .rf-avis-2 .rf-avis-carre{max-width:400px}
+.rf-avis .rf-avis-video video{display:block;width:100%;height:auto;border-radius:14px;background:#2B2521}
 .rf-avis .rf-avis-legende{margin:0;padding:0;border:0;quotes:none;font-style:normal;color:#2B2521;font-size:19px;line-height:1.6}
 .rf-avis .rf-avis-legende::before{content:"«";display:block;font-size:56px;line-height:.8;color:#A97536;opacity:.55;margin-bottom:6px}
 .rf-avis .rf-avis-legende p{margin:0 0 .75em}
 .rf-avis .rf-avis-qui{margin:18px 0 2px;font-size:18px}
 .rf-avis .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
 .rf-avis .rf-avis-mention{margin:0;font-size:16px;color:#5C524B}
+/* the same videos on the home page, « Ce qu'elles disent des carnets » (Dec 9) */
+body.rf .rf-avis-accueil{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;max-width:980px;margin:0 auto 28px}
+body.rf .rf-avis-mini{margin:0;background:#F5EFE6;border-radius:18px;padding:24px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
+body.rf .rf-avis-mini .rf-avis-portrait{max-width:250px;margin:0 auto 20px}
+body.rf .rf-avis-mini .rf-avis-carre{max-width:340px;margin:0 auto 20px}
+body.rf .rf-avis-mini video{display:block;width:100%;height:auto;border-radius:14px;background:#2B2521}
+body.rf .rf-avis-mini blockquote{margin:0;padding:0;border:0;font-size:20px;line-height:1.5;font-style:italic;color:#2B2521}
+body.rf .rf-avis-mini .rf-avis-qui{margin:14px 0 2px;font-size:18px}
+body.rf .rf-avis-mini .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
+body.rf .rf-avis-mini .rf-avis-mention{margin:0;font-size:16px;color:#5C524B}
+@media (max-width:760px){
+  body.rf .rf-avis-accueil{grid-template-columns:1fr}
+}
 @media (max-width:860px){
   .rf-avis .rf-avis-2{grid-template-columns:1fr}
   .rf-avis .rf-avis-1 .rf-avis-carte{grid-template-columns:1fr;gap:22px}

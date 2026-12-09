@@ -304,7 +304,7 @@ def accueil(en_tete, pied):
     <p class="rf-centre"><a class="rf-lien" href="/activites/">Par où commencer ? Voir les trois carnets</a></p>
   </div>
 </section>
-
+{avis_accueil()}
 <section class="rf-sec rf-foret" id="bientot">
   <div class="rf-wrap rf-duo">
     <div class="rf-duo-img rf-bientot-img">
@@ -719,7 +719,10 @@ AVIS_HIVER = [
     dict(compte="readandcie", lien="https://www.instagram.com/readandcie/",
          video="/assets/rf/avis/readandcie-mon-cocon-d-hiver.mp4",
          affiche="/assets/rf/avis/readandcie-mon-cocon-d-hiver.webp",
+         largeur=360, hauteur=640, forme="portrait",
+         nom_video="La vidéo de @readandcie sur Mon cocon d’hiver",
          mention="en collaboration avec Papier Pivoine",
+         extrait="Lorsque j'ai reçu ce carnet et que j'ai pris le temps de le découvrir, j'ai tout de suite compris que j'allais prendre du plaisir.",
          legende=[
              "Lorsque j'ai reçu ce carnet et que j'ai pris le temps de le découvrir, j'ai tout de suite compris que j'allais prendre du plaisir.",
              "Entre le travail d'écriture autour de soi, les petits quiz hivernaux, ce carnet est une véritable invitation à prendre soin de soi.",
@@ -727,7 +730,51 @@ AVIS_HIVER = [
              "C'est un concept qui peut convenir à beaucoup de personnes, (et pas uniquement aux plus anxieuses).",
              "C'est aussi une très jolie idée de cadeau à glisser sous le sapin à Noël.",
          ]),
+    # Ses publications regroupées en une vidéo par Camélia (fichier du 9 déc.), partenariat payé.
+    dict(compte="jedecouvreetjetenparle", lien="https://www.instagram.com/jedecouvreetjetenparle/",
+         video="/assets/rf/avis/jedecouvreetjetenparle-mon-cocon-d-hiver.mp4",
+         affiche="/assets/rf/avis/jedecouvreetjetenparle-mon-cocon-d-hiver.webp",
+         largeur=720, hauteur=720, forme="carre",
+         nom_video="Les publications de @jedecouvreetjetenparle sur Mon cocon d’hiver, regroupées en vidéo",
+         mention="partenariat rémunéré",
+         extrait="Coup de cœur absolu pour ce carnet !",
+         legende=[
+             "Coup de cœur absolu pour ce carnet !",
+             "Je le recommande les yeux fermés !",
+             "C'est un compagnon idéal, tout en douceur, pour s'accorder une pause, s'ancrer dans l'instant présent et cultiver sa sensibilité.",
+             "Il mêle des moments de détente créative (coloriage, jeux) et des pauses d'introspection.",
+             "Véritable refuge pour l'esprit, il offre des espaces d'écriture parfaits pour déposer son trop-plein et structurer ses pensées.",
+             "C'est un espace de liberté et d'authenticité totale",
+         ]),
 ]
+
+
+def _video_avis(a):
+    return (f'<div class="rf-avis-video rf-avis-{a["forme"]}"><video controls playsinline preload="none" '
+            f'width="{a["largeur"]}" height="{a["hauteur"]}" poster="{a["affiche"]}" aria-label="{a["nom_video"]}">'
+            f'<source src="{a["video"]}" type="video/mp4"></video></div>')
+
+
+def avis_accueil():
+    """La section de l'accueil : les deux vidéos, une phrase entière de chaque légende, et le lien vers la page du carnet."""
+    cartes = "".join(
+        f'<figure class="rf-avis-mini">{_video_avis(a)}<figcaption>'
+        f'<blockquote>« {a["extrait"]} […] »</blockquote>'
+        f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
+        f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>'
+        for a in AVIS_HIVER)
+    return f'''
+<section class="rf-sec rf-sable" id="avis">
+  <div class="rf-wrap">
+    <div class="rf-tete">
+      {surtitre("Sur Instagram")}
+      <h2 class="rf-titre">Ce qu'elles disent des <span class="rf-s">carnets</span></h2>
+    </div>
+    <div class="rf-avis-accueil">{cartes}</div>
+    <p class="rf-centre"><a class="rf-lien" href="/mon-cocon-d-hiver/#elles-en-parlent">Découvrir Mon cocon d'hiver</a></p>
+  </div>
+</section>
+'''
 
 
 def section_avis(avis):
@@ -735,10 +782,7 @@ def section_avis(avis):
     for a in avis:
         legende = "".join(f"<p>{html.escape(ligne, quote=False)}</p>" for ligne in a["legende"])
         cartes.append(
-            f'<figure class="rf-avis-carte">'
-            f'<div class="rf-avis-video"><video controls playsinline preload="none" width="360" height="640" '
-            f'poster="{a["affiche"]}" aria-label="La vidéo de @{a["compte"]} sur Mon cocon d’hiver">'
-            f'<source src="{a["video"]}" type="video/mp4"></video></div>'
+            f'<figure class="rf-avis-carte">{_video_avis(a)}'
             f'<figcaption><blockquote class="rf-avis-legende">{legende}</blockquote>'
             f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
             f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>')
