@@ -58,6 +58,20 @@ def typo(fragment):
     return "".join(m if m.startswith("<") else _typo_texte(m) for m in morceaux)
 
 
+# Les mots des lectrices et des créatrices restent tels qu'elles les ont écrits : brut() les met
+# de côté pendant typo() (un commentaire HTML que typo() ne touche pas), page() les remet après.
+BRUTS = []
+
+
+def brut(fragment):
+    BRUTS.append(fragment)
+    return f"<!--brut-{len(BRUTS) - 1}-->"
+
+
+def _debrut(t):
+    return re.sub(r"<!--brut-(\d+)-->", lambda m: BRUTS[int(m.group(1))], t)
+
+
 # ── Les données ───────────────────────────────────────────────────────────────
 P = "/assets/rf/parenthese/ma-petite-parenthese-p{}.webp"
 D = "/assets/rf/dessins/{}.webp"
@@ -244,7 +258,7 @@ CAMELIA = {"@type": "Person", "@id": f"{SITE}/#camelia", "name": "Camélia Nguye
 
 def page(classe, titre, description, chemin, image, corps, en_tete, pied, robots=False, jsonld=None, script=""):
     return (tete(titre, description, chemin, image, robots, jsonld) +
-            f'\n<body class="rf {classe}">\n{en_tete}\n<main id="contenu">\n{typo(corps)}\n</main>\n{pied}\n'
+            f'\n<body class="rf {classe}">\n{en_tete}\n<main id="contenu">\n{_debrut(typo(corps))}\n</main>\n{pied}\n'
             f"{SCRIPT_FORMULAIRES}\n{script}\n</body></html>\n")
 
 
@@ -755,23 +769,52 @@ def _video_avis(a):
             f'<source src="{a["video"]}" type="video/mp4"></video></div>')
 
 
+# Les avis Amazon de Le cocon d'automne (captures de Camélia, 9 déc.), mot pour mot : titre et texte tels
+# qu'Amazon les affiche, le prénom (ou le pseudo) tel qu'il apparaît, la date ; ni étoiles ni « Achat vérifié ».
+AVIS_AMAZON_AUTOMNE = [
+    dict(nom="Véronique", date="10 novembre 2026",
+         titre="Un rituel chaque ~ une parenthèse à s’offrir",
+         texte=["Ce carnet m’apporte énormément au quotidien. Il me permet de faire une pause, de prendre un moment rien que pour moi et de me recentrer. J’aime beaucoup son côté joliment décoré, tout en restant simple et agréable à utiliser. J’étais justement à la recherche d’un outil du quotidien qui soit à la fois joli, pratique et épuré, quelque chose dont je ne me lasse pas au fil du temps. Et c’est exactement ce que j’ai trouvé avec ce carnet. Il est devenu un petit rendez-vous avec moi-même que j’apprécie chaque jour."]),
+    dict(nom="La dévoreuses de livres", date="19 novembre 2026",
+         titre="Un vrai moment pour soi",
+         texte=["C'est une très belle découverte. J'étais un peu sceptique au départ mais finalement j'adore car c'est vraiment un carnet cocooning...et j'en avais bien besoin. Il y a des jeux du coloriage de l'écriture et c'est vraiment ça qui est super. Très différent des autres carnets. D'ailleurs je vais m'acheter les autres carnets également 🥰"]),
+    dict(nom="Elodie", date="12 novembre 2026",
+         titre="Une parenthèse bien-être",
+         texte=["Ce carnet aurait pu s'appeler \"un temps pour soi\"", "Une véritable parenthèse qui fait du bien 🥰"]),
+]
+
+
+def _sans_typo(t):
+    return brut(html.escape(t, quote=False))
+
+
 def avis_accueil():
-    """La section de l'accueil : les deux vidéos, une phrase entière de chaque légende, et le lien vers la page du carnet."""
+    """La section de l'accueil : les deux vidéos (une phrase entière de chaque légende), puis les avis Amazon de l'automne."""
     cartes = "".join(
         f'<figure class="rf-avis-mini">{_video_avis(a)}<figcaption>'
-        f'<blockquote>« {a["extrait"]} […] »</blockquote>'
+        f'<blockquote>« {_sans_typo(a["extrait"])} […] »</blockquote>'
         f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
         f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>'
         for a in AVIS_HIVER)
+    amazon = "".join(
+        f'<figure class="rf-amazon"><p class="rf-amazon-titre">{_sans_typo(v["titre"])}</p>'
+        f'<blockquote>{"".join("<p>" + _sans_typo(p) + "</p>" for p in v["texte"])}</blockquote>'
+        f'<figcaption><span class="rf-amazon-nom">{_sans_typo(v["nom"])}</span> · avis Amazon du {v["date"]}</figcaption></figure>'
+        for v in AVIS_AMAZON_AUTOMNE)
     return f'''
 <section class="rf-sec rf-sable" id="avis">
   <div class="rf-wrap">
     <div class="rf-tete">
-      {surtitre("Sur Instagram")}
+      {surtitre("Sur Instagram et sur Amazon")}
       <h2 class="rf-titre">Ce qu'elles disent des <span class="rf-s">carnets</span></h2>
     </div>
+    <h3 class="rf-avis-livre"><cite>Mon cocon d'hiver</cite>, sur Instagram</h3>
     <div class="rf-avis-accueil">{cartes}</div>
     <p class="rf-centre"><a class="rf-lien" href="/mon-cocon-d-hiver/#elles-en-parlent">Découvrir Mon cocon d'hiver</a></p>
+    <h3 class="rf-avis-livre rf-avis-livre-2"><cite>Le cocon d'automne</cite>, sur Amazon</h3>
+    <div class="rf-amazon-grille">{amazon}</div>
+    <p class="rf-note">Avis laissés sur Amazon, recopiés tels quels.</p>
+    <p class="rf-centre"><a class="rf-lien" href="/le-cocon-dautomne/">Découvrir Le cocon d'automne</a></p>
   </div>
 </section>
 '''

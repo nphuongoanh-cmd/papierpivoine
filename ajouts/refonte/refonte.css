@@ -388,8 +388,23 @@ body.rf .rf-avis-mini blockquote{margin:0;padding:0;border:0;font-size:20px;line
 body.rf .rf-avis-mini .rf-avis-qui{margin:14px 0 2px;font-size:18px}
 body.rf .rf-avis-mini .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
 body.rf .rf-avis-mini .rf-avis-mention{margin:0;font-size:16px;color:#5C524B}
+body.rf .rf-avis-livre{margin:6px 0 24px;text-align:center;font-family:inherit;font-weight:400;font-size:27px;line-height:1.25;color:#2B2521}
+body.rf .rf-avis-livre cite{font-style:italic}
+body.rf .rf-avis-livre-2{margin-top:64px}
+body.rf .rf-amazon-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;max-width:1080px;margin:0 auto 18px}
+body.rf .rf-amazon{margin:0;background:#F5EFE6;border-radius:18px;padding:24px 24px 20px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
+body.rf .rf-amazon-titre{margin:0 0 10px;font-size:21px;font-weight:700;line-height:1.3;color:#2B2521}
+body.rf .rf-amazon blockquote{margin:0;padding:0;border:0;font-style:normal;font-size:18px;line-height:1.55;color:#2B2521}
+body.rf .rf-amazon blockquote p{margin:0 0 .6em}
+body.rf .rf-amazon figcaption{margin-top:12px;font-size:16px;color:#5C524B}
+body.rf .rf-amazon-nom{font-weight:700;color:#2F4A3A}
+@media (max-width:900px){
+  body.rf .rf-amazon-grille{grid-template-columns:1fr;max-width:560px}
+}
 @media (max-width:760px){
   body.rf .rf-avis-accueil{grid-template-columns:1fr}
+  body.rf .rf-avis-livre{font-size:23px}
+  body.rf .rf-avis-livre-2{margin-top:48px}
 }
 @media (max-width:860px){
   .rf-avis .rf-avis-2{grid-template-columns:1fr}
