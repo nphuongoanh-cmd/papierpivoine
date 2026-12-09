@@ -226,3 +226,21 @@ body:not(.rf) main > section.band-pink{background:#2F4A3A url(/assets/nl/grain-b
  .mnav a{font-size:16px;padding:13px 2px;min-height:44px;display:flex;align-items:center;color:var(--ink-soft);text-decoration:none;border-top:1px solid var(--border-faint)}
  .mnav a[aria-current=page]{color:var(--peony)}
 }
+/* Dec 9, evening (Camélia, 21:15): the readers' words had no room inside their cards
+   (Véronique, Virginie and Nathalie on /newsletter/, Anne-Sophie on /semaine-offerte/) */
+body:not(.rf) main blockquote.quote{padding:28px 30px 24px!important}
+/* the same evening: two book-page lines the card style above had framed by mistake, with their text against the frame,
+   keep their own plain look: the « Tu te reconnais ? » ticks (/et-si/, /mon-cocon-d-hiver/)
+   and « Pour toi, ou pour une amie qui ressent tout. » under the letter (/mon-cocon-d-hiver/) */
+body:not(.rf) main > section.recog:nth-of-type(n) ul.ticks > li,
+body:not(.rf) main > section:nth-of-type(n) div.letter > p.gift{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* Dec 9, evening (Camélia, 21:15): on /activites/, « Écrire » is the one deep-peony card, with her grain and
+   the same drawing in cream (her visual system: a peony or forest field, fine grain, one cream line drawing).
+   Under the grain the base is #A4473F, so the card reads as the site's deep peony #A9524A and the cream text
+   stays readable (about 4.6:1, AA). The three other cards are cream on sand, like the other cards of the site
+   (they were still the old site's white). */
+body:not(.rf) main > section:nth-of-type(odd) .inside4 > div{background:#FAF6F0}
+body:not(.rf) main > section:nth-of-type(even) .inside4 > div{background:#F5EFE6}
+body:not(.rf) main > section:nth-of-type(n) .inside4 > div.feat{background:#A4473F url(/assets/nl/grain-blanc.png) repeat!important;background-size:600px!important}
+body:not(.rf) main .inside4 > div.feat :is(h3,p){color:#F5EFE6!important}
+body:not(.rf) main .inside4 > div.feat img.nl-dessin{filter:brightness(0) invert(.911) sepia(.156)!important}
