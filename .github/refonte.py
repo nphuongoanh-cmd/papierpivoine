@@ -32,10 +32,11 @@ SITE = "https://papierpivoine.fr"
 # ── Formulaires Kit ───────────────────────────────────────────────────────────
 KIT_PARENTHESE = "10255299"   # formulaire « Ma petite parenthèse » (numéro de sa page du 6 déc.)
 KIT_SEMAINE = "10001703"      # formulaire de la semaine offerte (celui de /semaine-offerte/)
-# Camélia, 9 déc. : l'e-mail de livraison du cahier n'est pas encore à jour dans Kit, et ce formulaire
-# envoie la semaine offerte. Tant que PARENTHESE_EN_PAUSE vaut True, le site offre la semaine offerte
-# partout où il offrait le cahier (accueil, /liens/, « Ton cadeau », pied de page). False dès que l'e-mail est prêt.
-PARENTHESE_EN_PAUSE = True
+# Camélia, 9 déc. : de 15 h au soir, ce formulaire envoyait encore la semaine offerte, et le site offrait
+# la semaine offerte à la place du cahier (True). Depuis 18 h 48, Kit livre le cahier (page de téléchargement
+# après la confirmation, puis l'e-mail « Ta petite parenthèse est là »), donc False, après son oui de 18 h 54.
+# True remettrait la semaine offerte partout où le site offre le cahier (accueil, /liens/, « Ton cadeau », pied de page).
+PARENTHESE_EN_PAUSE = False
 SEMAINE_COUV = "/assets/rf/semaine/semaine-offerte-couverture.webp"
 SEMAINE_MAQUETTE = "/assets/pp-2026/img/mental-leger-semaine-offerte.webp"
 SEMAINE_TEXTE = ("Cinq jours pour vider ta tête, trier ce qui pèse et revenir au calme, cinq ou dix minutes chacun. "
