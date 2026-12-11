@@ -229,6 +229,9 @@ body:not(.rf) main > section.band-pink{background:#2F4A3A url(/assets/nl/grain-b
 /* Dec 9, evening (Camélia, 21:15): the readers' words had no room inside their cards
    (Véronique, Virginie and Nathalie on /newsletter/, Anne-Sophie on /semaine-offerte/) */
 body:not(.rf) main blockquote.quote{padding:28px 30px 24px!important}
+/* Dec 11 (Camélia, 19:10): Hildr's words about the newsletter, whole, on /newsletter/, after the three short ones:
+   one wide card across the row, right above « Je veux la recevoir aussi » (added by .github/refonte.py) */
+body:not(.rf) main .qs > blockquote.quote-large{grid-column:1/-1}
 /* the same evening: two book-page lines the card style above had framed by mistake, with their text against the frame,
    keep their own plain look: the « Tu te reconnais ? » ticks (/et-si/, /mon-cocon-d-hiver/)
    and « Pour toi, ou pour une amie qui ressent tout. » under the letter (/mon-cocon-d-hiver/) */

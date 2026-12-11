@@ -825,6 +825,36 @@ AVIS_AMAZON_AUTOMNE = [
 ]
 
 
+# Les mots de Hildr sur la newsletter (sa réponse à la newsletter #93 ; son accord du 11 déc. pour le site,
+# TEMOIGNAGES ; son prénom : Camélia, 11 déc., 19 h 10, « with her first name »). Mot pour mot, ses deux
+# lignes telles qu'elle les a écrites, avec ses apostrophes droites, son émoji et sans point après « douceur ».
+# Une seule retouche de mise en page : une espace insécable avant l'émoji, pour qu'il ne parte pas seul à la ligne.
+# Sur /newsletter/, en grand après Véronique, Virginie et Nathalie, juste avant « Je veux la recevoir aussi ».
+MOT_HILDR = dict(
+    nom="Hildr",
+    lignes=["C'est toujours un plaisir de lire tes newsletters. Et je fais toujours en sorte de ne les ouvrir et les "
+            "lire que lorsque des conditions de calme et de temps disponibles sont réunies, afin d'en profiter "
+            "pleinement, et par la même occasion de profiter pour moi, de m'accorder ce temps pour moi 😊",
+            "Merci pour tous ces moments de douceur"],
+)
+QS_NEWSLETTER = re.compile(r'(<div class="qs">.*?</blockquote>)(\s*</div>)', re.S)
+
+
+def mot_hildr(sortie, erreurs):
+    page = sortie / "newsletter" / "index.html"
+    t = page.read_text(encoding="utf-8") if page.exists() else ""
+    if f"<cite>{MOT_HILDR['nom']}</cite>" in t:
+        return
+    texte = "<br>".join(html.escape(ligne, quote=False) for ligne in MOT_HILDR["lignes"])
+    bloc = (f'\n      <blockquote class="quote rv quote-large">« {texte} »'
+            f'<cite>{MOT_HILDR["nom"]}</cite></blockquote>')
+    nt, n = QS_NEWSLETTER.subn(lambda m: m.group(1) + bloc + m.group(2), t, count=1)
+    if n != 1:
+        erreurs.append("refonte : « Ce qu'elles en disent » (div.qs) introuvable sur /newsletter/, mots de Hildr non ajoutés")
+        return
+    page.write_text(nt, encoding="utf-8")
+
+
 def _sans_typo(t):
     return brut(html.escape(t, quote=False))
 
@@ -1002,6 +1032,7 @@ def finaliser(sortie, pages, erreurs):
             hiver.write_text(t, encoding="utf-8")
         else:
             erreurs.append("refonte : « Ce que tu te dis peut-être » introuvable sur /mon-cocon-d-hiver/, avis non ajoutés")
+    mot_hildr(sortie, erreurs)
     menus = 0
     for p in pages:
         if not p.exists():
