@@ -16,6 +16,9 @@ Ce module, appelé par corriger-site.py :
 Les textes du cahier viennent de sa page « Ma petite parenthèse » (zip du 6 déc.), avec les trois
 corrections de STRATEGIE (réponses 80 et 91 à 93) : pas de fichiers de polices de bureau, « ma newsletter »,
 et la ligne « je lis tout » remplacée dans les PDF par sa phrase « Ça me fait toujours plaisir de te lire. »
+13 déc. 2026 : sa nouvelle version du cahier (illustrations de Julia Dreams, plus aucun dessin Fun Flowers) :
+nouvelles pages, nouveaux PDF (la même correction de la p. 15, titres propres), « L'heure du thé » devient
+« Théière, tasse, pichet et citron. », et le crédit « Illustrations du cahier : Julia Dreams » sous les pages.
 """
 import datetime
 import html
@@ -95,7 +98,7 @@ ACTIVITES = [  # ses dix activités, mot pour mot (sa page du 6 déc.)
     ("09", "ecrire", "Écrire", "Je garde, je laisse", "Ce qui t'a nourrie, et ce que tu poses là, sans regret.", "10 min"),
     ("10", "jouer", "Jouer", "Le sudoku tout doux", "Niveau facile, promis.", "15 min"),
     ("11", "jouer", "Jouer", "Le chemin du thé", "Un labyrinthe qui finit par une tasse de thé.", "5 min"),
-    ("12", "colorier", "Colorier", "L'heure du thé", "Quatre tasses fleuries.", "sans chrono"),
+    ("12", "colorier", "Colorier", "L'heure du thé", "Théière, tasse, pichet et citron.", "sans chrono"),  # sa nouvelle version, 13 déc.
     ("13", "ecrire", "Écrire", "Ma matinée idéale", "Ta matinée parfaite, sans contrainte ni horaire.", "10 min"),
 ]
 
@@ -465,6 +468,7 @@ def parenthese(en_tete, pied):
 {cartes_pages(True)}
     </ul>
     {COMPTES}
+    <p class="rf-micro rf-centre">Illustrations du cahier : Julia Dreams</p>
   </div>
 </section>
 
