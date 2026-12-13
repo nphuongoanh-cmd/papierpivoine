@@ -19,6 +19,8 @@ et la ligne « je lis tout » remplacée dans les PDF par sa phrase « Ça me fa
 13 déc. 2026 : sa nouvelle version du cahier (illustrations de Julia Dreams, plus aucun dessin Fun Flowers) :
 nouvelles pages, nouveaux PDF (la même correction de la p. 15, titres propres), « L'heure du thé » devient
 « Théière, tasse, pichet et citron. », et le crédit « Illustrations du cahier : Julia Dreams » sous les pages.
+Le soir même, à sa demande (« Remove this kind of mentions: « je lis tout, avec une tisane » ») :
+« Cinq minutes, une tisane, un crayon. » retiré de la page de téléchargement.
 """
 import datetime
 import html
@@ -627,7 +629,7 @@ def telechargement(en_tete, pied):
       <h2 class="rf-titre">Ta première <span class="rf-s">parenthèse</span></h2>
     </div>
     <ol class="rf-conseils">
-      <li><b>Commence par le quiz</b><span>Page 3 : six questions pour découvrir quelle parenthèse tu es. Cinq minutes, une tisane, un crayon.</span></li>
+      <li><b>Commence par le quiz</b><span>Page 3 : six questions pour découvrir quelle parenthèse tu es.</span></li>
       <li><b>Partage ton résultat</b><span>Jardin, cocon, rêveuse ou douce compagnie ? Dis-le-moi en story avec <a href="https://www.instagram.com/papierpivoine/" target="_blank" rel="noopener">@papierpivoine</a> : ça me fait toujours sourire.</span></li>
       <li><b>Guette ta boîte mail</b><span>La suite arrive dans ta boîte mail : une nouvelle activité à imprimer et un petit mot de moi.</span></li>
     </ol>
