@@ -10,6 +10,14 @@ Appliqué à chaque publication par `.github/nouveau_look.py`, sur la copie publ
   un objet de la collection HYGGE en pivoine profonde, le vrai produit, la vraie photo de Bao, ou rien.
   Les fichiers HYGGE sont sous licence Creative Market (commerciale) : on ne dépose ici que ces versions web recolorées.
 
+## Les images de Mental Léger (16 décembre 2026)
+
+La couverture, les pages, les captures de l'appli et les maquettes de Mental Léger montrent le programme dans le nouveau look
+(la v4 du PDF, édition « Décembre 2026 · version 6 », et la version 21 de l'appli), avec les mêmes noms et les mêmes tailles que les anciennes :
+- `remplacements/assets/landing/mental-leger/`, `…/semaine-offerte/`, `…/newsletter/img/` et `…/pp-2026/img/` (couverture, maquettes) ;
+- directement dans `blog/` (l'image de la semaine offerte de quatre articles) et dans `ajouts/refonte/` (la carte de /liens/, l'image de l'e-mail de bienvenue 1) ;
+- `ajouts/refonte/img/semaine/` et `…/dessins/meteo-*.webp` : des pages de la semaine offerte et la météo, pour les pages Kit de camelianguyen.fr (qui les chargeaient ailleurs).
+
 ## Passer à Atelier Fleur sur le site
 
 La licence bureau (desktop) ne couvre pas le web. Une fois la licence **Webfont** achetée sur MyFonts pour papierpivoine.fr,
