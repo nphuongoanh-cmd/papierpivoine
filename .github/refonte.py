@@ -942,6 +942,12 @@ def construire(sortie, erreurs):
             shutil.copy2(f, cible / f.name)
     for f in (ICI / "img").glob("og-*.jpg"):
         shutil.copy2(f, sortie / "assets" / "rf" / f.name)
+    # Les images que Kit garde dans sa propre médiathèque (16 déc. 2026 : image du produit Mental Léger
+    # et images de partage) : servies ici pour les donner à Kit ; on les ajoute, on ne les supprime pas.
+    kit = sortie / "assets" / "rf" / "kit"
+    kit.mkdir(parents=True, exist_ok=True)
+    for f in (ICI / "img" / "kit").glob("*.jpg"):
+        shutil.copy2(f, kit / f.name)
     avis = sortie / "assets" / "rf" / "avis"
     avis.mkdir(parents=True, exist_ok=True)
     for f in (ICI / "avis").glob("*"):
