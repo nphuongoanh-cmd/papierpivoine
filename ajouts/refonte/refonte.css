@@ -460,3 +460,35 @@ section.rf-avis-automne .rf-amazon-seul .rf-amazon{background:#FFFFFF}
 .rf-avis-carnets .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
 .rf-avis-carnets .rf-avis-mention{margin:0;padding:0;font-size:16px;color:#5C524B}
 @media (max-width:760px){.rf-avis-carnets{grid-template-columns:1fr;max-width:560px}}
+
+/* ==== Dec 18: « La trêve des confiseuses », the hidden page /treve/ and its two pages (Kit form 10351972) ==== */
+/* the newsletter line under each button, said clearly (Camélia: « Mention clearly… »): reading size, ink, in a soft box */
+body.rf .rf-form-treve .rf-micro{font-size:18px!important;line-height:1.5!important;color:var(--encre)!important;
+  background:var(--clair);border:1px solid var(--trait);border-radius:16px;padding:14px 18px;margin-top:14px!important}
+body.rf .rf-bande .rf-form-treve .rf-micro{background:var(--papier)}
+/* the week, from p. 3 of the booklet */
+body.rf .rf-jours{list-style:none;padding:0;margin:0 auto!important;max-width:800px;display:grid;gap:12px}
+body.rf .rf-jour{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:center;
+  background:var(--papier);border-radius:20px;padding:16px 24px;box-shadow:var(--ombre)}
+body.rf .rf-jour-quand,body.rf .rf-jour-quoi{display:flex;flex-direction:column;gap:3px}
+body.rf .rf-jour-date{font-family:"Atelier Fleur Script","Atelier Fleur",serif;font-weight:700;font-size:32px;line-height:1;color:#A9524A}
+body.rf .rf-jour-verbe{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--foret)}
+body.rf .rf-jour-t{font-family:"Atelier Fleur","EB Garamond",Georgia,serif;font-size:23px;line-height:1.25;color:var(--encre)}
+body.rf .rf-jour-type{font-size:16px;font-style:italic;color:var(--gris)}
+body.rf .rf-jour-min{font-size:15px;line-height:1;background:var(--poudre);color:#7E3A33;border-radius:999px;padding:7px 14px;white-space:nowrap}
+@media (max-width:560px){
+  body.rf .rf-jour{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 18px}
+  body.rf .rf-jour-quand{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+  body.rf .rf-jour-quoi{grid-column:1 / -1;grid-row:2}
+  body.rf .rf-jour-date{font-size:28px}
+  body.rf .rf-jour-t{font-size:20px}
+}
+/* the download page: one file, then « Pour imprimer » and « Ce qu'il te faut » (p. 2) */
+body.rf .rf-fichiers-un{grid-template-columns:minmax(0,540px);justify-content:center}
+body.rf .rf-deux{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:40px auto 0!important}
+body.rf .rf-deux-carte{background:var(--clair);border:1px solid var(--trait);border-radius:24px;padding:28px 30px;box-shadow:var(--ombre)}
+body.rf .rf-deux-t{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:400!important;font-size:28px!important;
+  line-height:1.2!important;color:var(--encre)!important;margin:0 0 16px!important}
+body.rf .rf-deux-carte ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+body.rf .rf-deux-carte li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5}
+@media (max-width:860px){body.rf .rf-deux{grid-template-columns:1fr}}
