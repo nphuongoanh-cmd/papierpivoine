@@ -817,7 +817,10 @@ def _video_avis(a):
 
 
 # Les avis Amazon de Le cocon d'automne (captures de Camélia, 9 déc.), mot pour mot : titre et texte tels
-# qu'Amazon les affiche, le prénom (ou le pseudo) tel qu'il apparaît, la date ; ni étoiles ni « Achat vérifié ».
+# qu'Amazon les affiche, le prénom (ou le pseudo) tel qu'il apparaît, la date, les 5 étoiles que chacune a données
+# (Camélia, 9 déc.) ; jamais « Achat vérifié ». Sur l'accueil depuis le 9 déc. ; sur /le-cocon-dautomne/ et
+# /activites/ depuis le 18 déc. (Camélia, 10 h 31 : « Please add all the autumn book Amazon reviews on all the
+# relevant pages of my 2 websites »).
 AVIS_AMAZON_AUTOMNE = [
     dict(nom="Véronique", date="10 novembre 2026", etoiles=5,
          titre="Un rituel chaque ~ une parenthèse à s’offrir",
@@ -847,7 +850,9 @@ AVIS_AMAZON_HIVER = [
 def _sans_coupure_emoji(t):
     """Une seule retouche de mise en page, comme pour Hildr : une espace insécable avant l'émoji final,
     pour qu'il ne parte pas seul à la ligne."""
-    return t.replace(" 🩷", "\u00a0🩷")
+    for e in ("🩷", "🥰"):
+        t = t.replace(" " + e, "\u00a0" + e)
+    return t
 
 
 def carte_amazon(v):
@@ -862,6 +867,13 @@ def bloc_amazon_seul(avis, titre_livre=""):
     note = "Avis laissés sur Amazon, recopiés tels quels." if len(avis) > 1 else "Avis laissé sur Amazon, recopié tel quel."
     return (f'<div class="rf-amazon-seul">{titre_livre}{"".join(carte_amazon(v) for v in avis)}'
             f'<p class="rf-amazon-note">{note}</p></div>')
+
+
+def bloc_amazon_grille(avis, titre_livre="", classe=""):
+    """Plusieurs avis Amazon côte à côte (trois colonnes sur ordinateur, une sur téléphone), avec la phrase dessous."""
+    return (f'<div class="rf-amazon-seul rf-amazon-plusieurs{classe}">{titre_livre}'
+            f'<div class="rf-amazon-trio">{"".join(carte_amazon(v) for v in avis)}</div>'
+            f'<p class="rf-amazon-note">Avis laissés sur Amazon, recopiés tels quels.</p></div>')
 
 
 # Les mots de Hildr sur la newsletter (sa réponse à la newsletter #93 ; son accord du 11 déc. pour le site,
@@ -895,20 +907,52 @@ def mot_hildr(sortie, erreurs):
 
 
 def avis_carnets(sortie, lien_css, erreurs):
-    """/activites/ : sous les trois carnets, l'avis Amazon de Mon cocon d'hiver (Camélia, 18 déc.)."""
+    """/activites/ : sous les trois carnets, l'avis Amazon de Mon cocon d'hiver (Camélia, 18 déc., 8 h 27), puis les
+    trois de Le cocon d'automne (le même jour, 10 h 31), dans l'ordre de l'accueil."""
     page = sortie / "activites" / "index.html"
-    if not (AVIS_AMAZON_HIVER and page.exists()):
+    if not ((AVIS_AMAZON_HIVER or AVIS_AMAZON_AUTOMNE) and page.exists()):
         return
     t = page.read_text(encoding="utf-8")
-    if 'class="rf-amazon-seul' in t:
+    if 'rf-amazon-carnets' in t:
         return
     ancre = ' <div class="pf-soon">'
     if t.count(ancre) != 1:
-        erreurs.append("refonte : la fin des trois carnets (div.pf-soon) introuvable sur /activites/, avis Amazon non ajouté")
+        erreurs.append("refonte : la fin des trois carnets (div.pf-soon) introuvable sur /activites/, avis Amazon non ajoutés")
         return
-    titre = '<h3 class="rf-amazon-livre"><cite>Mon cocon d’hiver</cite>, sur Amazon</h3>'
-    bloc = _debrut(bloc_amazon_seul(AVIS_AMAZON_HIVER, titre)).replace('class="rf-amazon-seul"', 'class="rf-amazon-seul rf-amazon-carnets"', 1)
+    blocs = []
+    if AVIS_AMAZON_HIVER:
+        titre = '<h3 class="rf-amazon-livre"><cite>Mon cocon d’hiver</cite>, sur Amazon</h3>'
+        blocs.append(bloc_amazon_seul(AVIS_AMAZON_HIVER, titre).replace('class="rf-amazon-seul"', 'class="rf-amazon-seul rf-amazon-carnets"', 1))
+    if AVIS_AMAZON_AUTOMNE:
+        titre = '<h3 class="rf-amazon-livre"><cite>Le cocon d’automne</cite>, sur Amazon</h3>'
+        blocs.append(bloc_amazon_grille(AVIS_AMAZON_AUTOMNE, titre, " rf-amazon-carnets"))
+    bloc = _debrut("\n ".join(blocs))
     t = t.replace(ancre, " " + bloc + "\n" + ancre, 1)
+    if lien_css not in t:
+        t = t.replace("</head>", lien_css + "\n</head>", 1)
+    page.write_text(t, encoding="utf-8")
+
+
+def avis_automne(sortie, lien_css, erreurs):
+    """/le-cocon-dautomne/ : ses trois avis Amazon (Camélia, 18 déc., 10 h 31), juste avant « Tu te demandes peut-être »,
+    comme sur /mon-cocon-d-hiver/ où « Ce qu'elles en disent » vient avant les questions."""
+    page = sortie / "le-cocon-dautomne" / "index.html"
+    if not (AVIS_AMAZON_AUTOMNE and page.exists()):
+        return
+    t = page.read_text(encoding="utf-8")
+    if "rf-amazon-plusieurs" in t:
+        return
+    ancre = "<!-- 9 · QUESTIONS -->"
+    if t.count(ancre) != 1:
+        erreurs.append("refonte : « Tu te demandes peut-être » introuvable sur /le-cocon-dautomne/, avis Amazon non ajoutés")
+        return
+    section = ('<!-- AVIS AMAZON (Camélia, 18 déc.) -->\n'
+               '<section class="tint-rose rf-avis-automne" id="elles-en-parlent">\n <div class="wrap">\n'
+               '  <div class="narrow center">\n'
+               '   <span class="eyebrow"><span class="nl-brin" aria-hidden="true"></span><br>Sur Amazon</span>\n'
+               '   <h2>Ce qu’elles en disent</h2>\n  </div>\n'
+               f'  {_debrut(bloc_amazon_grille(AVIS_AMAZON_AUTOMNE))}\n </div>\n</section>\n\n')
+    t = t.replace(ancre, section + ancre, 1)
     if lien_css not in t:
         t = t.replace("</head>", lien_css + "\n</head>", 1)
     page.write_text(t, encoding="utf-8")
@@ -936,11 +980,7 @@ def avis_accueil():
         f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
         f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>'
         for a in AVIS_HIVER)
-    amazon = "".join(
-        f'<figure class="rf-amazon">{etoiles(v["etoiles"])}<p class="rf-amazon-titre">{_sans_typo(v["titre"])}</p>'
-        f'<blockquote>{"".join("<p>" + _sans_typo(p) + "</p>" for p in v["texte"])}</blockquote>'
-        f'<figcaption><span class="rf-amazon-nom">{_sans_typo(v["nom"])}</span> · avis Amazon du {v["date"]}</figcaption></figure>'
-        for v in AVIS_AMAZON_AUTOMNE)
+    amazon = "".join(carte_amazon(v) for v in AVIS_AMAZON_AUTOMNE)
     return f'''
 <section class="rf-sec rf-creme" id="avis">
   <div class="rf-wrap">
@@ -1100,6 +1140,7 @@ def finaliser(sortie, pages, erreurs):
         else:
             erreurs.append("refonte : « Ce que tu te dis peut-être » introuvable sur /mon-cocon-d-hiver/, avis non ajoutés")
     avis_carnets(sortie, lien_css, erreurs)
+    avis_automne(sortie, lien_css, erreurs)
     mot_hildr(sortie, erreurs)
     menus = 0
     for p in pages:

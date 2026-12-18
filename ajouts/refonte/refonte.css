@@ -438,3 +438,11 @@ body.rf .rf-amazon-nom{font-weight:700;color:#2F4A3A}
 .rf-amazon-seul .rf-amazon-livre cite{font-style:italic}
 section.rf-avis .rf-amazon-seul{margin:34px auto 8px}
 .rf-amazon-carnets{margin-top:48px;margin-bottom:8px}
+
+/* Several Amazon reviews side by side (Dec 18): Le cocon d'automne's three on its own page and on /activites/;
+   three columns on a computer, one on a phone. On the autumn page they sit on its powder band, in white cards like its FAQ. */
+.rf-amazon-seul.rf-amazon-plusieurs{max-width:1080px}
+.rf-amazon-plusieurs .rf-amazon-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+@media (max-width:900px){.rf-amazon-seul.rf-amazon-plusieurs{max-width:560px}.rf-amazon-plusieurs .rf-amazon-trio{grid-template-columns:1fr}}
+section.rf-avis-automne .rf-amazon-seul{margin:40px auto 0}
+section.rf-avis-automne .rf-amazon-seul .rf-amazon{background:#FFFFFF}
