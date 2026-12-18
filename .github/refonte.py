@@ -907,10 +907,10 @@ def mot_hildr(sortie, erreurs):
 
 
 def avis_carnets(sortie, lien_css, erreurs):
-    """/activites/ : sous les trois carnets, l'avis Amazon de Mon cocon d'hiver (Camélia, 18 déc., 8 h 27), puis les
-    trois de Le cocon d'automne (le même jour, 10 h 31), dans l'ordre de l'accueil."""
+    """/activites/ : sous les trois carnets, l'avis Amazon de Mon cocon d'hiver (Camélia, 18 déc., 8 h 27) et les vidéos
+    des deux créatrices (10 h 55), puis les trois avis de Le cocon d'automne (10 h 31), dans l'ordre de l'accueil."""
     page = sortie / "activites" / "index.html"
-    if not ((AVIS_AMAZON_HIVER or AVIS_AMAZON_AUTOMNE) and page.exists()):
+    if not ((AVIS_AMAZON_HIVER or AVIS_AMAZON_AUTOMNE or AVIS_HIVER) and page.exists()):
         return
     t = page.read_text(encoding="utf-8")
     if 'rf-amazon-carnets' in t:
@@ -921,8 +921,11 @@ def avis_carnets(sortie, lien_css, erreurs):
         return
     blocs = []
     if AVIS_AMAZON_HIVER:
-        titre = '<h3 class="rf-amazon-livre"><cite>Mon cocon d’hiver</cite>, sur Amazon</h3>'
+        titre = ('<h3 class="rf-amazon-livre"><cite>Mon cocon d’hiver</cite>, sur Amazon'
+                 + (' et sur Instagram' if AVIS_HIVER else '') + '</h3>')
         blocs.append(bloc_amazon_seul(AVIS_AMAZON_HIVER, titre).replace('class="rf-amazon-seul"', 'class="rf-amazon-seul rf-amazon-carnets"', 1))
+    if AVIS_HIVER:
+        blocs.append(f'<div class="rf-avis-carnets">{cartes_avis_mini(AVIS_HIVER)}</div>')
     if AVIS_AMAZON_AUTOMNE:
         titre = '<h3 class="rf-amazon-livre"><cite>Le cocon d’automne</cite>, sur Amazon</h3>'
         blocs.append(bloc_amazon_grille(AVIS_AMAZON_AUTOMNE, titre, " rf-amazon-carnets"))
@@ -972,14 +975,19 @@ def etoiles(n):
     return f'<p class="rf-amazon-etoiles" role="img" aria-label="{n} étoiles sur 5">{ETOILE * n}{vides * (5 - n)}</p>'
 
 
-def avis_accueil():
-    """La section de l'accueil : les deux vidéos (une phrase entière de chaque légende), puis les avis Amazon de l'automne."""
-    cartes = "".join(
+def cartes_avis_mini(avis):
+    """Les petites cartes des créatrices : la vidéo, une phrase entière de leur légende, leur @ et la mention de la collaboration."""
+    return "".join(
         f'<figure class="rf-avis-mini">{_video_avis(a)}<figcaption>'
         f'<blockquote>« {_sans_typo(a["extrait"])} […] »</blockquote>'
         f'<p class="rf-avis-qui"><a href="{a["lien"]}" target="_blank" rel="noopener">@{a["compte"]}</a></p>'
         f'<p class="rf-avis-mention">{a["mention"]}</p></figcaption></figure>'
-        for a in AVIS_HIVER)
+        for a in avis)
+
+
+def avis_accueil():
+    """La section de l'accueil : les deux vidéos (une phrase entière de chaque légende), puis les avis Amazon de l'automne."""
+    cartes = cartes_avis_mini(AVIS_HIVER)
     amazon = "".join(carte_amazon(v) for v in AVIS_AMAZON_AUTOMNE)
     return f'''
 <section class="rf-sec rf-creme" id="avis">

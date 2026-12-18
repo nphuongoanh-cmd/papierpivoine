@@ -446,3 +446,17 @@ section.rf-avis .rf-amazon-seul{margin:34px auto 8px}
 @media (max-width:900px){.rf-amazon-seul.rf-amazon-plusieurs{max-width:560px}.rf-amazon-plusieurs .rf-amazon-trio{grid-template-columns:1fr}}
 section.rf-avis-automne .rf-amazon-seul{margin:40px auto 0}
 section.rf-avis-automne .rf-amazon-seul .rf-amazon{background:#FFFFFF}
+
+/* The creators' small video cards on /activites/ (Dec 18), the same as the home page's but outside body.rf. */
+.rf-avis-carnets{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;max-width:980px;margin:32px auto 8px;text-align:left}
+.rf-avis-carnets .rf-avis-mini{margin:0;background:#FAF6F0;border-radius:18px;padding:24px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35)}
+.rf-avis-carnets .rf-avis-mini figcaption{margin:0;padding:0}
+.rf-avis-carnets .rf-avis-portrait{max-width:250px;margin:0 auto 20px}
+.rf-avis-carnets .rf-avis-carre{max-width:340px;margin:0 auto 20px}
+.rf-avis-carnets video{display:block;width:100%;height:auto;border-radius:14px;background:#2B2521}
+.rf-avis-carnets blockquote{margin:0;padding:0;border:0;background:none;quotes:none;font-size:20px;line-height:1.5;font-style:italic;color:#2B2521}
+.rf-avis-carnets blockquote::before,.rf-avis-carnets blockquote::after{content:none}
+.rf-avis-carnets .rf-avis-qui{margin:14px 0 2px;padding:0;font-size:18px}
+.rf-avis-carnets .rf-avis-qui a{color:#2F4A3A;font-weight:600;text-decoration:underline;text-decoration-color:#7A8B6F;text-underline-offset:3px}
+.rf-avis-carnets .rf-avis-mention{margin:0;padding:0;font-size:16px;color:#5C524B}
+@media (max-width:760px){.rf-avis-carnets{grid-template-columns:1fr;max-width:560px}}
