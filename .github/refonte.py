@@ -47,6 +47,9 @@ KIT_TREVE = "10351972"
 TREVE = ICI / "treve"                                   # son livret, tel qu'elle l'a envoyé le 18 déc.
 TREVE_PDF = "La-treve-des-confiseuses_livret-A4.pdf"
 T = "/assets/rf/treve/la-treve-des-confiseuses-{}.webp"  # la couverture et deux pages, tirées du livret
+# Camélia, 18 déc., 13:32 : « Yes, please » à la trêve en première carte de /liens/ (sa bio Instagram) jusqu'au
+# 31 décembre. Le site se reconstruit chaque matin (6 h 07, heure de Paris) : la carte part seule le 1er janvier.
+TREVE_LIENS_JUSQUA = datetime.date(2026, 12, 31)
 # Camélia, 9 déc. : de 15 h au soir, ce formulaire envoyait encore la semaine offerte, et le site offrait
 # la semaine offerte à la place du cahier (True). Depuis 18 h 48, Kit livre le cahier (page de téléchargement
 # après la confirmation, puis l'e-mail « Ta petite parenthèse est là »), donc False, après son oui de 18 h 54.
@@ -926,7 +929,8 @@ def atelier(en_tete, pied):
 
 def liens(en_tete, pied):
     """La page du lien de sa bio Instagram (noindex) : le cahier offert d'abord, puis la semaine offerte
-    (Camélia, 9 déc. : « both », Mental Léger se vend par elle), puis les carnets."""
+    (Camélia, 9 déc. : « both », Mental Léger se vend par elle), puis les carnets. Du 18 au 31 déc. 2026,
+    la trêve des confiseuses passe devant (son oui du 18 déc., 13:32), et elle seule est mise en avant."""
     cartes = [f'''<li class="rf-lien-carte rf-lien-cadeau">
   <img class="rf-lien-img" src="{P.format('01')}" width="720" height="1023" alt="" loading="lazy">
   <span class="rf-lien-txt"><span class="rf-chip rf-chip-decouvrir">Offert · pour commencer</span>
@@ -941,6 +945,14 @@ def liens(en_tete, pied):
     if PARENTHESE_EN_PAUSE:  # le cahier attend son e-mail de livraison : la semaine offerte devient le cadeau du haut
         cartes = [cartes[1].replace("rf-lien-carte rf-lien-semaine", "rf-lien-carte rf-lien-cadeau rf-lien-semaine")
                            .replace(">Offerte</span>", ">Offerte · pour commencer</span>")]
+    if datetime.date.today() <= TREVE_LIENS_JUSQUA:  # la trêve d'abord, et une seule carte mise en avant
+        cartes[0] = cartes[0].replace("rf-lien-carte rf-lien-cadeau", "rf-lien-carte", 1)
+        cartes.insert(0, f'''<li class="rf-lien-carte rf-lien-cadeau rf-lien-treve">
+  <img class="rf-lien-img" src="{T.format('couverture')}" width="720" height="1018" alt="" loading="lazy">
+  <span class="rf-lien-txt"><span class="rf-chip rf-chip-decouvrir">Offert · du 25 au 31 décembre</span>
+  <b>La trêve des confiseuses</b><span>Sept petits cadeaux à ouvrir un par un, en solo ou bien entourée : pour t'amuser, et te faire du bien au passage.</span>
+  <a class="rf-btn rf-btn-plein" href="/treve/">Je reçois mon livret <span aria-hidden="true">→</span></a></span>
+</li>''')
     for c in ordre_livres():
         l = LIVRES[c]
         cartes.append(f'''<li class="rf-lien-carte">
