@@ -421,3 +421,20 @@ body.rf .rf-amazon-nom{font-weight:700;color:#2F4A3A}
   .rf-avis .rf-avis-carte{padding:20px}
   .rf-avis .rf-avis-video{max-width:300px;margin:0 auto}
 }
+/* one Amazon review on its own (Dec 18, Mon cocon d'hiver): the home page, /mon-cocon-d-hiver/ and /activites/; the same card as the autumn reviews */
+.rf-amazon-seul{max-width:640px;margin:0 auto 40px}
+.rf-amazon-seul .rf-amazon{margin:0;background:#FAF6F0;border-radius:18px;padding:24px 24px 20px;box-shadow:0 1px 0 rgba(43,37,33,.06),0 10px 30px -18px rgba(43,37,33,.35);text-align:left}
+.rf-amazon-seul .rf-amazon-etoiles{display:flex;gap:3px;margin:0 0 10px;padding:0;color:#A97536}
+.rf-amazon-seul .rf-amazon-etoiles svg{display:block;width:18px;height:18px;fill:currentColor}
+.rf-amazon-seul .rf-amazon-etoiles .rf-etoile-vide{fill:none;stroke:currentColor;stroke-width:1.6}
+.rf-amazon-seul .rf-amazon-titre{margin:0 0 10px;padding:0;font-size:21px;font-weight:700;line-height:1.3;color:#2B2521}
+.rf-amazon-seul .rf-amazon blockquote{margin:0;padding:0;border:0;background:none;quotes:none;font-style:normal;font-size:18px;line-height:1.55;color:#2B2521}
+.rf-amazon-seul .rf-amazon blockquote::before,.rf-amazon-seul .rf-amazon blockquote::after{content:none}
+.rf-amazon-seul .rf-amazon blockquote p{margin:0 0 .6em;font-size:inherit;line-height:inherit;color:inherit}
+.rf-amazon-seul .rf-amazon figcaption{margin:12px 0 0;font-size:16px;color:#5C524B}
+.rf-amazon-seul .rf-amazon-nom{font-weight:700;color:#2F4A3A}
+.rf-amazon-seul .rf-amazon-note{margin:14px 0 0;text-align:center;font-size:16px;font-style:italic;color:#5C524B}
+.rf-amazon-seul .rf-amazon-livre{margin:0 0 18px;text-align:center;font-weight:400;font-size:24px;line-height:1.25;color:#2B2521}
+.rf-amazon-seul .rf-amazon-livre cite{font-style:italic}
+section.rf-avis .rf-amazon-seul{margin:34px auto 8px}
+.rf-amazon-carnets{margin-top:48px;margin-bottom:8px}
