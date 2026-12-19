@@ -3,7 +3,7 @@
 Appliqué à chaque publication par `.github/nouveau_look.py`, sur la copie publiée seulement.
 `source/` (l'outil de design) n'est pas touché : une régénération ne défait rien.
 
-- **Police :** Atelier Fleur dès que ses fichiers webfont sont ici, sinon EB Garamond (licence libre, `polices/`).
+- **Police :** Atelier Fleur seule, avec ses fichiers webfont (`polices/`). Aucune police de secours depuis le 19 décembre 2026 (Camélia : la famille Atelier Fleur seule, pas même EB Garamond) : les listes de polices finissent sur `serif`, que le navigateur ne montre que si les fichiers ne se chargent pas, et `font-display:block` évite qu'une autre police s'affiche un instant pendant le chargement. La publication s'arrête si un des six fichiers manque.
 - **Couleurs :** encre #2B2521, pivoine profonde #C8645A, forêt #2F4A3A, papier #F5EFE6, sable #E9DCCF, poudre #EAD3CC.
 - **Marques :** le « P » dans son disque pivoine (favicon, rond de l'en-tête) et « Papier *Pivoine* » (`marques/`).
 - **Dessins :** chaque dessin du kit est remplacé par une image de même taille (`remplacements/`, mêmes chemins que dans `source/assets/`) :

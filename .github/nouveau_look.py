@@ -7,9 +7,13 @@ ne défait rien. Pour revenir à l'ancien look : mettre ACTIF = False et publier
 
 Ce que fait ce module, sur chaque page HTML et chaque feuille CSS de _site/ :
   1. retire les @font-face de Fraunces, Nunito Sans et Caveat, et les remplace par
-     des alias vers Atelier Fleur (si ses fichiers webfont sont présents dans
-     ajouts/nouveau-look/polices/) puis EB Garamond (licence libre OFL) : les pages
-     gardent leurs noms de police, seule la police dessinée change ;
+     des alias vers Atelier Fleur (ses fichiers webfont, dans ajouts/nouveau-look/polices/) :
+     les pages gardent leurs noms de police, seule la police dessinée change. Atelier Fleur
+     est la seule police du site, sans police de secours (Camélia, 19 décembre 2026 : la
+     famille Atelier Fleur seule, pas même EB Garamond) : les polices nommées en secours
+     dans les listes des pages (Georgia, Arial, les polices du système) sont retirées, une
+     liste finit sur sa famille générique (serif…), et font-display:block évite qu'une autre
+     police s'affiche un instant pendant le chargement ;
   2. remplace l'ancienne palette par celle de la charte (CHARTE_GRAPHIQUE 0.2) ;
   3. ajoute nouveau-look.css après les styles de chaque page ;
   4. écrit « Papier Pivoine » avec « Pivoine » en italique dans l'en-tête et le pied ;
@@ -78,24 +82,18 @@ SOMBRES = ("et-si/", "mon-cocon-d-hiver/")   # pages whose header and footer sit
 
 
 def _src(style):
-    """Sources of one face: Atelier Fleur first when its webfont files are here."""
+    """Source of one face: Atelier Fleur only, no backup font (Camélia, Dec 19, 2026)."""
     af = {"regular": "atelier-fleur-regular", "italic": "atelier-fleur-italic",
           "bold": "atelier-fleur-bold", "bold-italic": "atelier-fleur-bold-italic"}[style]
-    eb = {"regular": "eb-garamond-latin-400-normal", "italic": "eb-garamond-latin-400-italic",
-          "bold": "eb-garamond-latin-600-normal", "bold-italic": "eb-garamond-latin-600-italic"}[style]
-    parts = []
-    if (POLICES / f"{af}.woff2").exists():
-        parts.append(f"url('/assets/nl/polices/{af}.woff2') format('woff2')")
-    parts.append(f"url('/assets/nl/polices/{eb}.woff2') format('woff2')")
-    return ",".join(parts)
+    return f"url('/assets/nl/polices/{af}.woff2') format('woff2')"
 
 
 def font_faces():
     faces = []
     def face(family, style, weight, src):
         faces.append(f"@font-face{{font-family:'{family}';font-style:{style};font-weight:{weight};"
-                     f"font-display:swap;src:{_src(src)}}}")
-    for fam in ("Atelier Fleur", "EB Garamond", "Nunito Sans"):
+                     f"font-display:block;src:{_src(src)}}}")
+    for fam in ("Atelier Fleur", "Nunito Sans"):
         face(fam, "normal", "100 600", "regular")
         face(fam, "normal", "700 1000", "bold")
         face(fam, "italic", "100 600", "italic")
@@ -104,7 +102,7 @@ def font_faces():
     for w, f in (("100 600", "script-regular"), ("700 1000", "script-bold")):
         if (POLICES / f"atelier-fleur-{f}.woff2").exists():
             faces.append(f"@font-face{{font-family:'Atelier Fleur Script';font-style:normal;font-weight:{w};"
-                         f"font-display:swap;src:url('/assets/nl/polices/atelier-fleur-{f}.woff2') format('woff2')}}")
+                         f"font-display:block;src:url('/assets/nl/polices/atelier-fleur-{f}.woff2') format('woff2')}}")
     # headlines: Regular whatever weight the page asks for (charte 0.1)
     face("Fraunces", "normal", "1 1000", "regular")
     face("Fraunces", "italic", "1 1000", "italic")
@@ -161,8 +159,21 @@ def agrandir(texte):
                   lambda m: m.group(1) + f"{_taille(float(m.group(2))):.4g}px", texte, flags=re.IGNORECASE)
 
 
+# a named backup font after the first name of a font list (Georgia, Arial, the system fonts, EB Garamond):
+# removed, so a list keeps only Atelier Fleur (or a name drawn in Atelier Fleur) and its generic family
+# (Camélia, Dec 19, 2026: the Atelier Fleur family only, no other font, not even EB Garamond as a backup)
+SECOURS = re.compile(
+    r"""\s*,\s*(["']?)(?:EB Garamond|Georgia|Times New Roman|Times|Helvetica Neue|Helvetica|Arial|Roboto|Segoe UI|"""
+    r"""system-ui|-apple-system|BlinkMacSystemFont|Bradley Hand|Segoe Script|Segoe Print|Brush Script MT|Comic Sans MS)"""
+    r"""\1(?=\s*(?:[,;}!]|$))""", re.IGNORECASE)
+
+
+def sans_secours(texte):
+    return SECOURS.sub("", texte)
+
+
 def traiter_css(texte):
-    return agrandir(recolorer(FONT_FACE.sub("", texte)))
+    return sans_secours(agrandir(recolorer(FONT_FACE.sub("", texte))))
 
 
 def poser_logos(texte, chemin):
@@ -180,7 +191,7 @@ def traiter_html(texte, chemin=""):
     texte = re.sub(r"(<style[^>]*>)(.*?)(</style>)",
                    lambda m: m.group(1) + traiter_css(m.group(2)) + m.group(3),
                    texte, flags=re.DOTALL | re.IGNORECASE)
-    texte = re.sub(r'style="([^"]*)"', lambda m: 'style="' + agrandir(recolorer(m.group(1))) + '"', texte)
+    texte = re.sub(r'style="([^"]*)"', lambda m: 'style="' + sans_secours(agrandir(recolorer(m.group(1)))) + '"', texte)
     texte = re.sub(r"(<svg\b.*?</svg>)", lambda m: recolorer(m.group(1)), texte, flags=re.DOTALL)
     texte = re.sub(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", _data_svg, texte)
     # the kit's 7-petal peony drawn inline (signatures, footers): removed, no doodles (charte 0.5)
@@ -270,8 +281,11 @@ def appliquer(sortie, pages, erreurs):
         nt = traiter_html(t, str(page.relative_to(sortie)))
         if nt != t:
             page.write_text(nt, encoding="utf-8"); faites.append(page)
-    if not (cible / "polices" / "eb-garamond-latin-400-normal.woff2").exists():
-        erreurs.append("nouveau look : la police EB Garamond manque dans ajouts/nouveau-look/polices/")
-    print(f"→ nouveau look : {len(faites)} pages, {n} dessins remplacés, "
-          f"police {'Atelier Fleur' if (POLICES / 'atelier-fleur-regular.woff2').exists() else 'EB Garamond (en attendant la licence web d’Atelier Fleur)'}")
+    # Atelier Fleur is the only font, with no backup: a missing file stops the publication
+    manquent = [f"atelier-fleur-{s}.woff2" for s in ("regular", "italic", "bold", "bold-italic", "script-regular", "script-bold")
+                if not (cible / "polices" / f"atelier-fleur-{s}.woff2").exists()]
+    if manquent:
+        erreurs.append("nouveau look : Atelier Fleur, seule police du site, n'a pas tous ses fichiers dans "
+                       "ajouts/nouveau-look/polices/ (il manque " + ", ".join(manquent) + ")")
+    print(f"→ nouveau look : {len(faites)} pages, {n} dessins remplacés, police Atelier Fleur seule")
     return faites

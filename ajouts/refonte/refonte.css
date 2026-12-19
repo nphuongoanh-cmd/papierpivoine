@@ -13,7 +13,7 @@ body.rf main{display:block;overflow:clip}
 body.rf main :is(h1,h2,h3,p,ul,ol,li,figure,blockquote,dl,dd){margin:0;padding:0}
 body.rf main :is(ul,ol){list-style:none}
 body.rf main img{max-width:100%;height:auto;display:block}
-body.rf main{font-family:"Atelier Fleur","EB Garamond",Georgia,serif}
+body.rf main{font-family:"Atelier Fleur",serif}
 body.rf main :where(p,li,blockquote,figcaption,summary,label,button,input){font-family:inherit}
 body.rf main p{font-size:20px;line-height:1.62;color:var(--encre)}
 body.rf main p + p{margin-top:14px}
@@ -43,7 +43,7 @@ body.rf .rf-note{font-size:18px!important;font-style:italic;color:var(--gris)!im
 body.rf .rf-note-grande{font-size:21px!important;max-width:680px;margin:36px auto 0!important}
 body.rf .rf-aparte{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700;color:var(--pivoine)!important;font-size:24px!important;line-height:1.25!important}
 body.rf .rf-signature{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700;color:var(--pivoine)!important;font-size:38px!important;margin-top:22px!important}
-body.rf .rf-devise{font-family:"Atelier Fleur","EB Garamond",serif!important;font-weight:400!important;color:var(--encre)!important;
+body.rf .rf-devise{font-family:"Atelier Fleur",serif!important;font-weight:400!important;color:var(--encre)!important;
   font-size:24px!important;line-height:1.35!important;margin:0 0 30px!important;max-width:520px;padding-bottom:22px;border-bottom:1px solid var(--trait)}
 body.rf .rf-devise .rf-s{font-family:"Atelier Fleur Script",serif!important;font-weight:700;color:var(--pivoine);font-size:1.32em;line-height:1;margin:0 .2em 0 -.08em}
 body.rf .rf-etape{font-size:16px!important;font-style:italic;color:var(--gris)!important;margin-bottom:18px!important}
@@ -307,7 +307,7 @@ body.rf .rf-lien-txt .rf-chip-colorier{color:var(--foret)}
 body.rf{--sable:#E9DCCF;--sauge:#7A8B6F;--miel:#A97536;--clair:#FAF6F0}
 body.rf main > section.rf-sec.rf-sable{background:var(--sable)!important}
 body.rf main > section.rf-sec.rf-foret{background:#2F4A3A url(/assets/nl/grain-blanc.png) repeat!important;color:#F5EFE6}
-body.rf .rf-titre{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:400!important;color:var(--encre)!important;
+body.rf .rf-titre{font-family:"Atelier Fleur",serif!important;font-weight:400!important;color:var(--encre)!important;
   font-size:clamp(36px,3.8vw,52px)!important;line-height:1.2!important}
 body.rf .rf-titre .rf-s{font-family:"Atelier Fleur Script","Atelier Fleur",serif!important;font-weight:700!important;color:var(--pivoine)!important;
   font-size:1.3em;line-height:.9;margin:0 .14em 0 .04em;white-space:nowrap}
@@ -315,7 +315,7 @@ body.rf .rf-titre-hero{font-family:"Atelier Fleur Script","Atelier Fleur",serif!
   font-size:clamp(56px,6.4vw,88px)!important;line-height:1.02!important}
 body.rf .rf-titre-grand{font-size:clamp(44px,5vw,66px)!important;line-height:1.14!important;margin:4px 0 22px!important}
 body.rf .rf-titre-carte{font-size:clamp(30px,2.8vw,38px)!important}
-body.rf .rf-livre-t{font-family:"Atelier Fleur","EB Garamond",serif!important;font-weight:400!important;font-size:30px!important;line-height:1.2!important}
+body.rf .rf-livre-t{font-family:"Atelier Fleur",serif!important;font-weight:400!important;font-size:30px!important;line-height:1.2!important}
 body.rf .rf-livre-t a{color:var(--encre)!important}
 body.rf .rf-sur{color:var(--foret)!important}
 body.rf .rf-btn-plein{background:var(--foret)!important;border-color:var(--foret)!important;color:#F5EFE6!important;box-shadow:0 12px 24px -14px rgba(20,35,26,.7)}
@@ -473,7 +473,7 @@ body.rf .rf-jour{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap
 body.rf .rf-jour-quand,body.rf .rf-jour-quoi{display:flex;flex-direction:column;gap:3px}
 body.rf .rf-jour-date{font-family:"Atelier Fleur Script","Atelier Fleur",serif;font-weight:700;font-size:32px;line-height:1;color:#A9524A}
 body.rf .rf-jour-verbe{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--foret)}
-body.rf .rf-jour-t{font-family:"Atelier Fleur","EB Garamond",Georgia,serif;font-size:23px;line-height:1.25;color:var(--encre)}
+body.rf .rf-jour-t{font-family:"Atelier Fleur",serif;font-size:23px;line-height:1.25;color:var(--encre)}
 body.rf .rf-jour-type{font-size:16px;font-style:italic;color:var(--gris)}
 body.rf .rf-jour-min{font-size:15px;line-height:1;background:var(--poudre);color:#7E3A33;border-radius:999px;padding:7px 14px;white-space:nowrap}
 @media (max-width:560px){
@@ -487,7 +487,7 @@ body.rf .rf-jour-min{font-size:15px;line-height:1;background:var(--poudre);color
 body.rf .rf-fichiers-un{grid-template-columns:minmax(0,540px);justify-content:center}
 body.rf .rf-deux{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:40px auto 0!important}
 body.rf .rf-deux-carte{background:var(--clair);border:1px solid var(--trait);border-radius:24px;padding:28px 30px;box-shadow:var(--ombre)}
-body.rf .rf-deux-t{font-family:"Atelier Fleur","EB Garamond",Georgia,serif!important;font-weight:400!important;font-size:28px!important;
+body.rf .rf-deux-t{font-family:"Atelier Fleur",serif!important;font-weight:400!important;font-size:28px!important;
   line-height:1.2!important;color:var(--encre)!important;margin:0 0 16px!important}
 body.rf .rf-deux-carte ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 body.rf .rf-deux-carte li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5}
