@@ -693,7 +693,10 @@ TREVE_IL_FAUT = [  # p. 2, « Ce qu'il te faut »
     "une enveloppe et un timbre, pour le 31",
 ]
 TREVE_IMPRIMER = [  # p. 2, « Pour imprimer » (« cette page » y désigne la page « Bienvenue »)
+    # Camélia, 19 déc. 2026 : les deux lignes « À l'écran… » et « Ton imprimante… », telles qu'elle les a écrites.
+    "À l'écran, les pages ont l'air mélangées, et c'est normal : elles se remettent dans l'ordre quand tu plies les feuilles.",
     "Recto verso, retournement sur le bord court, taille réelle (100 %).",
+    "Ton imprimante ne fait pas le recto verso toute seule ? Imprime une feuille à la fois : la page 1, puis la page 2 au dos, et ainsi de suite jusqu'à la page 10.",
     "Plie chaque feuille en deux, emboîte-les dans l'ordre, puis agrafe ou couds au milieu.",
     "Fais un essai avec la feuille 1 : au dos de la couverture, tu dois trouver la page « Bienvenue », à l'endroit.",
     "Les cartes à découper ont un verso blanc : coupe sans crainte. Les tirets ✂ se découpent, les petits points se plient.",
