@@ -65,6 +65,10 @@ KIT_ATTENTE_CAHIERS = ""
 KIT_ATTENTE_LETTRE = ""
 ATELIER_EN_LIGNE = bool(KIT_ATTENTE_CAHIERS and KIT_ATTENTE_LETTRE)
 APERCU = False                # True : construit aussi /atelier/ pour une capture d'écran (jamais publié ainsi)
+# « Le carnet de celle qui ressent tout » passe à bien plus tard en 2027 (Camélia, 19 déc. 2026, 23:26 : « Let's
+# remove this from all the relevant pages of both website »). Son bloc « Bientôt » de l'accueil, sur la bande forêt,
+# et sa carte de /liens/ restent ici, éteints (False). Leur texte dit encore « en janvier » : à revoir le jour où il revient.
+CARNET_BIENTOT = False
 
 NBSP, NNBSP = " ", " "
 E = html.escape
@@ -352,6 +356,22 @@ def accueil(en_tete, pied):
     <div class="rf-hero-img">{eventail()}</div>
   </div>
 </section>'''
+    bientot = f'''<section class="rf-sec rf-foret" id="bientot">
+  <div class="rf-wrap rf-duo">
+    <div class="rf-duo-img rf-bientot-img">
+      <img src="{D.format('carnet-ouvert-creme')}" width="900" height="909" alt="" loading="lazy">
+      <span class="rf-badge rf-badge-bientot" aria-hidden="true"><span class="rf-badge-s">bientôt</span><span class="rf-badge-c">janvier</span></span>
+    </div>
+    <div class="rf-duo-txt">
+      {surtitre("Bientôt · un nouveau carnet")}
+      <h2 class="rf-titre">Le carnet de celle qui <span class="rf-s">ressent tout</span></h2>
+      <p class="rf-lead">C'est un journal guidé, avec 52 jeux d'écriture douce rangés par saison, pour se recharger au calme. Les jeux sont souvent joyeux et parfois un peu plus profonds, et aucun n'est obligatoire.</p>
+      <p>Il arrive en janvier, à 14,95 €. Je l'annoncerai d'abord dans ma newsletter.</p>
+      <p><a class="rf-btn rf-btn-plein" href="#inscription">Je veux être prévenue <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+''' if CARNET_BIENTOT else ""
     corps = f'''
 {hero}
 
@@ -369,22 +389,7 @@ def accueil(en_tete, pied):
   </div>
 </section>
 {avis_accueil()}
-<section class="rf-sec rf-foret" id="bientot">
-  <div class="rf-wrap rf-duo">
-    <div class="rf-duo-img rf-bientot-img">
-      <img src="{D.format('carnet-ouvert-creme')}" width="900" height="909" alt="" loading="lazy">
-      <span class="rf-badge rf-badge-bientot" aria-hidden="true"><span class="rf-badge-s">bientôt</span><span class="rf-badge-c">janvier</span></span>
-    </div>
-    <div class="rf-duo-txt">
-      {surtitre("Bientôt · un nouveau carnet")}
-      <h2 class="rf-titre">Le carnet de celle qui <span class="rf-s">ressent tout</span></h2>
-      <p class="rf-lead">C'est un journal guidé, avec 52 jeux d'écriture douce rangés par saison, pour se recharger au calme. Les jeux sont souvent joyeux et parfois un peu plus profonds, et aucun n'est obligatoire.</p>
-      <p>Il arrive en janvier, à 14,95 €. Je l'annoncerai d'abord dans ma newsletter.</p>
-      <p><a class="rf-btn rf-btn-plein" href="#inscription">Je veux être prévenue <span aria-hidden="true">→</span></a></p>
-    </div>
-  </div>
-</section>
-
+{bientot}
 <section class="rf-sec rf-creme">
   <div class="rf-wrap rf-duo rf-duo-inverse">
     <div class="rf-duo-txt">
@@ -964,7 +969,8 @@ def liens(en_tete, pied):
   <b>{l['titre']}</b><span>{l['ligne']}</span>
   <a class="rf-btn rf-btn-trait" href="{l['url']}">Découvrir le carnet</a></span>
 </li>''')
-    cartes.append(f'''<li class="rf-lien-carte">
+    if CARNET_BIENTOT:
+        cartes.append(f'''<li class="rf-lien-carte">
   <img class="rf-lien-img rf-lien-dessin" src="{D.format('carnet-ouvert')}" width="900" height="909" alt="" loading="lazy">
   <span class="rf-lien-txt"><span class="rf-chip rf-chip-colorier">Bientôt · en janvier</span>
   <b>Le carnet de celle qui ressent tout</b><span>Un journal guidé, avec 52 jeux d'écriture douce rangés par saison. Je l'annoncerai d'abord dans ma newsletter.</span>
