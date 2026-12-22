@@ -42,6 +42,12 @@ Police, couleurs, marques et illustrations de la charte du 24 novembre 2026,
 appliquées à _site/ par .github/nouveau_look.py (fichiers dans
 ajouts/nouveau-look/). Pour revenir à l'ancien look : ACTIF = False dans ce module.
 
+── Ajout permanent : /bonus-hiver/ (depuis le 2026-12-22) ───────────────────
+L'adresse des QR codes de « Mon cocon d'hiver » (pages 114 et 152 de l'intérieur de
+160 pages) : une page de redirection vers les bonus à imprimer du carnet, gardée dans
+ajouts/pages-gardees/bonus-hiver.html et posée à chaque publication (ADRESSES_IMPRIMEES).
+Hors menu et hors sitemap. À ne jamais supprimer : le code est imprimé dans le livre.
+
 ── Historique : trois correctifs retirés le 2026-07-18 ──────────────────────
 L'outil de design a corrigé trois bugs à la source (vérifié en ligne), rendant
 inutiles les rustines que ce script appliquait auparavant. Retirées :
@@ -483,6 +489,10 @@ def verifier(pages):
     for nom in PAGES_GARDEES:
         if a_remettre(SORTIE / nom / "index.html"):
             erreurs.append(f"/{nom}/ n'est plus une vraie page indexable (elle doit rester en ligne)")
+    for nom in ADRESSES_IMPRIMEES:
+        if not (SORTIE / nom / "index.html").exists():
+            erreurs.append(f"/{nom}/ est absente : cette adresse est imprimée dans un livre (QR code), "
+                           f"elle doit rester en ligne (ajouts/pages-gardees/{nom}.html)")
     apropos = (SORTIE / "apropos" / "index.html").read_text(encoding="utf-8")
     if 'id="cf"' not in apropos or "tally.so" in apropos:
         erreurs.append("apropos/index.html : le formulaire de contact maison n'y est plus (Tally revenu ?)")
@@ -641,6 +651,15 @@ def ecrire_llms():
 GARDEES = Path(__file__).resolve().parent.parent / "ajouts" / "pages-gardees"
 PAGES_GARDEES = {"activites": True, "et-si": False, "le-cocon-dautomne": False}  # True : habillage du site
 ANCIENNES_ADRESSES = ("saisons-tranquilles", "batterie-faible")              # mènent à /activites/
+# Adresses imprimées dans un livre : la page doit exister à chaque publication, quel que soit le paquet.
+# /bonus-hiver/ est l'adresse des deux QR codes de « Mon cocon d'hiver » (pages 114 et 152, à partir de
+# l'intérieur de 160 pages du 15 novembre 2026) : une page nue qui envoie vers les bonus à imprimer du
+# carnet, hors du menu, du pied de page et du sitemap (noindex). En ligne depuis le 22 décembre 2026
+# (accord de Camélia ce jour-là). La page est ajouts/pages-gardees/bonus-hiver.html, posée ici à chaque
+# publication, sauf si un paquet apporte un jour sa propre page /bonus-hiver/. Pour changer la
+# destination : son adresse y figure trois fois (meta refresh, lien, script).
+# À ne jamais supprimer : le QR code est imprimé dans le livre.
+ADRESSES_IMPRIMEES = ("bonus-hiver",)
 EN_TETE = re.compile(r'<a class="skip".*?</header>', re.S)
 PIED = re.compile(r'<footer class="site">.*?</footer>', re.S)
 
@@ -677,6 +696,12 @@ def garder_pages():
             cible.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(GARDEES / f"{nom}.html", cible)
             faits.append(f"/{nom}/ → /activites/")
+    for nom in ADRESSES_IMPRIMEES:
+        cible, gardee = SORTIE / nom / "index.html", GARDEES / f"{nom}.html"
+        if not cible.exists() and gardee.exists():
+            cible.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(gardee, cible)
+            faits.append(f"/{nom}/ posée (adresse imprimée dans un livre)")
     plan = SORTIE / "sitemap.xml"
     xml = plan.read_text(encoding="utf-8")
     for nom in PAGES_GARDEES:
@@ -737,7 +762,7 @@ def main():
     print("→ copie du site vers _site/")
     copier_le_site()
 
-    print("→ pages gardées en ligne (/activites/, /et-si/, /le-cocon-dautomne/)")
+    print("→ pages gardées en ligne (/activites/, /et-si/, /le-cocon-dautomne/) et adresses imprimées (/bonus-hiver/)")
     garder_pages()
 
     print("→ refonte : accueil, /parenthese/ et /atelier/ (refonte.py)")

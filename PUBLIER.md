@@ -106,6 +106,7 @@ troué en ligne.
 | `.github/blog.py` | Construit le blog dans `_site/` (pages, thèmes, RSS, sitemap, lien du menu). |
 | `ajouts/blog/blog.css` | L'apparence du blog, en plus de celle du site. |
 | `ajouts/popup-lettre/` | La pop-up « La lettre » (`popup-lettre.html`), son illustration, et le fichier d'origine tel que livré (`popup-lettre-original.html`). |
+| `ajouts/pages-gardees/bonus-hiver.html` | La page `papierpivoine.fr/bonus-hiver/` (depuis le 2026-12-22) : l'adresse des QR codes de *Mon cocon d'hiver* (pages 114 et 152), qui envoie vers les bonus à imprimer du carnet. Elle est posée à chaque publication, même si elle n'est pas dans `source/`. **À ne jamais supprimer** : le code est imprimé dans le livre. Pour changer la destination, son adresse y figure trois fois. |
 | `.github/workflows/publier.yml` | Lance le script puis met en ligne, à chaque push. |
 | `PUBLIER.md` | Ce fichier. |
 
