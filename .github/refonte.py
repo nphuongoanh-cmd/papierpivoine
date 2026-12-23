@@ -56,8 +56,6 @@ TREVE_LIENS_JUSQUA = datetime.date(2026, 12, 31)
 # /treve/telechargement/ et le PDF restent en ligne pour celles qui se sont inscrites, et rien ne change dans Kit :
 # une inscription du 31 au soir se confirme encore le 1er janvier.
 TREVE_FERME_A = "2027-01-01T00:00:00+01:00"
-TREVE_APRES = "parenthese"    # le cadeau qui prend la place du livret : "parenthese" ou "newsletter"
-KIT_NEWSLETTER = "9685937"    # le formulaire de /newsletter/ (il envoie aussi la semaine offerte)
 # Camélia, 9 déc. : de 15 h au soir, ce formulaire envoyait encore la semaine offerte, et le site offrait
 # la semaine offerte à la place du cahier (True). Depuis 18 h 48, Kit livre le cahier (page de téléchargement
 # après la confirmation, puis l'e-mail « Ta petite parenthèse est là »), donc False, après son oui de 18 h 54.
@@ -742,25 +740,10 @@ TREVE_FINIE_TITRE = "La trêve est finie · Papier Pivoine"
 
 
 def treve_finie():
-    """Ce que /treve/ montre à partir du 1er janvier 2027."""
-    if TREVE_APRES == "newsletter":
-        suite = ("Mais si tu as envie d'un petit moment rien qu'à toi, ma newsletter gratuite arrive le premier dimanche du mois, "
-                 "avec un thème de saison, un exercice d'écriture douce et mes nouvelles. Et pour t'accueillir, je t'offre "
-                 "la première semaine de Mental Léger, mon programme d'écriture.")
-        points = ""
-        form = formulaire("rf-t3", "Je m'inscris", KIT_NEWSLETTER,
-                          "<b>Gratuit.</b> Ta semaine offerte arrive tout de suite, puis ma newsletter le premier dimanche du mois. "
-                          "Tu te désinscris en un clic, quand tu veux.").replace(
-            '<div class="rf-champs">', '<input type="hidden" name="fields[source]" value="treve-finie">\n  <div class="rf-champs">', 1)
-        image = f'''<div class="rf-eventail" aria-hidden="true">
-        <img class="rf-e3" src="/assets/rf/semaine/semaine-offerte-p11.webp" width="360" height="509" alt="">
-        <img class="rf-e2" src="/assets/rf/semaine/semaine-offerte-p10.webp" width="360" height="509" alt="">
-        <img class="rf-e1" src="{SEMAINE_COUV}" width="360" height="506" alt="">
-      </div>'''
-    else:
-        suite = ("Mais si tu as envie d'un petit moment rien qu'à toi, je t'offre Ma petite parenthèse : "
-                 "dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme.")
-        points, form, image = coches(), formulaire("rf-t3"), eventail()
+    """Ce que /treve/ montre à partir du 1er janvier 2027 : Ma petite parenthèse à la place (Camélia, 23 déc. 2026)."""
+    suite = ("Mais si tu as envie d'un petit moment rien qu'à toi, je t'offre Ma petite parenthèse : "
+             "dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme.")
+    points, form, image = coches(), formulaire("rf-t3"), eventail()
     return f'''
 <section class="rf-sec rf-hero rf-creme">
   <div class="rf-wrap rf-hero-grille">
