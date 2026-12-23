@@ -913,9 +913,12 @@ def treve_telechargement(en_tete, pied):
     liste = lambda items: "".join(f"<li>{COCHE}<span>{i}</span></li>" for i in items)
     livres = "".join(f'<img src="{LIVRES[c]["img"]}" width="600" height="900" alt="" loading="lazy">' for c in ordre_livres())
     if treve_en_cours():
-        accueil_txt = "Te voilà. Voici ton livret : télécharge-le maintenant, et imprime-le avant le 25."
-        description = "Ton livret à télécharger, à imprimer chez toi avant le 25 décembre."
-        rendez_vous, insta = 'On se retrouve le <span class="rf-s">25</span>', TREVE_INSTA
+        accueil_txt = "Te voilà. Voici ton livret, à télécharger et à imprimer chez toi."
+        description = "Ton livret à télécharger et à imprimer chez toi."
+        rendez_vous, insta = 'Commence quand tu <span class="rf-s">veux</span>', TREVE_INSTA
+        # vrai quel que soit le jour où elle s'inscrit, avant ou pendant la semaine
+        premier = ('<li><b>Ton premier cadeau est page 4</b><span>C\'est celui du 25. Si tu arrives en cours de route, '
+                   'commence par celui du jour ou par le premier, comme tu préfères.</span></li>\n      ')
         partage = f'''
     <div class="rf-partage">
       <p><b>Une amie qui aurait bien besoin d'une trêve, elle aussi ?</b> Envoie-lui ce lien : elle recevra son propre livret.</p>
@@ -931,7 +934,7 @@ def treve_telechargement(en_tete, pied):
         rendez_vous = 'On se retrouve <span class="rf-s">bientôt</span>'
         insta = ("Des activités douces et cosy, avec beaucoup d'écriture : "
                  '<a href="https://www.instagram.com/papierpivoine/" target="_blank" rel="noopener">@papierpivoine</a>')
-        partage = ""
+        partage = premier = ""
     corps = f'''
 <section class="rf-sec rf-creme rf-court">
   <div class="rf-wrap rf-etroit rf-centre">
@@ -960,7 +963,7 @@ def treve_telechargement(en_tete, pied):
       <h2 class="rf-titre">{rendez_vous}</h2>
     </div>
     <ol class="rf-conseils">
-      <li><b>Retrouve-moi sur Instagram</b><span>{insta}</span></li>
+      {premier}<li><b>Retrouve-moi sur Instagram</b><span>{insta}</span></li>
       <li><b>Guette ta boîte mail</b><span>Ma newsletter arrive le premier dimanche du mois : un thème de saison, un exercice d'écriture douce et mes nouvelles.</span></li>
     </ol>{partage}
   </div>
