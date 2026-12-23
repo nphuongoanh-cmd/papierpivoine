@@ -50,6 +50,14 @@ T = "/assets/rf/treve/la-treve-des-confiseuses-{}.webp"  # la couverture et deux
 # Camélia, 18 déc., 13:32 : « Yes, please » à la trêve en première carte de /liens/ (sa bio Instagram) jusqu'au
 # 31 décembre. Le site se reconstruit chaque matin (6 h 07, heure de Paris) : la carte part seule le 1er janvier.
 TREVE_LIENS_JUSQUA = datetime.date(2026, 12, 31)
+# Camélia, 23 déc. 2026 : la trêve n'est offerte que du 25 au 31 décembre. Le 1er janvier à minuit, heure de Paris,
+# /treve/ ne donne plus le livret : un script de la page montre treve_finie() à la place du formulaire, puis la
+# publication du matin (6 h 07) ne construit plus qu'elle. L'adresse répond toujours (légendes, YouTube, Stories),
+# /treve/telechargement/ et le PDF restent en ligne pour celles qui se sont inscrites, et rien ne change dans Kit :
+# une inscription du 31 au soir se confirme encore le 1er janvier.
+TREVE_FERME_A = "2027-01-01T00:00:00+01:00"
+TREVE_APRES = "parenthese"    # le cadeau qui prend la place du livret : "parenthese" ou "newsletter"
+KIT_NEWSLETTER = "9685937"    # le formulaire de /newsletter/ (il envoie aussi la semaine offerte)
 # Camélia, 9 déc. : de 15 h au soir, ce formulaire envoyait encore la semaine offerte, et le site offrait
 # la semaine offerte à la place du cahier (True). Depuis 18 h 48, Kit livre le cahier (page de téléchargement
 # après la confirmation, puis l'e-mail « Ta petite parenthèse est là »), donc False, après son oui de 18 h 54.
@@ -726,7 +734,73 @@ def _taille_treve():
     return f"{mo:.1f}".replace(".", ",") + " Mo"
 
 
+def treve_en_cours():
+    return datetime.date.today() <= TREVE_LIENS_JUSQUA
+
+
+TREVE_FINIE_TITRE = "La trêve est finie · Papier Pivoine"
+
+
+def treve_finie():
+    """Ce que /treve/ montre à partir du 1er janvier 2027."""
+    if TREVE_APRES == "newsletter":
+        suite = ("Mais si tu as envie d'un petit moment rien qu'à toi, ma newsletter gratuite arrive le premier dimanche du mois, "
+                 "avec un thème de saison, un exercice d'écriture douce et mes nouvelles. Et pour t'accueillir, je t'offre "
+                 "la première semaine de Mental Léger, mon programme d'écriture.")
+        points = ""
+        form = formulaire("rf-t3", "Je m'inscris", KIT_NEWSLETTER,
+                          "<b>Gratuit.</b> Ta semaine offerte arrive tout de suite, puis ma newsletter le premier dimanche du mois. "
+                          "Tu te désinscris en un clic, quand tu veux.").replace(
+            '<div class="rf-champs">', '<input type="hidden" name="fields[source]" value="treve-finie">\n  <div class="rf-champs">', 1)
+        image = f'''<div class="rf-eventail" aria-hidden="true">
+        <img class="rf-e3" src="/assets/rf/semaine/semaine-offerte-p11.webp" width="360" height="509" alt="">
+        <img class="rf-e2" src="/assets/rf/semaine/semaine-offerte-p10.webp" width="360" height="509" alt="">
+        <img class="rf-e1" src="{SEMAINE_COUV}" width="360" height="506" alt="">
+      </div>'''
+    else:
+        suite = ("Mais si tu as envie d'un petit moment rien qu'à toi, je t'offre Ma petite parenthèse : "
+                 "dix activités à imprimer pour souffler un peu, quand ta tête a besoin de calme.")
+        points, form, image = coches(), formulaire("rf-t3"), eventail()
+    return f'''
+<section class="rf-sec rf-hero rf-creme">
+  <div class="rf-wrap rf-hero-grille">
+    <div class="rf-hero-txt">
+      <p class="rf-sur rf-sur-hero">La trêve des confiseuses</p>
+      <h1 class="rf-titre rf-titre-hero">La trêve est <span class="rf-s">finie</span></h1>
+      <p class="rf-lead">C'était du 25 au 31 décembre, et les inscriptions sont fermées. {suite}</p>
+      {points}
+      {form}
+    </div>
+    <div class="rf-hero-img">{image}</div>
+  </div>
+  <div class="rf-wrap">
+    <p class="rf-note rf-note-grande">Tu t'étais déjà inscrite à la trêve ? Ton livret est toujours à toi : le bouton de mon e-mail t'y ramène quand tu veux.</p>
+  </div>
+</section>
+'''
+
+
+# Minuit, heure de Paris : au chargement, au retour sur un onglet resté ouvert, et au moment d'envoyer le formulaire.
+TREVE_SCRIPT = f"""<script>
+(function () {{
+  var fin = Date.parse("{TREVE_FERME_A}"), avant = document.getElementById("treve-ouverte"), apres = document.getElementById("treve-finie");
+  function fermer() {{
+    if (Date.now() < fin) return false;
+    if (apres.hidden) {{ avant.hidden = true; apres.hidden = false; document.title = "{TREVE_FINIE_TITRE}"; window.scrollTo(0, 0); }}
+    return true;
+  }}
+  fermer();
+  document.addEventListener("visibilitychange", fermer);
+  avant.addEventListener("submit", function (ev) {{ if (fermer()) {{ ev.preventDefault(); ev.stopPropagation(); }} }}, true);
+}})();
+</script>"""
+
+
 def treve(en_tete, pied):
+    if not treve_en_cours():
+        return page("rf-treve", TREVE_FINIE_TITRE,
+                    "La trêve des confiseuses, c’était du 25 au 31 décembre. Un autre petit cadeau t’attend sur cette page.",
+                    "/treve/", "/assets/rf/og-papier-pivoine.jpg", treve_finie(), en_tete, pied, robots=True)
     coches_treve = ["7 jours, 7 petits cadeaux, du 25 au 31 décembre",
                     "Chaque jour, un verbe et un petit jeu : 5 ou 10 minutes",
                     "Un livret A5 de 20 pages à imprimer chez toi, solutions incluses"]
@@ -735,7 +809,7 @@ def treve(en_tete, pied):
   <span class="rf-jour-quoi"><span class="rf-jour-t">{titre}</span><span class="rf-jour-type">{genre}</span></span>
   <span class="rf-jour-min">{duree}</span>
 </li>''' for n, verbe, titre, genre, duree in TREVE_JOURS)
-    corps = f'''
+    corps = f'''<div id="treve-ouverte">
 <section class="rf-sec rf-hero rf-creme" id="cadeau">
   <div class="rf-wrap rf-hero-grille">
     <div class="rf-hero-txt">
@@ -786,6 +860,9 @@ def treve(en_tete, pied):
     </div>
   </div>
 </section>
+</div>
+<div id="treve-finie" hidden>{treve_finie()}</div>
+{TREVE_SCRIPT}
 '''
     return page("rf-treve", "La trêve des confiseuses · un livret offert, du 25 au 31 décembre · Papier Pivoine",
                 "Sept petits cadeaux à ouvrir un par un, du 25 au 31 décembre : 5 à 10 minutes par jour rien qu’à toi, "
@@ -835,13 +912,33 @@ def treve_telechargement(en_tete, pied):
     mail = "mailto:?subject=" + quote("La trêve des confiseuses", safe="") + "&amp;body=" + quote(message, safe="")
     liste = lambda items: "".join(f"<li>{COCHE}<span>{i}</span></li>" for i in items)
     livres = "".join(f'<img src="{LIVRES[c]["img"]}" width="600" height="900" alt="" loading="lazy">' for c in ordre_livres())
+    if treve_en_cours():
+        accueil_txt = "Te voilà. Voici ton livret : télécharge-le maintenant, et imprime-le avant le 25."
+        description = "Ton livret à télécharger, à imprimer chez toi avant le 25 décembre."
+        rendez_vous, insta = 'On se retrouve le <span class="rf-s">25</span>', TREVE_INSTA
+        partage = f'''
+    <div class="rf-partage">
+      <p><b>Une amie qui aurait bien besoin d'une trêve, elle aussi ?</b> Envoie-lui ce lien : elle recevra son propre livret.</p>
+      <p class="rf-partage-lien"><span>papierpivoine.fr/treve</span>
+        <button type="button" class="rf-btn rf-btn-trait" data-copier="{lien}">Copier le lien</button>
+        <a class="rf-btn rf-btn-trait" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="rf-btn rf-btn-trait" href="{mail}">E-mail</a>
+      </p>
+    </div>'''
+    else:  # à partir du 1er janvier : le livret reste, sans la date ni le partage (/treve/ ne le donne plus)
+        accueil_txt = "Te voilà. Voici ton livret, à télécharger et à imprimer quand tu veux."
+        description = "Ton livret à télécharger et à imprimer chez toi."
+        rendez_vous = 'On se retrouve <span class="rf-s">bientôt</span>'
+        insta = ("Des activités douces et cosy, avec beaucoup d'écriture : "
+                 '<a href="https://www.instagram.com/papierpivoine/" target="_blank" rel="noopener">@papierpivoine</a>')
+        partage = ""
     corps = f'''
 <section class="rf-sec rf-creme rf-court">
   <div class="rf-wrap rf-etroit rf-centre">
     <p class="rf-etape">C'est confirmé</p>
     {surtitre("Bienvenue")}
     <h1 class="rf-titre rf-titre-grand">Ta <span class="rf-s">trêve</span> est là</h1>
-    <p class="rf-lead">Te voilà. Voici ton livret : télécharge-le maintenant, et imprime-le avant le 25.</p>
+    <p class="rf-lead">{accueil_txt}</p>
   </div>
   <div class="rf-wrap">
     <ul class="rf-fichiers rf-fichiers-un"><li class="rf-fichier">
@@ -860,20 +957,12 @@ def treve_telechargement(en_tete, pied):
   <div class="rf-wrap rf-etroit">
     <div class="rf-tete">
       {surtitre("Et maintenant ?")}
-      <h2 class="rf-titre">On se retrouve le <span class="rf-s">25</span></h2>
+      <h2 class="rf-titre">{rendez_vous}</h2>
     </div>
     <ol class="rf-conseils">
-      <li><b>Retrouve-moi sur Instagram</b><span>{TREVE_INSTA}</span></li>
+      <li><b>Retrouve-moi sur Instagram</b><span>{insta}</span></li>
       <li><b>Guette ta boîte mail</b><span>Ma newsletter arrive le premier dimanche du mois : un thème de saison, un exercice d'écriture douce et mes nouvelles.</span></li>
-    </ol>
-    <div class="rf-partage">
-      <p><b>Une amie qui aurait bien besoin d'une trêve, elle aussi ?</b> Envoie-lui ce lien : elle recevra son propre livret.</p>
-      <p class="rf-partage-lien"><span>papierpivoine.fr/treve</span>
-        <button type="button" class="rf-btn rf-btn-trait" data-copier="{lien}">Copier le lien</button>
-        <a class="rf-btn rf-btn-trait" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="rf-btn rf-btn-trait" href="{mail}">E-mail</a>
-      </p>
-    </div>
+    </ol>{partage}
   </div>
 </section>
 <section class="rf-sec rf-creme">
@@ -886,7 +975,7 @@ def treve_telechargement(en_tete, pied):
 </section>
 '''
     return page("rf-telechargement", "Ta trêve est là · La trêve des confiseuses · Papier Pivoine",
-                "Ton livret à télécharger, à imprimer chez toi avant le 25 décembre.",
+                description,
                 "/treve/telechargement/", TREVE_OG, corps, en_tete, pied, robots=True, script=SCRIPT_COPIER)
 
 
@@ -953,7 +1042,7 @@ def liens(en_tete, pied):
     if PARENTHESE_EN_PAUSE:  # le cahier attend son e-mail de livraison : la semaine offerte devient le cadeau du haut
         cartes = [cartes[1].replace("rf-lien-carte rf-lien-semaine", "rf-lien-carte rf-lien-cadeau rf-lien-semaine")
                            .replace(">Offerte</span>", ">Offerte · pour commencer</span>")]
-    if datetime.date.today() <= TREVE_LIENS_JUSQUA:  # la trêve d'abord, et une seule carte mise en avant
+    if treve_en_cours():  # la trêve d'abord, et une seule carte mise en avant
         cartes[0] = cartes[0].replace("rf-lien-carte rf-lien-cadeau", "rf-lien-carte", 1)
         cartes.insert(0, f'''<li class="rf-lien-carte rf-lien-cadeau rf-lien-treve">
   <img class="rf-lien-img" src="{T.format('couverture')}" width="720" height="1018" alt="" loading="lazy">
@@ -1369,7 +1458,7 @@ def menu(courant):
         return courant.startswith(url) or (url == "/activites/" and courant in ("/le-cocon-dautomne/", "/mon-cocon-d-hiver/", "/et-si/"))
     liens = "".join(f'<a href="{u}"{AC if actif(u) else ""}>{t}</a>' for u, t in items)
     cadeau = "/semaine-offerte/" if PARENTHESE_EN_PAUSE else "/parenthese/"
-    if courant.startswith("/treve/"):  # sur les pages de la trêve, « Ton cadeau » mène à son livret, pas à un autre cadeau
+    if courant.startswith("/treve/") and treve_en_cours():  # sur les pages de la trêve, « Ton cadeau » mène à son livret, pas à un autre cadeau
         cadeau = "/treve/"
     cta = f'<a class="rf-cta" href="{cadeau}"{AC if courant.startswith(cadeau) else ""}>Ton cadeau</a>'
     return liens + cta
