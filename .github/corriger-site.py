@@ -283,6 +283,18 @@ RETOUCHES = [
     ("confidentialite/index.html",
      " Sur la page À propos, le formulaire de contact est affiché par Tally, qui applique sa propre politique de confidentialité.",
      ""),
+    # les réponses à la question de l'e-mail de bienvenue (/sondage/, refonte.py), depuis le 2026-12-24
+    ("confidentialite/index.html", "<h2>Mesure d’audience et cookies</h2>",
+     "<h2>La question de mon e-mail de bienvenue</h2>\n <p>Quand tu cliques sur une réponse, elle est enregistrée dans un "
+     "tableau Google Sheets à mon nom (services Google), avec ton message si tu en écris un, mais sans ton prénom ni ton "
+     "adresse e-mail. Elle m’aide à savoir quoi t’écrire dans ma newsletter.</p>\n<h2>Mesure d’audience et cookies</h2>"),
+    ("confidentialite/index.html",
+     "Seul un petit repère est gardé dans ton navigateur, pour ne pas te remontrer la fenêtre d’inscription à la lettre "
+     "une fois que tu l’as fermée ou que tu t’es inscrite.",
+     "Deux petits repères seulement peuvent être gardés dans ton navigateur, l’un pour ne pas te remontrer la fenêtre "
+     "d’inscription à la lettre une fois que tu l’as fermée ou que tu t’es inscrite, et l’autre pour que ta réponse à la "
+     "question de mon e-mail de bienvenue ne compte qu’une fois."),
+    ("confidentialite/index.html", "octobre 2026.</p>", "décembre 2026.</p>"),  # « Dernière mise à jour »
     # titre court du Cocon d'automne (97 caractères dans le paquet du 1er novembre)
     ("le-cocon-dautomne/index.html",
      "<title>Le cocon d’automne · carnet bien-être pour femmes hypersensibles et introverties · Papier Pivoine</title>",

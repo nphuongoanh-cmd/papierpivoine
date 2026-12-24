@@ -965,6 +965,149 @@ def treve_telechargement(en_tete, pied):
                 "/treve/telechargement/", TREVE_OG, corps, en_tete, pied, robots=True, script=SCRIPT_COPIER)
 
 
+# ── La question de l'e-mail de bienvenue (24 déc. 2026) : /sondage/ ───────────────────────────────────────
+# Camélia, 24 déc. 2026 : « You removed the links from the welcome email poll? please put them back ». Les sept
+# réponses du premier e-mail de bienvenue mènent ici (/sondage/?bienvenue=1 à 7) : la page note la réponse et dit
+# merci. Sans numéro dans l'adresse, elle montre la question. Page cachée : noindex, hors du menu, du pied de page
+# et du sitemap, et la pop-up « La lettre » ne s'y ouvre pas (celles qui viennent de l'e-mail sont déjà inscrites).
+# À ne jamais supprimer : les e-mails déjà envoyés mènent à cette adresse.
+# Les remerciements sont les siens (claude/PAGES_MERCI_SONDAGE.md), avec « newsletters » au lieu de « lettres »
+# (sa règle du 1er novembre). Les réponses arrivent dans son Google Sheet « Papier Pivoine Polls », onglet « Votes ».
+SONDAGE_URL = "https://script.google.com/macros/s/AKfycbzAmDtdW6o5sdQzOotYXnmPmRFUvkbasmoGInjqHFikdjV-MabfCS1Pj4QsS2tVMq3-gg/exec"
+SEMAINE_DOSSIER = "https://drive.google.com/drive/folders/117brSAgfW16UMi1hUnfWoJ8BWboDXTzU?usp=sharing"  # le même lien que dans l'e-mail
+SONDAGE_REPONSES = [  # les réponses de l'e-mail, dans l'ordre, et ce que chacune ajoute sous le merci
+    ("Ma tête ne s'arrête jamais vraiment", "Pour ta semaine offerte",
+     'Ta semaine offerte est faite pour ça. Commence par le jour 1, <span class="nw">« Le vidage »,</span> page 10.'),
+    ("Je rejoue les conversations le soir", "Pour ta semaine offerte",
+     "Le jour 3 de ta semaine offerte, page 12, te pose la question « est-ce que je peux agir dessus ? ». "
+     "Et dans le programme complet, la semaine 2 est faite pour ces pensées-là."),
+    ("Je rentre vidée, sans toujours savoir pourquoi", "Pour ta semaine offerte",
+     'Le jour 4 de ta semaine offerte, page 13, te fait revenir par les sens avec le <span class="nw">5-4-3-2-1</span>. '
+     "Et dans le programme complet, la semaine 3 t'aide à protéger ton énergie."),
+    ("Je me parle plus durement qu'à une amie", "Pour la suite",
+     "Dans le programme complet, toute la semaine 4 est là pour ça, te parler comme à une amie. "
+     "En attendant, tu peux commencer par le jour 1, page 10."),
+    ("Je dis oui alors que je voudrais dire non", "Pour la suite",
+     "Dans le programme complet, la semaine 5 t'aide à trouver tes mots pour dire non. "
+     "En attendant, tu peux commencer par le jour 1, page 10."),
+    ("Je me sens seule, même entourée", None, None),   # son merci à elle, sans bouton ni programme
+    ("Autre chose (je te raconte)", None, None),       # la page où elle écrit
+]
+
+# Ce que la page envoie : le numéro de la réponse, le message si elle en écrit un, et un numéro tiré au hasard que son
+# navigateur garde, pour que rouvrir la page ne compte pas deux fois et que changer de réponse remplace la première.
+# Jamais de prénom ni d'adresse e-mail. Le merci s'affiche tout de suite, sans attendre Google.
+SONDAGE_SCRIPT = """<script>
+(function () {
+  var zone = document.getElementById("sondage"), oups = document.getElementById("sondage-oups");
+  var form = zone.querySelector("form"), mot = form.querySelector("textarea"), rate = form.querySelector(".rf-err"), bouton = form.querySelector("button");
+  var cle = "pp-sondage-bienvenue", garde = {}, choix = 0;
+  try { garde = JSON.parse(localStorage.getItem(cle)) || {}; } catch (e) {}
+  function garder() { try { localStorage.setItem(cle, JSON.stringify(garde)); } catch (e) {} }
+  function hasard() {
+    return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (o) { return ("0" + o.toString(16)).slice(-2); }).join("");
+  }
+  function montrer(ecran, auClic) {
+    zone.querySelectorAll("[data-ecran]").forEach(function (e) {
+      e.hidden = e.getAttribute("data-ecran") !== ecran;
+      if (e.hidden) return;
+      document.title = e.getAttribute("data-titre");
+      if (auClic) { window.scrollTo(0, 0); e.querySelector("h1").focus({ preventScroll: true }); }
+    });
+  }
+  function envoyer(texte) {
+    if (!garde.id) garde.id = hasard();
+    var corps = { poll: "bienvenue", choice: choix, vid: garde.id };
+    if (texte) corps.text = texte;
+    return fetch("%s", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(corps), keepalive: true, credentials: "omit" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.ok) throw new Error(d.error); garde.choix = corps.choice; garder(); });
+  }
+  function noter() {
+    oups.hidden = true;
+    if (garde.choix === choix) return;
+    envoyer().catch(function () {
+      return new Promise(function (ok) { setTimeout(ok, 2000); }).then(function () { return envoyer(); });
+    }).catch(function () { oups.hidden = false; });
+  }
+  function repondre(n, auClic) { choix = n; montrer(String(n), auClic); noter(); }
+
+  zone.querySelectorAll("[data-reponse]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = Number(b.getAttribute("data-reponse"));
+      history.replaceState(null, "", "?bienvenue=" + n);
+      repondre(n, true);
+    });
+  });
+  oups.querySelector("button").addEventListener("click", noter);
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var texte = mot.value.trim();
+    if (!texte) { mot.focus(); return; }
+    if (garde.mot) garde.id = hasard();
+    rate.hidden = true; bouton.disabled = true; bouton.textContent = "Un instant\\u2026";
+    envoyer(texte).then(function () {
+      garde.mot = true; garder();
+      mot.value = ""; oups.hidden = true; montrer("envoye", true);
+    }).catch(function () { rate.hidden = false; }).then(function () { bouton.disabled = false; bouton.textContent = "Envoyer"; });
+  });
+
+  var n = Number(new URLSearchParams(location.search).get("bienvenue"));
+  if (zone.querySelector('[data-reponse="' + n + '"]')) repondre(n); else montrer("question");
+})();
+</script>""" % SONDAGE_URL
+
+
+def sondage(en_tete, pied):
+    signature = '<p class="rf-signature">Camélia</p>'
+
+    def ecran(cle, onglet, titre, suite):
+        return (f'<div data-ecran="{cle}" data-titre="{onglet} · Papier Pivoine" hidden>\n'
+                f'  <h1 class="rf-titre rf-titre-grand" tabindex="-1">{titre}</h1>\n{suite}\n</div>')
+
+    boutons = "\n".join(f'<li><button type="button" class="rf-sondage-choix" data-reponse="{n}"><b>{n}</b><span>{reponse}</span></button></li>'
+                        for n, (reponse, _, _) in enumerate(SONDAGE_REPONSES, 1))
+    ecrans = [ecran("question", "Une petite question", f"Qu'est-ce qui te pèse le{NBSP}plus en ce moment ?", f'''  <ol class="rf-sondage-liste">
+{boutons}
+  </ol>
+  <p class="rf-note">Clique juste sur ta réponse, ou réponds à mon mail avec tes mots si tu préfères. Ça me fait toujours plaisir de te lire.</p>''')]
+    for n, (_, pour, texte) in enumerate(SONDAGE_REPONSES, 1):
+        if texte:
+            texte = re.sub(r"\b(jour|page|semaine) (\d)", r"\1" + NBSP + r"\2", texte)
+            ecrans.append(ecran(n, "Merci", 'Merci, <span class="rf-s">c\'est noté</span>', f'''  <p class="rf-lead">Ça m'aide à t'écrire des newsletters qui te ressemblent.</p>
+  <div class="rf-sondage-suite">
+    <p class="rf-sur">{pour}</p>
+    <p>{texte}</p>
+    <a class="rf-btn rf-btn-plein" href="{SEMAINE_DOSSIER}" target="_blank" rel="noopener">Ouvrir ma première semaine</a>
+  </div>
+  {signature}'''))
+    ecrans.append(ecran(6, "Merci", '<span class="nw">Merci de me</span> <span class="rf-s">l\'avoir dit</span>', f'''  <p class="rf-lead">Tu n'es pas la seule à avoir choisi cette réponse. Si tu veux m'en dire plus, réponds simplement à mon mail, ça me fait toujours plaisir de te lire.</p>
+  {signature}'''))
+    ecrans.append(ecran(7, "Raconte-moi", 'Raconte-<span class="rf-s">moi</span>', '''  <p class="rf-lead">Écris ici, aussi peu ou autant que tu veux.</p>
+  <form class="rf-sondage-mot">
+    <label for="sondage-mot">Ton message</label>
+    <textarea id="sondage-mot" maxlength="2000"></textarea>
+    <p class="rf-micro">Ton message m'arrive sans ton nom ni ton adresse, alors si tu veux qu'on en parle toutes les deux, réponds plutôt à mon mail.</p>
+    <p class="rf-err" role="alert" hidden>Oups, ça n'a pas pu être envoyé. Tu peux réessayer ?</p>
+    <button type="submit" class="rf-btn rf-btn-plein">Envoyer</button>
+  </form>'''))
+    ecrans.append(ecran("envoye", "Merci", 'Merci de <span class="rf-s">m\'avoir écrit</span>', f'''  <p class="rf-lead">Ça me fait toujours plaisir de te lire, et ça m'aide à t'écrire des newsletters qui te ressemblent.</p>
+  {signature}'''))
+    corps = f'''
+<section class="rf-sec rf-creme rf-court rf-sondage" id="sondage">
+  <div class="rf-wrap rf-etroit rf-centre">
+{chr(10).join(ecrans)}
+<p class="rf-err rf-sondage-oups" id="sondage-oups" role="alert" hidden>Oups, ton vote n'a pas pu être enregistré. <button type="button">Réessayer</button></p>
+<noscript><p class="rf-lead">Ton navigateur n'a pas pu noter ta réponse, mais tu peux simplement répondre à mon mail, ça me fait toujours plaisir de te lire.</p></noscript>
+  </div>
+</section>
+{brut(SONDAGE_SCRIPT)}
+'''
+    return page("rf-page-sondage", "Une petite question · Papier Pivoine",
+                "La question de mon e-mail de bienvenue : qu’est-ce qui te pèse le plus en ce moment ?",
+                "/sondage/", "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, robots=True)
+
+
 def atelier(en_tete, pied):
     note = "Tu recevras aussi ma newsletter. Désinscription en un clic, à tout moment."
     corps = f'''
@@ -1404,7 +1547,9 @@ def construire(sortie, erreurs):
              "treve/merci/index.html": treve_merci(en_tete, pied),
              "treve/merci.html": treve_merci(en_tete, pied),
              "treve/telechargement/index.html": treve_telechargement(en_tete, pied),
-             "treve/telechargement.html": treve_telechargement(en_tete, pied)}
+             "treve/telechargement.html": treve_telechargement(en_tete, pied),
+             # cachée aussi : les réponses de l'e-mail de bienvenue y mènent
+             "sondage/index.html": sondage(en_tete, pied)}
     if ATELIER_EN_LIGNE or APERCU:
         pages["atelier/index.html"] = atelier(en_tete, pied)
     for chemin, contenu in pages.items():

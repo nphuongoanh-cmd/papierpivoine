@@ -492,3 +492,30 @@ body.rf .rf-deux-t{font-family:"Atelier Fleur",serif!important;font-weight:400!i
 body.rf .rf-deux-carte ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 body.rf .rf-deux-carte li{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5}
 @media (max-width:860px){body.rf .rf-deux{grid-template-columns:1fr}}
+
+/* ==== Dec 24: /sondage/, the hidden page behind the seven answers of the welcome e-mail (refonte.py, sondage()) ==== */
+body.rf .rf-sondage h1:focus{outline:none}
+body.rf .rf-sondage p{text-wrap:balance}
+body.rf .rf-sondage [data-ecran="7"] .rf-s{margin-left:-.09em}
+body.rf .rf-sondage-suite{background:var(--clair);border:1px solid var(--trait);border-radius:24px;padding:32px 36px 36px;box-shadow:var(--ombre);max-width:620px;margin:38px auto 0;box-sizing:border-box}
+body.rf .rf-sondage-suite .rf-btn{margin-top:24px}
+body.rf .rf-sondage-liste{display:grid;gap:12px;max-width:600px;margin:36px auto 0!important}
+body.rf .rf-sondage-choix{display:flex;align-items:baseline;gap:16px;width:100%;box-sizing:border-box;padding:16px 24px;border:1px solid #E6CFC6;border-radius:20px;
+  background:var(--clair);color:var(--encre);font-size:20px;line-height:1.4;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+body.rf .rf-sondage-choix:hover{background:var(--blanc);border-color:#A9524A}
+body.rf .rf-sondage-choix:focus-visible,body.rf .rf-sondage-oups button:focus-visible{outline:3px solid #2F4A3A;outline-offset:3px}
+body.rf .rf-sondage-choix b{flex:none;width:.7em;color:#A9524A;font-size:22px}
+body.rf .rf-sondage-mot{max-width:600px;margin:34px auto 0;text-align:left}
+body.rf .rf-sondage-mot label{display:block;margin:0 0 8px 6px;font-size:18px;color:var(--encre)}
+body.rf .rf-sondage-mot textarea{display:block;width:100%;min-height:190px;box-sizing:border-box;padding:18px 22px;border:1.5px solid #DCCDBE;border-radius:22px;background:#fff;
+  color:var(--encre);font:400 20px/1.5 "Atelier Fleur",serif;resize:vertical;transition:border-color .2s,box-shadow .2s}
+body.rf .rf-sondage-mot textarea:focus{outline:none;border-color:var(--pivoine);box-shadow:0 0 0 4px rgba(200,100,90,.18)}
+body.rf .rf-sondage-mot .rf-micro{font-size:18px!important}
+body.rf .rf-sondage-mot .rf-btn{width:100%;margin-top:22px;padding:18px 30px;font-size:20px}
+body.rf .rf-sondage-oups{margin-top:30px!important}
+body.rf .rf-sondage-oups button{border:0;background:none;padding:6px;color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:560px){
+  body.rf .rf-sondage-suite{padding:28px 24px 30px}
+  body.rf .rf-sondage-suite .rf-btn{width:100%;box-sizing:border-box;padding-left:16px;padding-right:16px}
+  body.rf .rf-sondage-choix{padding:15px 18px;gap:12px;font-size:19px}
+}
