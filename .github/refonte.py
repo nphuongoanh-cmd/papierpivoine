@@ -46,6 +46,9 @@ KIT_SEMAINE = "10001703"      # formulaire de la semaine offerte (celui de /sema
 KIT_TREVE = "10351972"
 TREVE = ICI / "treve"                                   # son livret, tel qu'elle l'a envoyé le 18 déc.
 TREVE_PDF = "La-treve-des-confiseuses_livret-A4.pdf"
+SEMAINE = ICI / "semaine"                               # la semaine offerte de Mental Léger (24 déc. 2026)
+SEMAINE_PDF = "Mental-Leger_semaine-offerte.pdf"
+SEMAINE_ADRESSE = "/semaine-offerte/telechargement/"
 T = "/assets/rf/treve/la-treve-des-confiseuses-{}.webp"  # la couverture et deux pages, tirées du livret
 # Camélia, 18 déc., 13:32 : « Yes, please » à la trêve en première carte de /liens/ (sa bio Instagram) jusqu'au
 # 31 décembre. Le site se reconstruit chaque matin (6 h 07, heure de Paris) : la carte part seule le 1er janvier.
@@ -965,6 +968,97 @@ def treve_telechargement(en_tete, pied):
                 "/treve/telechargement/", TREVE_OG, corps, en_tete, pied, robots=True, script=SCRIPT_COPIER)
 
 
+# ── La semaine offerte (24 déc. 2026) : /semaine-offerte/telechargement/ ─────────────────────────────────
+# Camélia, 24 déc. 2026 : « Instead of putting the free week and the paid version of Mental Léger in Google Drive, how
+# about put them on papierpivoine.fr as for others? ». Le premier e-mail de bienvenue, la page /sondage/ et le clic de
+# confirmation de chaque formulaire qui donne la semaine mènent ici. Page cachée comme celles des deux autres cadeaux.
+# Le PDF : mental-leger/Mental_Léger_semaine_offerte.pdf des documents du projet, sans police dedans (source/contours.py).
+# Le programme payant ne vient JAMAIS ici : ce dépôt est public, et Kit donne son fichier aux acheteuses.
+# Les conseils viennent des pages 2, 3, 7 et 10 du PDF. Pas un mot du programme complet : les pages d'inscription
+# promettent « Je t'en parlerai à la fin de ta semaine, pas avant. ».
+SEMAINE_IMPRIMER = [  # p. 3, « Pour bien l'imprimer »
+    "Choisis la taille réelle (100 %), et pas « Ajuster à la page », qui rétrécit tout.",
+    "Imprime en recto verso, retourné sur le bord long.",
+    "Si tu veux juste les pages où tu écris, imprime de la page 7 à la page 16.",
+    "Range tes pages dans un classeur.",
+]
+SEMAINE_ECRAN = [  # p. 3, « Sur tablette, au stylet », « Au clavier » et « Bon à savoir, si tu tapes »
+    "Sur tablette, au stylet : ouvre ta semaine dans GoodNotes, Notability ou ton appli de notes.",
+    "Au clavier : ouvre-la avec Adobe Acrobat Reader (gratuit, sur ordinateur, tablette et téléphone), Aperçu sur Mac, Chrome ou Edge.",
+    "Clique sur une ligne et écris. Les cases, ta météo et les pivoines se cochent d'un clic.",
+    "Pense à enregistrer, et garde une copie de ton fichier rempli.",
+]
+
+
+def _taille_semaine():
+    f = SEMAINE / SEMAINE_PDF
+    mo = f.stat().st_size / 1_000_000 if f.exists() else 0
+    return f"{mo:.1f}".replace(".", ",") + " Mo"
+
+
+def semaine_telechargement(en_tete, pied):
+    lien = f"{SITE}/semaine-offerte/"
+    message = f"Une semaine d'écriture douce offerte, à imprimer ou à remplir à l'écran : {lien}"
+    wa = "https://wa.me/?text=" + quote(message, safe="")
+    mail = "mailto:?subject=" + quote("Une semaine d'écriture douce, offerte", safe="") + "&amp;body=" + quote(message, safe="")
+    liste = lambda items: "".join(f"<li>{COCHE}<span>{i}</span></li>" for i in items)
+    livres = "".join(f'<img src="{LIVRES[c]["img"]}" width="600" height="900" alt="" loading="lazy">' for c in ordre_livres())
+    corps = f'''
+<section class="rf-sec rf-creme rf-court">
+  <div class="rf-wrap rf-etroit rf-centre">
+    <p class="rf-etape">C'est confirmé</p>
+    {surtitre("Bienvenue")}
+    <h1 class="rf-titre rf-titre-grand">Ta première <span class="rf-s">semaine</span> est là</h1>
+    <p class="rf-lead">Te voilà. Voici ta première semaine d'écriture douce, à télécharger maintenant. Je te l'envoie aussi par e-mail, pour la retrouver quand tu veux.</p>
+  </div>
+  <div class="rf-wrap">
+    <ul class="rf-fichiers rf-fichiers-un"><li class="rf-fichier">
+  <span class="rf-chip rf-chip-vide"></span>
+  <b>Tes cinq jours d'écriture</b><span class="rf-fichier-m">PDF · 23 pages A4 · {_taille_semaine()}</span><span>À imprimer chez toi, ou à remplir à l'écran si tu préfères.</span>
+  <a class="rf-btn rf-btn-plein" href="/semaine-offerte/fichiers/{SEMAINE_PDF}" download>Télécharger <span aria-hidden="true">↓</span></a>
+</li></ul>
+    <p class="rf-note">Garde cette page dans tes favoris : ta semaine t'y attend.</p>
+    <div class="rf-deux">
+      <div class="rf-deux-carte"><h2 class="rf-deux-t">Pour imprimer</h2><ul>{liste(SEMAINE_IMPRIMER)}</ul></div>
+      <div class="rf-deux-carte"><h2 class="rf-deux-t">Pour écrire à l'écran</h2><ul>{liste(SEMAINE_ECRAN)}</ul></div>
+    </div>
+  </div>
+</section>
+<section class="rf-sec rf-sable">
+  <div class="rf-wrap rf-etroit">
+    <div class="rf-tete">
+      {surtitre("Et maintenant ?")}
+      <h2 class="rf-titre">Commence quand tu <span class="rf-s">veux</span></h2>
+    </div>
+    <ol class="rf-conseils">
+      <li><b>Ouvre ta semaine page 7</b><span>C'est « Pourquoi je commence ce programme ». Il y a neuf petites cases, et tu coches ce qui te parle.</span></li>
+      <li><b>Le jour 1 est page 10</b><span>Tu peux le faire un lundi ou n'importe quel jour, et si tu n'as que cinq minutes, ça suffit.</span></li>
+      <li><b>Guette ta boîte mail</b><span>Ma newsletter arrive le premier dimanche du mois : un thème de saison, un exercice d'écriture douce et mes nouvelles.</span></li>
+    </ol>
+    <div class="rf-partage">
+      <p><b>Une amie qui ressent tout, elle aussi ?</b> Envoie-lui ce lien : elle recevra sa propre semaine.</p>
+      <p class="rf-partage-lien"><span>papierpivoine.fr/semaine-offerte</span>
+        <button type="button" class="rf-btn rf-btn-trait" data-copier="{lien}">Copier le lien</button>
+        <a class="rf-btn rf-btn-trait" href="{wa}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="rf-btn rf-btn-trait" href="{mail}">E-mail</a>
+      </p>
+    </div>
+  </div>
+</section>
+<section class="rf-sec rf-creme">
+  <div class="rf-wrap">
+    <div class="rf-suite">
+      <a class="rf-suite-carte rf-suite-livres" href="/activites/"><span class="rf-suite-couv">{livres}</span>
+      <b>La Bibliothèque</b><span>Mes livres d'activités, 138 à 160 pages, sur Amazon.</span><span class="rf-lien">Découvrir</span></a>
+    </div>
+  </div>
+</section>
+'''
+    return page("rf-telechargement", "Ta première semaine est là · Mental Léger · Papier Pivoine",
+                "Ta première semaine d'écriture douce à télécharger, à imprimer ou à remplir à l'écran.",
+                SEMAINE_ADRESSE, "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, robots=True, script=SCRIPT_COPIER)
+
+
 # ── La question de l'e-mail de bienvenue (24 déc. 2026) : /sondage/ ───────────────────────────────────────
 # Camélia, 24 déc. 2026 : « You removed the links from the welcome email poll? please put them back ». Les sept
 # réponses du premier e-mail de bienvenue mènent ici (/sondage/?bienvenue=1 à 7) : la page note la réponse et dit
@@ -976,7 +1070,6 @@ def treve_telechargement(en_tete, pied):
 # Les remerciements sont les siens (claude/PAGES_MERCI_SONDAGE.md), avec « newsletters » au lieu de « lettres »
 # (sa règle du 1er novembre). Les réponses arrivent dans son Google Sheet « Papier Pivoine Polls », onglet « Votes ».
 SONDAGE_URL = "https://script.google.com/macros/s/AKfycbzAmDtdW6o5sdQzOotYXnmPmRFUvkbasmoGInjqHFikdjV-MabfCS1Pj4QsS2tVMq3-gg/exec"
-SEMAINE_DOSSIER = "https://drive.google.com/drive/folders/117brSAgfW16UMi1hUnfWoJ8BWboDXTzU?usp=sharing"  # le même lien que dans l'e-mail
 SONDAGE_REPONSES = [  # les réponses de l'e-mail, dans l'ordre, et ce que chacune ajoute sous le merci
     ("Ma tête ne s'arrête jamais vraiment", "Pour ta semaine offerte",
      'Ta semaine offerte est faite pour ça. Commence par le jour 1, <span class="nw">« Le vidage »,</span> page 10.'),
@@ -1091,7 +1184,7 @@ def sondage(en_tete, pied):
   <div class="rf-sondage-suite">
     <p class="rf-sur">{pour}</p>
     <p>{texte}</p>
-    <a class="rf-btn rf-btn-plein" href="{SEMAINE_DOSSIER}" target="_blank" rel="noopener">Ouvrir ma première semaine</a>
+    <a class="rf-btn rf-btn-plein" href="{SEMAINE_ADRESSE}">Ouvrir ma première semaine</a>
   </div>
   {signature}'''))
     ecrans.append(ecran(6, "Merci", '<span class="nw">Merci de me</span> <span class="rf-s">l\'avoir dit</span>', f'''  <p class="rf-lead">Tu n'es pas la seule à avoir choisi cette réponse. Si tu veux m'en dire plus, réponds simplement à mon mail, ça me fait toujours plaisir de te lire.</p>
@@ -1544,6 +1637,12 @@ def construire(sortie, erreurs):
         shutil.copy2(TREVE / TREVE_PDF, sortie / "treve" / "fichiers" / TREVE_PDF)
     else:
         erreurs.append(f"refonte : {TREVE_PDF} introuvable dans ajouts/refonte/treve/")
+    # la semaine offerte de Mental Léger (24 déc. 2026)
+    (sortie / "semaine-offerte" / "fichiers").mkdir(parents=True, exist_ok=True)
+    if (SEMAINE / SEMAINE_PDF).exists():
+        shutil.copy2(SEMAINE / SEMAINE_PDF, sortie / "semaine-offerte" / "fichiers" / SEMAINE_PDF)
+    else:
+        erreurs.append(f"refonte : {SEMAINE_PDF} introuvable dans ajouts/refonte/semaine/")
     # Images des e-mails de bienvenue de Kit (9 déc. 2026) : les e-mails les chargent depuis
     # papierpivoine.fr/assets/emails/…, donc ne pas les supprimer ni les renommer.
     for f in (ICI / "emails").rglob("*"):
@@ -1565,6 +1664,8 @@ def construire(sortie, erreurs):
              "treve/merci.html": treve_merci(en_tete, pied),
              "treve/telechargement/index.html": treve_telechargement(en_tete, pied),
              "treve/telechargement.html": treve_telechargement(en_tete, pied),
+             "semaine-offerte/telechargement/index.html": semaine_telechargement(en_tete, pied),
+             "semaine-offerte/telechargement.html": semaine_telechargement(en_tete, pied),
              # cachée aussi : les réponses de l'e-mail de bienvenue y mènent
              "sondage/index.html": sondage(en_tete, pied)}
     if ATELIER_EN_LIGNE or APERCU:

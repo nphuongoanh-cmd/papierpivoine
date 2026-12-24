@@ -217,10 +217,12 @@
   var JOURS_AVANT_REVOIR = 30;  // fermée : on ne la remontre pas avant 30 jours
   var PAGES_SANS_POPUP = ['/newsletter/', '/semaine-offerte/', '/mental-leger/suite/', '/liens/',
     '/', '/parenthese/', '/parenthese/merci/', '/parenthese/merci.html/', '/parenthese/telechargement/', '/parenthese/telechargement.html/', '/atelier/',
-    '/treve/', '/treve/merci/', '/treve/merci.html/', '/treve/telechargement/', '/treve/telechargement.html/', '/sondage/'];
+    '/treve/', '/treve/merci/', '/treve/merci.html/', '/treve/telechargement/', '/treve/telechargement.html/', '/sondage/',
+    '/semaine-offerte/telechargement/', '/semaine-offerte/telechargement.html/'];
     // formulaire déjà là, abonnées, ou lien en bio ; depuis la refonte du 9 déc. 2026 : l'accueil, /parenthese/ et /atelier/ ont leur formulaire ;
     // depuis le 18 déc. 2026 : la page cachée de la trêve des confiseuses et ses deux pages ;
-    // depuis le 24 déc. 2026 : /sondage/, où mènent les réponses de l'e-mail de bienvenue (elles sont déjà inscrites)
+    // depuis le 24 déc. 2026 : /sondage/, où mènent les réponses de l'e-mail de bienvenue (elles sont déjà inscrites) ; le même jour,
+    // la page où elles téléchargent la semaine offerte
   /* ------------------------------ */
 
   var ov = document.getElementById('ppl-overlay'); if(!ov) return;
