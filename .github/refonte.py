@@ -1524,8 +1524,11 @@ def construire(sortie, erreurs):
     # et les PDF offerts que Kit envoie (le fichier est donné à Kit depuis cette adresse, qu'aucune page ne lie).
     kit = sortie / "assets" / "rf" / "kit"
     kit.mkdir(parents=True, exist_ok=True)
-    for f in sorted((ICI / "img" / "kit").glob("*.jpg")) + sorted((ICI / "img" / "kit").glob("*.pdf")):
-        shutil.copy2(f, kit / f.name)
+    # (24 déc. 2026) Et la ligne de crédit des illustrations en image, pour les deux articles de camelianguyen.fr
+    # dont tout le texte est en images (en vrai texte, Kit la prenait pour résumé dans la liste des articles).
+    for motif in ("*.jpg", "*.pdf", "*.png"):
+        for f in sorted((ICI / "img" / "kit").glob(motif)):
+            shutil.copy2(f, kit / f.name)
     avis = sortie / "assets" / "rf" / "avis"
     avis.mkdir(parents=True, exist_ok=True)
     for f in (ICI / "avis").glob("*"):
