@@ -968,7 +968,9 @@ def treve_telechargement(en_tete, pied):
 # ── La question de l'e-mail de bienvenue (24 déc. 2026) : /sondage/ ───────────────────────────────────────
 # Camélia, 24 déc. 2026 : « You removed the links from the welcome email poll? please put them back ». Les sept
 # réponses du premier e-mail de bienvenue mènent ici (/sondage/?bienvenue=1 à 7) : la page note la réponse et dit
-# merci. Sans numéro dans l'adresse, elle montre la question. Page cachée : noindex, hors du menu, du pied de page
+# merci. Sans numéro de réponse dans l'adresse, elle montre la question. Le même jour, 08:50 : « I need to know who
+# answer what ». Chaque lien porte donc aussi « &abo={{ subscriber.id }} », le numéro de la lectrice chez Kit, que Kit
+# remplit à l'envoi et qui ne dit rien à personne d'autre : jamais son adresse e-mail ni son prénom dans un lien. Page cachée : noindex, hors du menu, du pied de page
 # et du sitemap, et la pop-up « La lettre » ne s'y ouvre pas (celles qui viennent de l'e-mail sont déjà inscrites).
 # À ne jamais supprimer : les e-mails déjà envoyés mènent à cette adresse.
 # Les remerciements sont les siens (claude/PAGES_MERCI_SONDAGE.md), avec « newsletters » au lieu de « lettres »
@@ -994,16 +996,18 @@ SONDAGE_REPONSES = [  # les réponses de l'e-mail, dans l'ordre, et ce que chacu
     ("Autre chose (je te raconte)", None, None),       # la page où elle écrit
 ]
 
-# Ce que la page envoie : le numéro de la réponse, le message si elle en écrit un, et un numéro tiré au hasard que son
-# navigateur garde, pour que rouvrir la page ne compte pas deux fois et que changer de réponse remplace la première.
-# Jamais de prénom ni d'adresse e-mail. Le merci s'affiche tout de suite, sans attendre Google.
+# Ce que la page envoie : le numéro de la réponse, le message si elle en écrit un, et qui répond, dans la colonne
+# « vote id » : « kit- » suivi de son numéro chez Kit (sa fiche : app.kit.com/subscribers/<numéro>), ou un numéro tiré au
+# hasard quand le lien n'en porte pas (la page ouverte autrement que depuis l'e-mail). Son navigateur le garde, pour que
+# rouvrir la page ne compte pas deux fois et que changer de réponse remplace la première, puis la page l'enlève de la
+# barre d'adresse. Un deuxième message a sa propre ligne (« kit-<numéro>-2 »). Le merci s'affiche sans attendre Google.
 SONDAGE_SCRIPT = """<script>
 (function () {
   var zone = document.getElementById("sondage"), oups = document.getElementById("sondage-oups");
   var form = zone.querySelector("form"), mot = form.querySelector("textarea"), rate = form.querySelector(".rf-err"), bouton = form.querySelector("button");
   var cle = "pp-sondage-bienvenue", garde = {}, choix = 0;
   try { garde = JSON.parse(localStorage.getItem(cle)) || {}; } catch (e) {}
-  function garder() { try { localStorage.setItem(cle, JSON.stringify(garde)); } catch (e) {} }
+  function garder() { try { localStorage.setItem(cle, JSON.stringify(garde)); return true; } catch (e) { return false; } }
   function hasard() {
     return Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (o) { return ("0" + o.toString(16)).slice(-2); }).join("");
   }
@@ -1044,7 +1048,10 @@ SONDAGE_SCRIPT = """<script>
     ev.preventDefault();
     var texte = mot.value.trim();
     if (!texte) { mot.focus(); return; }
-    if (garde.mot) garde.id = hasard();
+    if (garde.mot) {
+      garde.rang = (garde.rang || 1) + 1; garde.mot = false;
+      garde.id = garde.abo ? "kit-" + garde.abo + "-" + garde.rang : hasard();
+    }
     rate.hidden = true; bouton.disabled = true; bouton.textContent = "Un instant\\u2026";
     envoyer(texte).then(function () {
       garde.mot = true; garder();
@@ -1052,7 +1059,13 @@ SONDAGE_SCRIPT = """<script>
     }).catch(function () { rate.hidden = false; }).then(function () { bouton.disabled = false; bouton.textContent = "Envoyer"; });
   });
 
-  var n = Number(new URLSearchParams(location.search).get("bienvenue"));
+  var adresse = new URLSearchParams(location.search), n = Number(adresse.get("bienvenue")) || 0, abo = adresse.get("abo");
+  if (abo !== null) {
+    var connu = /^[0-9]{1,20}$/.test(abo);
+    if (connu && garde.abo !== abo) garde = { abo: abo, id: "kit-" + abo };
+    if (!connu || garder()) history.replaceState(null, "", n ? "?bienvenue=" + n : location.pathname);
+  }
+  form.querySelector(garde.abo ? "[data-connue]" : "[data-inconnue]").hidden = false;
   if (zone.querySelector('[data-reponse="' + n + '"]')) repondre(n); else montrer("question");
 })();
 </script>""" % SONDAGE_URL
@@ -1087,7 +1100,8 @@ def sondage(en_tete, pied):
   <form class="rf-sondage-mot">
     <label for="sondage-mot">Ton message</label>
     <textarea id="sondage-mot" maxlength="2000"></textarea>
-    <p class="rf-micro">Ton message m'arrive sans ton nom ni ton adresse, alors si tu veux qu'on en parle toutes les deux, réponds plutôt à mon mail.</p>
+    <p class="rf-micro" data-connue hidden>Je saurai que ce message vient de toi, mais je ne peux pas te répondre ici, alors si tu veux qu'on en parle toutes les deux, réponds plutôt à mon mail.</p>
+    <p class="rf-micro" data-inconnue hidden>Ton message m'arrive sans ton nom ni ton adresse, alors si tu veux qu'on en parle toutes les deux, réponds plutôt à mon mail.</p>
     <p class="rf-err" role="alert" hidden>Oups, ça n'a pas pu être envoyé. Tu peux réessayer ?</p>
     <button type="submit" class="rf-btn rf-btn-plein">Envoyer</button>
   </form>'''))

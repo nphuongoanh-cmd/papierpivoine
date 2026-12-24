@@ -286,8 +286,9 @@ RETOUCHES = [
     # les réponses à la question de l'e-mail de bienvenue (/sondage/, refonte.py), depuis le 2026-12-24
     ("confidentialite/index.html", "<h2>Mesure d’audience et cookies</h2>",
      "<h2>La question de mon e-mail de bienvenue</h2>\n <p>Quand tu cliques sur une réponse, elle est enregistrée dans un "
-     "tableau Google Sheets à mon nom (services Google), avec ton message si tu en écris un, mais sans ton prénom ni ton "
-     "adresse e-mail. Elle m’aide à savoir quoi t’écrire dans ma newsletter.</p>\n<h2>Mesure d’audience et cookies</h2>"),
+     "tableau Google Sheets à mon nom (services Google), avec ton adresse e-mail ou ton numéro d’inscrite chez Kit, et "
+     "ton message si tu en écris un. Je sais donc que la réponse vient de toi, et elle m’aide à savoir quoi t’écrire dans "
+     "ma newsletter.</p>\n<h2>Mesure d’audience et cookies</h2>"),
     ("confidentialite/index.html",
      "Seul un petit repère est gardé dans ton navigateur, pour ne pas te remontrer la fenêtre d’inscription à la lettre "
      "une fois que tu l’as fermée ou que tu t’es inscrite.",
