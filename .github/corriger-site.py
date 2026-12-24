@@ -319,6 +319,13 @@ def appliquer_retouches(chemin):
     return True
 
 
+# Crédit des illustrations achetées (demande de Camélia, 24 décembre 2026) : une petite ligne au pied
+# de chaque page, sous « © 2026 Papier Pivoine », de la même taille et de la même couleur que celle-ci
+# (crediter_dessins, plus bas), et la même ligne dans les mentions légales. Un nom ne se coupe pas en deux.
+CREDIT_DESSINS = ("Illustrations\u202f: Drifter\u00a0Studio, Julia\u00a0Dreams et Nicky\u00a0Laatz, "
+                  "utilisées sous licence commerciale.")
+
+
 # Pas d'adresse ni de téléphone sur le site : choix de Camélia (elle travaille
 # chez elle), informée de l'obligation légale le 2026-10-19.
 INFOS_LEGALES = [
@@ -335,6 +342,10 @@ INFOS_LEGALES = [
      "Le site n’utilise aucun outil de statistiques ni de publicité, et ne dépose aucun cookie. Seul un "
      "petit repère est gardé dans ton navigateur, pour ne pas te remontrer la fenêtre d’inscription à la "
      "lettre une fois que tu l’as fermée ou que tu t’es inscrite."),
+    # Mentions légales, « Propriété intellectuelle » : les dessins sont achetés, donc sans le mot
+    # « dessins » dans ce qui appartient à Camélia, et avec le nom de leurs autrices et auteurs
+    (r"Les textes, dessins, pages et visuels de ce site sont la propriété de ([^<]*?sans son accord\.)",
+     lambda m: "Les textes, pages et visuels de ce site sont la propriété de " + m.group(1) + " " + CREDIT_DESSINS),
     # Confidentialité : durée de conservation dans Kit (option A)
     (r'Après ta désinscription[^<]*<span class="todo">\[à vérifier[^\]]*Kit\]</span>',
      "Si tu te désinscris, ton adresse est gardée uniquement pour ne plus t’écrire."),
@@ -588,6 +599,33 @@ def elargir_avertissement(chemin):
     return True
 
 
+LIGNE_COPYRIGHT = re.compile(r"(<p\b[^>]*>)(?:(?!</?p\b).)*?©(?:(?!</?p\b).)*?</p>", re.S)
+
+
+def crediter_dessins(pages):
+    """Ajoute CREDIT_DESSINS sous la ligne « © 2026 Papier Pivoine » du pied de page, une seule fois."""
+    faites, sans = 0, []
+    for page in pages:
+        if not page.exists():
+            continue
+        html_page = page.read_text(encoding="utf-8")
+        debut = html_page.rfind("<footer")
+        if debut < 0 or CREDIT_DESSINS in html_page[debut:]:
+            continue
+        ligne = LIGNE_COPYRIGHT.search(html_page, debut)
+        if not ligne:
+            sans.append(str(page.relative_to(SORTIE)))
+            continue
+        # même balise que la ligne « © » ; sans marge (styles écrits dans la page), un petit espace au-dessus
+        balise = ligne.group(1).replace("margin:0\"", "margin:8px 0 0\"")
+        html_page = html_page[:ligne.end()] + balise + CREDIT_DESSINS + "</p>" + html_page[ligne.end():]
+        page.write_text(html_page, encoding="utf-8")
+        faites += 1
+    print(f"→ crédit des illustrations au pied de {faites} pages")
+    for nom in sans:
+        print(f"   ⚠ pas de ligne « © » au pied de {nom} : crédit des illustrations non ajouté")
+
+
 def icones_reseaux(chemin):
     html_page = chemin.read_text(encoding="utf-8")
     debut = html_page.rfind("<footer")
@@ -818,6 +856,7 @@ def main():
             print(f"   ⚠ il reste une case « à compléter » dans {page.relative_to(SORTIE)}")
     nouveau_look.appliquer(SORTIE, pages, erreurs)
     refonte.finaliser(SORTIE, pages, erreurs)
+    crediter_dessins(pages)
     ecrire_llms()
     print("→ vérifications")
     verifier(pages)

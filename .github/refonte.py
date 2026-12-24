@@ -494,7 +494,7 @@ def parenthese(en_tete, pied):
 {cartes_pages(True)}
     </ul>
     {COMPTES}
-    <p class="rf-micro rf-centre">Illustrations du cahier : Julia Dreams</p>
+    <p class="rf-micro rf-centre">Illustrations du cahier : Julia Dreams, utilisées sous licence commerciale</p>
   </div>
 </section>
 

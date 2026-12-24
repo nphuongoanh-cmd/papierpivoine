@@ -136,7 +136,12 @@ fichiers disparaissaient de `source/assets/`, la publication échoue.
 
 **Le blog** (depuis le 2026-10-14). Voir « Publier un article de blog » plus haut.
 
-Ce sont les **quatre seules choses** que le build ajoute.
+**Le crédit des illustrations** (depuis le 2026-12-24). Une petite ligne sous « © 2026 Papier Pivoine »,
+au pied de chaque page, nomme les autrices et auteurs des dessins achetés (« Illustrations : …,
+utilisées sous licence commerciale. ») ; la même ligne est dans les mentions légales. Pour changer un nom :
+`CREDIT_DESSINS` dans `.github/corriger-site.py`.
+
+Ce sont les **cinq seules choses** que le build ajoute.
 
 ## Les trois bugs de l'outil sont corrigés (depuis le 2026-07-18)
 
