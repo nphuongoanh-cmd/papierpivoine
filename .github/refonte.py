@@ -204,7 +204,7 @@ def eventail(petit=False):
 
 
 def coches():
-    items = ["Un cahier de 16 pages, prêt à imprimer chez toi",
+    items = ["Un cahier de 20 pages, prêt à imprimer chez toi",
              "Un quiz tout doux : « Quelle parenthèse es-tu ? »",
              "Un guide illustré pour en faire un vrai petit livret"]
     return '<ul class="rf-coches">' + "".join(f"<li>{COCHE}<span>{i}</span></li>" for i in items) + "</ul>"
@@ -615,9 +615,9 @@ def _taille_pdf(nom):
 
 def telechargement(en_tete, pied):
     fichiers = [
-        ("Ma-petite-parenthese_pages.pdf", "Le plus simple", "Le cahier, à plat", "PDF · 16 pages",
+        ("Ma-petite-parenthese_pages.pdf", "Le plus simple", "Le cahier, à plat", "PDF · 20 pages",
          "Imprime-le en A4 en choisissant « Ajuster à la page », ou feuillette-le sur ta tablette."),
-        ("Ma-petite-parenthese_livret-A4.pdf", "", "Le livret à plier", "PDF · 4 feuilles A4 recto verso",
+        ("Ma-petite-parenthese_livret-A4.pdf", "", "Le livret à plier", "PDF · 5 feuilles A4 recto verso",
          "Pour un vrai petit cahier A5, plié et agrafé, comme mes cahiers faits main."),
         ("Ma-petite-parenthese_guide-impression.pdf", "", "Le guide d'impression", "PDF · 2 pages A4 illustrées",
          "Avec des dessins : les bons réglages, le pliage et l'agrafage."),
@@ -707,7 +707,7 @@ TREVE_IMPRIMER = [  # p. 2, « Pour imprimer » (« cette page » y désigne la 
     # Camélia, 19 déc. 2026 : les deux lignes « À l'écran… » et « Ton imprimante… », telles qu'elle les a écrites.
     "À l'écran, les pages ont l'air mélangées, et c'est normal : elles se remettent dans l'ordre quand tu plies les feuilles.",
     "Recto verso, retournement sur le bord court, taille réelle (100 %).",
-    "Ton imprimante ne fait pas le recto verso toute seule ? Imprime une feuille à la fois : la page 1, puis la page 2 au dos, et ainsi de suite jusqu'à la page 10.",
+    "Ton imprimante ne fait pas le recto verso toute seule ? Imprime une feuille à la fois : la page 1, puis la page 2 au dos, et ainsi de suite jusqu'à la page 12.",
     "Plie chaque feuille en deux, emboîte-les dans l'ordre, puis agrafe ou couds au milieu.",
     "Fais un essai avec la feuille 1 : au dos de la couverture, tu dois trouver la page « Bienvenue », à l'endroit.",
     "Les cartes à découper ont un verso blanc : coupe sans crainte. Les tirets ✂ se découpent, les petits points se plient.",
@@ -786,7 +786,7 @@ def treve(en_tete, pied):
                     "/treve/", "/assets/rf/og-papier-pivoine.jpg", treve_finie(), en_tete, pied, robots=True)
     coches_treve = ["7 jours, 7 petits cadeaux, du 25 au 31 décembre",
                     "Chaque jour, un verbe et un petit jeu : 5 ou 10 minutes",
-                    "Un livret A5 de 20 pages à imprimer chez toi, solutions incluses"]
+                    "Un livret A5 de 24 pages à imprimer chez toi, solutions incluses"]
     jours = "\n".join(f'''<li class="rf-jour">
   <span class="rf-jour-quand"><span class="rf-jour-date">{n}{NBSP}déc.</span><span class="rf-jour-verbe">{verbe}</span></span>
   <span class="rf-jour-quoi"><span class="rf-jour-t">{titre}</span><span class="rf-jour-type">{genre}</span></span>
@@ -929,7 +929,7 @@ def treve_telechargement(en_tete, pied):
   <div class="rf-wrap">
     <ul class="rf-fichiers rf-fichiers-un"><li class="rf-fichier">
   <span class="rf-chip rf-chip-vide"></span>
-  <b>Ton livret à plier</b><span class="rf-fichier-m">PDF · 5 feuilles A4 recto verso · {_taille_treve()}</span><span>Pour un vrai petit livret A5 de 20 pages, plié et agrafé (ou cousu).</span>
+  <b>Ton livret à plier</b><span class="rf-fichier-m">PDF · 6 feuilles A4 recto verso · {_taille_treve()}</span><span>Pour un vrai petit livret A5 de 24 pages, plié et agrafé (ou cousu).</span>
   <a class="rf-btn rf-btn-plein" href="/treve/fichiers/{TREVE_PDF}" download>Télécharger <span aria-hidden="true">↓</span></a>
 </li></ul>
     <p class="rf-note">Garde cette page dans tes favoris : ton livret t'y attend.</p>
