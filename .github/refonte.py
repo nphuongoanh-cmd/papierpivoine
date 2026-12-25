@@ -47,7 +47,11 @@ KIT_TREVE = "10351972"
 TREVE = ICI / "treve"                                   # son livret, tel qu'elle l'a envoyé le 18 déc.
 TREVE_PDF = "La-treve-des-confiseuses_livret-A4.pdf"
 SEMAINE = ICI / "semaine"                               # la semaine offerte de Mental Léger (24 déc. 2026)
-SEMAINE_PDF = "Mental-Leger_semaine-offerte.pdf"
+SEMAINE_PDF = "Mental-Leger_semaine-offerte.pdf"        # ce nom ne change jamais : des e-mails déjà envoyés l'ouvrent
+SEMAINE_A4 = "Mental-Leger_semaine-offerte_A4-a-relier.pdf"          # 25 déc. 2026 : à imprimer et à relier
+SEMAINE_LIVRET = "Mental-Leger_semaine-offerte_livret-A5.pdf"        # à imprimer, à plier et à agrafer
+SEMAINE_GUIDE = "Mental-Leger_semaine-offerte_livret-A5_guide.pdf"   # deux pages : le pliage et les agrafes
+SEMAINE_FICHIERS = (SEMAINE_PDF, SEMAINE_A4, SEMAINE_LIVRET, SEMAINE_GUIDE)
 SEMAINE_ADRESSE = "/semaine-offerte/telechargement/"
 T = "/assets/rf/treve/la-treve-des-confiseuses-{}.webp"  # la couverture et deux pages, tirées du livret
 # Camélia, 18 déc., 13:32 : « Yes, please » à la trêve en première carte de /liens/ (sa bio Instagram) jusqu'au
@@ -972,28 +976,59 @@ def treve_telechargement(en_tete, pied):
 # Camélia, 24 déc. 2026 : « Instead of putting the free week and the paid version of Mental Léger in Google Drive, how
 # about put them on papierpivoine.fr as for others? ». Le premier e-mail de bienvenue, la page /sondage/ et le clic de
 # confirmation de chaque formulaire qui donne la semaine mènent ici. Page cachée comme celles des deux autres cadeaux.
-# Le PDF : mental-leger/Mental_Léger_semaine_offerte.pdf des documents du projet, sans police dedans (source/contours.py).
-# Le programme payant ne vient JAMAIS ici : ce dépôt est public, et Kit donne son fichier aux acheteuses.
-# Les conseils viennent des pages 2, 3, 7 et 10 du PDF. Pas un mot du programme complet : les pages d'inscription
-# promettent « Je t'en parlerai à la fin de ta semaine, pas avant. ».
-SEMAINE_IMPRIMER = [  # p. 3, « Pour bien l'imprimer »
+# Le 25 déc. 2026, elle demande que chaque inscrite reçoive aussi deux versions à imprimer et à relier chez soi, une en A4
+# et un livret A5. Les quatre PDF : mental-leger/version-7/semaine-offerte/ des documents du projet, sans police dedans.
+# Les trois versions ont les mêmes numéros de page, et le livret dit que les deux autres sont « là où tu as téléchargé ce
+# livret » : elles restent donc ensemble ici, avec le guide.
+# Les images : les vraies pages, à la même échelle (mental-leger/source/page-semaine-offerte/images_semaine.py).
+# Le programme payant ne vient JAMAIS ici : ce dépôt est public.
+# Les conseils viennent des pages 2, 3, 7 et 10 des PDF et du guide. Pas un mot du programme complet : les pages
+# d'inscription promettent « Je t'en parlerai à la fin de ta semaine, pas avant. ».
+SEMAINE_IMPRIMER = [  # « L'imprimer et le relier » (p. 3 de l'édition A4) et « L'imprimer, le plier, le relier » (le guide)
     "Choisis la taille réelle (100 %), et pas « Ajuster à la page », qui rétrécit tout.",
-    "Imprime en recto verso, retourné sur le bord long.",
-    "Si tu veux juste les pages où tu écris, imprime de la page 7 à la page 16.",
-    "Range tes pages dans un classeur.",
+    "Imprime en recto verso. L'édition A4 se retourne sur le bord long, et le livret sur le bord court.",
+    "Fais d'abord un essai avec les pages 3 et 4 du fichier, pour vérifier le sens du recto verso sur ton imprimante.",
+    "Si tu veux juste les pages où tu écris, imprime de la page 7 à la page 16 de l'édition A4.",
+    "Pour la reliure, regarde la page 3 de l'édition A4 ou le guide du livret.",
 ]
-SEMAINE_ECRAN = [  # p. 3, « Sur tablette, au stylet », « Au clavier » et « Bon à savoir, si tu tapes »
-    "Sur tablette, au stylet : ouvre ta semaine dans GoodNotes, Notability ou ton appli de notes.",
-    "Au clavier : ouvre-la avec Adobe Acrobat Reader (gratuit, sur ordinateur, tablette et téléphone), Aperçu sur Mac, Chrome ou Edge.",
+SEMAINE_ECRAN = [  # p. 3 du fichier à remplir : « Sur tablette, au stylet », « Au clavier », « Bon à savoir, si tu tapes »
+    "Sur tablette, au stylet : ouvre le fichier à remplir dans GoodNotes, Notability ou ton appli de notes.",
+    "Au clavier : ouvre-le avec Adobe Acrobat Reader (gratuit, sur ordinateur, tablette et téléphone), Aperçu sur Mac, Chrome ou Edge.",
     "Clique sur une ligne et écris. Les cases, ta météo et les pivoines se cochent d'un clic.",
     "Pense à enregistrer, et garde une copie de ton fichier rempli.",
 ]
 
 
-def _taille_semaine():
-    f = SEMAINE / SEMAINE_PDF
+def _taille_semaine(nom=SEMAINE_PDF):
+    f = SEMAINE / nom
     mo = f.stat().st_size / 1_000_000 if f.exists() else 0
     return f"{mo:.1f}".replace(".", ",") + " Mo"
+
+
+def _semaine_versions():
+    """Les trois versions de la semaine, dans l'ordre : l'image (largeur réelle en millimètres, ombre comprise, pour
+    que les trois restent à la même échelle), le titre, les détails, une ou deux phrases, puis les boutons."""
+    def bouton(nom, mot, lu, style="rf-btn-plein"):  # « lu » : ce qu'un lecteur d'écran dit en plus du mot affiché
+        return (f'<a class="rf-btn {style}" href="/semaine-offerte/fichiers/{nom}" download>'
+                f'<span>{mot}<span class="rf-lbl">{lu}</span></span> <span aria-hidden="true">↓</span></a>')
+
+    versions = [
+        ("a-l-ecran", 478, 612, "Le fichier à remplir", f"PDF à remplir · 23 pages A4 · {_taille_semaine(SEMAINE_PDF)}",
+         "Tu écris dedans à l'écran, sur tablette avec un stylet ou sur ordinateur au clavier.",
+         bouton(SEMAINE_PDF, "Télécharger", " le fichier à remplir")),
+        ("edition-a4", 468, 642, "L'édition A4, à relier", f"PDF à imprimer · 12 feuilles A4 · {_taille_semaine(SEMAINE_A4)}",
+         "Tu l'imprimes chez toi en grand, avec toute la place pour écrire. La marge de gauche est large, pour l'agrafer ou la ranger dans un classeur.",
+         bouton(SEMAINE_A4, "Télécharger", " l'édition A4, à relier")),
+        ("livret-a5", 642, 468, "Le livret A5", f"PDF à imprimer · 6 feuilles A4 · {_taille_semaine(SEMAINE_LIVRET)}",
+         "C'est un petit cahier de 24 pages à glisser dans ton sac. Tu plies les six feuilles en deux et tu les agrafes au milieu, et le guide te montre comment faire.",
+         bouton(SEMAINE_LIVRET, "Le livret", " A5, télécharger")
+         + bouton(SEMAINE_GUIDE, "Le guide", " du livret, deux pages A4, télécharger", "rf-btn-trait")),
+    ]
+    return "".join(f'''<li class="rf-fichier">
+  <span class="rf-fichier-img"><img src="/assets/rf/semaine/semaine-offerte-{img}.webp" width="{l}" height="{h}" style="width:{l / 2 * .66:.0f}px" alt=""></span>
+  <div class="rf-fichier-txt"><b>{titre}</b><span class="rf-fichier-m">{meta}</span><p>{texte}</p>
+  <div class="rf-fichier-b">{boutons}</div></div>
+</li>''' for img, l, h, titre, meta, texte, boutons in versions)
 
 
 def semaine_telechargement(en_tete, pied):
@@ -1009,15 +1044,11 @@ def semaine_telechargement(en_tete, pied):
     <p class="rf-etape">C'est confirmé</p>
     {surtitre("Bienvenue")}
     <h1 class="rf-titre rf-titre-grand">Ta première <span class="rf-s">semaine</span> est là</h1>
-    <p class="rf-lead">Te voilà. Voici ta première semaine d'écriture douce, à télécharger maintenant. Je te l'envoie aussi par e-mail, pour la retrouver quand tu veux.</p>
+    <p class="rf-lead">Te voilà. Voici ta première semaine d'écriture douce, en trois versions. Ce sont les mêmes pages, alors prends celle qui te va, ou les trois si tu hésites.</p>
   </div>
   <div class="rf-wrap">
-    <ul class="rf-fichiers rf-fichiers-un"><li class="rf-fichier">
-  <span class="rf-chip rf-chip-vide"></span>
-  <b>Tes cinq jours d'écriture</b><span class="rf-fichier-m">PDF · 23 pages A4 · {_taille_semaine()}</span><span>À imprimer chez toi, ou à remplir à l'écran si tu préfères.</span>
-  <a class="rf-btn rf-btn-plein" href="/semaine-offerte/fichiers/{SEMAINE_PDF}" download>Télécharger <span aria-hidden="true">↓</span></a>
-</li></ul>
-    <p class="rf-note">Garde cette page dans tes favoris : ta semaine t'y attend.</p>
+    <ul class="rf-fichiers rf-fichiers-images">{_semaine_versions()}</ul>
+    <p class="rf-note">Je t'envoie aussi le lien par e-mail, et tu peux garder cette page dans tes favoris.</p>
     <div class="rf-deux">
       <div class="rf-deux-carte"><h2 class="rf-deux-t">Pour imprimer</h2><ul>{liste(SEMAINE_IMPRIMER)}</ul></div>
       <div class="rf-deux-carte"><h2 class="rf-deux-t">Pour écrire à l'écran</h2><ul>{liste(SEMAINE_ECRAN)}</ul></div>
@@ -1031,7 +1062,7 @@ def semaine_telechargement(en_tete, pied):
       <h2 class="rf-titre">Commence quand tu <span class="rf-s">veux</span></h2>
     </div>
     <ol class="rf-conseils">
-      <li><b>Ouvre ta semaine page 7</b><span>C'est « Pourquoi je commence ce programme ». Il y a neuf petites cases, et tu coches ce qui te parle.</span></li>
+      <li><b>Ouvre ta semaine page 7</b><span>C'est « Pourquoi je commence ce programme », et c'est la page 7 dans les trois versions. Il y a neuf petites cases, et tu coches ce qui te parle.</span></li>
       <li><b>Le jour 1 est page 10</b><span>Tu peux le faire un lundi ou n'importe quel jour, et si tu n'as que cinq minutes, ça suffit.</span></li>
       <li><b>Guette ta boîte mail</b><span>Ma newsletter arrive le premier dimanche du mois : un thème de saison, un exercice d'écriture douce et mes nouvelles.</span></li>
     </ol>
@@ -1055,7 +1086,7 @@ def semaine_telechargement(en_tete, pied):
 </section>
 '''
     return page("rf-telechargement", "Ta première semaine est là · Mental Léger · Papier Pivoine",
-                "Ta première semaine d'écriture douce à télécharger, à imprimer ou à remplir à l'écran.",
+                "Ta première semaine d'écriture douce, à remplir à l'écran ou à imprimer et à relier chez toi.",
                 SEMAINE_ADRESSE, "/assets/rf/og-papier-pivoine.jpg", corps, en_tete, pied, robots=True, script=SCRIPT_COPIER)
 
 
@@ -1637,12 +1668,13 @@ def construire(sortie, erreurs):
         shutil.copy2(TREVE / TREVE_PDF, sortie / "treve" / "fichiers" / TREVE_PDF)
     else:
         erreurs.append(f"refonte : {TREVE_PDF} introuvable dans ajouts/refonte/treve/")
-    # la semaine offerte de Mental Léger (24 déc. 2026)
+    # la semaine offerte de Mental Léger (24 déc. 2026) : ses trois versions et le guide du livret (25 déc.)
     (sortie / "semaine-offerte" / "fichiers").mkdir(parents=True, exist_ok=True)
-    if (SEMAINE / SEMAINE_PDF).exists():
-        shutil.copy2(SEMAINE / SEMAINE_PDF, sortie / "semaine-offerte" / "fichiers" / SEMAINE_PDF)
-    else:
-        erreurs.append(f"refonte : {SEMAINE_PDF} introuvable dans ajouts/refonte/semaine/")
+    for nom in SEMAINE_FICHIERS:
+        if (SEMAINE / nom).exists():
+            shutil.copy2(SEMAINE / nom, sortie / "semaine-offerte" / "fichiers" / nom)
+        else:
+            erreurs.append(f"refonte : {nom} introuvable dans ajouts/refonte/semaine/")
     # Images des e-mails de bienvenue de Kit (9 déc. 2026) : les e-mails les chargent depuis
     # papierpivoine.fr/assets/emails/…, donc ne pas les supprimer ni les renommer.
     for f in (ICI / "emails").rglob("*"):

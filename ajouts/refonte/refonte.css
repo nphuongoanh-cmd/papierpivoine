@@ -519,3 +519,20 @@ body.rf .rf-sondage-oups button{border:0;background:none;padding:6px;color:inher
   body.rf .rf-sondage-suite .rf-btn{width:100%;box-sizing:border-box;padding-left:16px;padding-right:16px}
   body.rf .rf-sondage-choix{padding:15px 18px;gap:12px;font-size:19px}
 }
+
+/* ==== Dec 25: the free week's download page, the same week in three versions (refonte.py, _semaine_versions()).
+   The three pictures share one scale: an A4 sheet, an open A5 booklet and a large tablet keep their real sizes. ==== */
+body.rf .rf-fichiers-images .rf-fichier{padding:22px 28px 28px;gap:16px}
+body.rf .rf-fichier-img{display:flex;align-items:center;justify-content:center;height:224px;flex:none}
+body.rf .rf-fichier-img img{height:auto;display:block}
+body.rf .rf-fichier-txt{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-width:0}
+body.rf .rf-fichier-txt p{font-size:18px!important;line-height:1.5!important;margin:0 0 10px!important}
+body.rf .rf-fichiers-images ~ .rf-deux li{text-wrap:pretty}
+body.rf .rf-fichier-b{display:flex;gap:10px;margin-top:auto}
+body.rf .rf-fichier-b .rf-btn{flex:1 1 0;min-width:0;margin-top:0;padding-left:14px;padding-right:14px;box-sizing:border-box}
+@media (max-width:1000px){body.rf .rf-fichiers-images{grid-template-columns:1fr;max-width:760px;margin-left:auto!important;margin-right:auto!important}}
+@media (min-width:561px) and (max-width:1000px){
+  body.rf .rf-fichiers-images .rf-fichier{flex-direction:row;align-items:center;gap:30px;padding:24px 30px}
+  body.rf .rf-fichiers-images .rf-fichier-img{width:212px}
+}
+@media (max-width:560px){body.rf .rf-fichiers-images .rf-fichier{padding:18px 22px 24px}}
