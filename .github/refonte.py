@@ -1581,11 +1581,12 @@ def avis_carnets(sortie, lien_css, erreurs):
 
 
 def mot_automne():
-    """Le mot du sondage sur le carnet d'automne : une carte à part, sans étoiles ni titre, qui dit d'où il vient,
-    pour qu'on ne le prenne jamais pour un avis Amazon."""
+    """Le mot du sondage sur le carnet d'automne : une carte à part, sous les avis Amazon, signée « Une lectrice » comme
+    les autres, sans dire d'où il vient (Camélia, 26 déc., 13 h 51). On ne le prend pas pour un avis Amazon : chacun
+    d'eux porte ses étoiles et « avis Amazon du … », et cette carte n'a ni l'un ni l'autre."""
     return (f'<div class="rf-amazon-seul rf-mot-sondage"><figure class="rf-amazon"><blockquote><p>«{NNBSP}'
             f'{mot_sondage("automne")}{NNBSP}»</p></blockquote><figcaption><span class="rf-amazon-nom">Une lectrice</span>'
-            f' · sondage de ma newsletter, décembre{NBSP}2026</figcaption></figure></div>')
+            f'</figcaption></figure></div>')
 
 
 def avis_automne(sortie, lien_css, erreurs):
