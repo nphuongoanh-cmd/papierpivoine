@@ -427,7 +427,7 @@ def accueil(en_tete, pied):
       <figure class="rf-mot"><blockquote>« J'adore vraiment vos mails et vos écrits, j'en ai déjà réalisé plusieurs et avec un retour en arrière sur mes écrits cela m'a permis de réaliser beaucoup de choses. »</blockquote><figcaption>Nathalie</figcaption></figure>
       <figure class="rf-mot rf-mot-seul"><blockquote>« {mot_sondage("bonheur")} »</blockquote><figcaption>Une lectrice</figcaption></figure>
     </div>
-    <p class="rf-note">Quelques-uns des mots reçus par e-mail, par message et dans un sondage, recopiés tels quels.</p>
+    <p class="rf-note">Quelques-uns des mots que j'ai reçus, recopiés{NBSP}tels{NBSP}quels.</p>
   </div>
 </section>
 
