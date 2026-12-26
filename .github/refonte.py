@@ -425,8 +425,9 @@ def accueil(en_tete, pied):
     <div class="rf-mots">
       <figure class="rf-mot"><blockquote>« Merci pour tes newsletters qui sont de réelles bouffées d'air frais. J'aimais déjà écrire et je tenais mon journal de pensée mais là c'est encore mieux avec les sujets que tu abordes. Merci du fond du cœur. »</blockquote><figcaption>Virginie</figcaption></figure>
       <figure class="rf-mot"><blockquote>« J'adore vraiment vos mails et vos écrits, j'en ai déjà réalisé plusieurs et avec un retour en arrière sur mes écrits cela m'a permis de réaliser beaucoup de choses. »</blockquote><figcaption>Nathalie</figcaption></figure>
+      <figure class="rf-mot rf-mot-seul"><blockquote>« {mot_sondage("bonheur")} »</blockquote><figcaption>Une lectrice</figcaption></figure>
     </div>
-    <p class="rf-note">Quelques-uns des mots reçus par e-mail et par message, recopiés tels quels.</p>
+    <p class="rf-note">Quelques-uns des mots reçus par e-mail, par message et dans un sondage, recopiés tels quels.</p>
   </div>
 </section>
 
@@ -1447,7 +1448,7 @@ AVIS_AMAZON_HIVER = [
 def _sans_coupure_emoji(t):
     """Une seule retouche de mise en page, comme pour Hildr : une espace insécable avant l'émoji final,
     pour qu'il ne parte pas seul à la ligne."""
-    for e in ("🩷", "🥰"):
+    for e in ("🩷", "🥰", "🙏🏻"):
         t = t.replace(" " + e, "\u00a0" + e)
     return t
 
@@ -1503,6 +1504,52 @@ def mot_hildr(sortie, erreurs):
     page.write_text(nt, encoding="utf-8")
 
 
+# Les mots laissés dans le sondage de décembre (la newsletter sur papier, 6 déc.), anonymes et signés « une lectrice ».
+# Camélia, 26 déc. : à 12 h 07 « 2 then » (citer de courtes phrases exactes), puis à 13 h 09 « Yes » à ces phrases et à
+# leurs places (TEMOIGNAGES, « December's poll, quoted « une lectrice » »). Mot pour mot : les apostrophes de chacune, sa
+# ponctuation, son orthographe, et « […] » là où du texte est laissé de côté. Seule retouche, de mise en page : quelques
+# espaces insécables, pour qu'un émoji, un « ! » ou un dernier mot ne parte pas seul à la ligne. Jamais d'étoiles, jamais
+# « avis ».
+MOTS_SONDAGE = dict(
+    # /newsletter/, après Hildr, juste avant « Je veux la recevoir aussi »
+    sourire="[…] j’attends avec impatience à chaque fois votre newsletter et quand je vois votre nom apparaître dans ma "
+            "boîte de réception cela me donne le sourire avant même d’ouvrir votre mail",
+    # /newsletter/, à côté de l'exercice d'octobre, sous « Ou simplement à lire. »
+    assidue="Même si je ne suis pas assidue quant à l’écriture, je lis tes mails avec plaisir. J’apprécie tout "
+            "particulièrement leur côté bienveillant et chaleureux. Un grand merci 🙏🏻💕",
+    # l'accueil, sous Virginie et Nathalie
+    bonheur="je t'apprécie beaucoup Camélia, tu as l'art d'apporter du bonheur !",
+    # /le-cocon-dautomne/, sous les avis Amazon et à part d'eux
+    automne="[…] J'ai acheté également ton carnet \"le cocon d'automne\" et j'adore m'y plonger tous les jours pour prendre "
+            "un moment à moi. […]",
+)
+
+
+def mot_sondage(cle):
+    t = _sans_coupure_emoji(MOTS_SONDAGE[cle]).replace(" !", NNBSP + "!")
+    return _sans_typo(t.replace("d’ouvrir votre mail", f"d’ouvrir{NBSP}votre{NBSP}mail"))
+
+
+SUITE_EXTRAIT = re.compile(r'(<p>À la fin, je te demande ce que tu en as pensé\.[^<]*</p>)(\s*</div>)')
+
+
+def mots_sondage_newsletter(sortie, erreurs):
+    """/newsletter/ : un mot en grand après celui de Hildr, et un autre à côté de l'extrait, là où finit l'exercice."""
+    page = sortie / "newsletter" / "index.html"
+    t = page.read_text(encoding="utf-8") if page.exists() else ""
+    if "<cite>Une lectrice</cite>" in t:
+        return
+    grand = (f'\n      <blockquote class="quote rv quote-large">«{NNBSP}{_debrut(mot_sondage("sourire"))}{NNBSP}»'
+             f'<cite>Une lectrice</cite></blockquote>')
+    petit = (f'\n      <p class="mini">«{NNBSP}{_debrut(mot_sondage("assidue"))}{NNBSP}» <span>Une lectrice</span></p>')
+    ancre = f"<cite>{MOT_HILDR['nom']}</cite></blockquote>"
+    nt, n = SUITE_EXTRAIT.subn(lambda m: m.group(1) + petit + m.group(2), t, count=1)
+    if n != 1 or t.count(ancre) != 1:
+        erreurs.append("refonte : les mots de Hildr ou la fin de l'extrait introuvables sur /newsletter/, mots du sondage non ajoutés")
+        return
+    page.write_text(nt.replace(ancre, ancre + grand, 1), encoding="utf-8")
+
+
 def avis_carnets(sortie, lien_css, erreurs):
     """/activites/ : sous les trois carnets, l'avis Amazon de Mon cocon d'hiver (Camélia, 18 déc., 8 h 27) et les vidéos
     des deux créatrices (10 h 55), puis les trois avis de Le cocon d'automne (10 h 31), dans l'ordre de l'accueil."""
@@ -1533,9 +1580,17 @@ def avis_carnets(sortie, lien_css, erreurs):
     page.write_text(t, encoding="utf-8")
 
 
+def mot_automne():
+    """Le mot du sondage sur le carnet d'automne : une carte à part, sans étoiles ni titre, qui dit d'où il vient,
+    pour qu'on ne le prenne jamais pour un avis Amazon."""
+    return (f'<div class="rf-amazon-seul rf-mot-sondage"><figure class="rf-amazon"><blockquote><p>«{NNBSP}'
+            f'{mot_sondage("automne")}{NNBSP}»</p></blockquote><figcaption><span class="rf-amazon-nom">Une lectrice</span>'
+            f' · sondage de ma newsletter, décembre{NBSP}2026</figcaption></figure></div>')
+
+
 def avis_automne(sortie, lien_css, erreurs):
     """/le-cocon-dautomne/ : ses trois avis Amazon (Camélia, 18 déc., 10 h 31), juste avant « Tu te demandes peut-être »,
-    comme sur /mon-cocon-d-hiver/ où « Ce qu'elles en disent » vient avant les questions."""
+    comme sur /mon-cocon-d-hiver/ où « Ce qu'elles en disent » vient avant les questions ; puis, à part, le mot du sondage."""
     page = sortie / "le-cocon-dautomne" / "index.html"
     if not (AVIS_AMAZON_AUTOMNE and page.exists()):
         return
@@ -1551,7 +1606,7 @@ def avis_automne(sortie, lien_css, erreurs):
                '  <div class="narrow center">\n'
                '   <span class="eyebrow"><span class="nl-brin" aria-hidden="true"></span><br>Sur Amazon</span>\n'
                '   <h2>Ce qu’elles en disent</h2>\n  </div>\n'
-               f'  {_debrut(bloc_amazon_grille(AVIS_AMAZON_AUTOMNE))}\n </div>\n</section>\n\n')
+               f'  {_debrut(bloc_amazon_grille(AVIS_AMAZON_AUTOMNE))}\n  {_debrut(mot_automne())}\n </div>\n</section>\n\n')
     t = t.replace(ancre, section + ancre, 1)
     if lien_css not in t:
         t = t.replace("</head>", lien_css + "\n</head>", 1)
@@ -1777,6 +1832,7 @@ def finaliser(sortie, pages, erreurs):
     avis_carnets(sortie, lien_css, erreurs)
     avis_automne(sortie, lien_css, erreurs)
     mot_hildr(sortie, erreurs)
+    mots_sondage_newsletter(sortie, erreurs)
     menus = 0
     for p in pages:
         if not p.exists():

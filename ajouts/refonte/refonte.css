@@ -536,3 +536,10 @@ body.rf .rf-fichier-b .rf-btn{flex:1 1 0;min-width:0;margin-top:0;padding-left:1
   body.rf .rf-fichiers-images .rf-fichier-img{width:212px}
 }
 @media (max-width:560px){body.rf .rf-fichiers-images .rf-fichier{padding:18px 22px 24px}}
+
+/* ==== Dec 26 (Camélia, 13:09): words from December's poll, signed « Une lectrice » (refonte.py, MOTS_SONDAGE).
+   Home page: one card centred under Virginie's and Nathalie's, as wide as theirs. Autumn book's page: one card
+   under the Amazon reviews and their line, a little apart, with no stars, because it is not an Amazon review. ==== */
+body.rf .rf-mot-seul{grid-column:1/-1;width:calc(50% - 14px);justify-self:center;box-sizing:border-box}
+@media (max-width:860px){body.rf .rf-mot-seul{width:auto;justify-self:stretch}}
+section.rf-avis-automne .rf-amazon-seul.rf-mot-sondage{max-width:560px;margin-top:48px}
