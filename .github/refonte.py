@@ -979,8 +979,10 @@ def treve_telechargement(en_tete, pied):
 # confirmation de chaque formulaire qui donne la semaine mènent ici. Page cachée comme celles des deux autres cadeaux.
 # Le 25 déc. 2026, elle demande que chaque inscrite reçoive aussi deux versions à imprimer et à relier chez soi, une en A4
 # et un livret A5. Les quatre PDF : mental-leger/version-7/semaine-offerte/ des documents du projet, sans police dedans.
-# Les trois versions ont les mêmes numéros de page, et le livret dit que les deux autres sont « là où tu as téléchargé ce
-# livret » : elles restent donc ensemble ici, avec le guide.
+# Le livret dit que les deux autres versions sont « là où tu as téléchargé ce livret » : elles restent donc ensemble ici,
+# avec le guide. Depuis le 26 déc. 2026, il est fait comme le premier livret du programme : 40 pages sur dix feuilles,
+# chaque jour sur deux pages, et ses propres numéros de page (« Pourquoi je commence ce programme » p. 12, le jour 1
+# p. 18). Le fichier à remplir et l'édition A4 gardent les mêmes numéros (p. 7, p. 10).
 # Les images : les vraies pages, à la même échelle (mental-leger/source/page-semaine-offerte/images_semaine.py).
 # Le programme payant ne vient JAMAIS ici : ce dépôt est public.
 # Les conseils viennent des pages 2, 3, 7 et 10 des PDF et du guide. Pas un mot du programme complet : les pages
@@ -1020,8 +1022,8 @@ def _semaine_versions():
         ("edition-a4", 468, 642, "L'édition A4, à relier", f"PDF à imprimer · 12 feuilles A4 · {_taille_semaine(SEMAINE_A4)}",
          "Tu l'imprimes chez toi en grand, avec toute la place pour écrire. La marge de gauche est large, pour l'agrafer ou la ranger dans un classeur.",
          bouton(SEMAINE_A4, "Télécharger", " l'édition A4, à relier")),
-        ("livret-a5", 642, 468, "Le livret A5", f"PDF à imprimer · 6 feuilles A4 · {_taille_semaine(SEMAINE_LIVRET)}",
-         "C'est un petit cahier de 24 pages à glisser dans ton sac. Tu plies les six feuilles en deux et tu les agrafes au milieu, et le guide te montre comment faire.",
+        ("livret-a5", 642, 468, "Le livret A5", f"PDF à imprimer · 10 feuilles A4 · {_taille_semaine(SEMAINE_LIVRET)}",
+         "C'est un petit cahier de 40 pages à glisser dans ton sac, et chaque journée tient sur une double page. Tu plies les dix feuilles en deux et tu les agrafes au milieu, et le guide te montre comment faire.",
          bouton(SEMAINE_LIVRET, "Le livret", " A5, télécharger")
          + bouton(SEMAINE_GUIDE, "Le guide", " du livret, deux pages A4, télécharger", "rf-btn-trait")),
     ]
@@ -1045,7 +1047,7 @@ def semaine_telechargement(en_tete, pied):
     <p class="rf-etape">C'est confirmé</p>
     {surtitre("Bienvenue")}
     <h1 class="rf-titre rf-titre-grand">Ta première <span class="rf-s">semaine</span> est là</h1>
-    <p class="rf-lead">Te voilà. Voici ta première semaine d'écriture douce, en trois versions. Ce sont les mêmes pages, alors prends celle qui te va, ou les trois si tu hésites.</p>
+    <p class="rf-lead">Te voilà. Voici ta première semaine d'écriture douce, en trois versions. Ce sont les mêmes exercices, alors prends celle qui te va, ou les trois si tu hésites.</p>
   </div>
   <div class="rf-wrap">
     <ul class="rf-fichiers rf-fichiers-images">{_semaine_versions()}</ul>
@@ -1063,8 +1065,8 @@ def semaine_telechargement(en_tete, pied):
       <h2 class="rf-titre">Commence quand tu <span class="rf-s">veux</span></h2>
     </div>
     <ol class="rf-conseils">
-      <li><b>Ouvre ta semaine page 7</b><span>C'est « Pourquoi je commence ce programme », et c'est la page 7 dans les trois versions. Il y a neuf petites cases, et tu coches ce qui te parle.</span></li>
-      <li><b>Le jour 1 est page 10</b><span>Tu peux le faire un lundi ou n'importe quel jour, et si tu n'as que cinq minutes, ça suffit.</span></li>
+      <li><b>Ouvre ta semaine page 7</b><span>C'est « Pourquoi je commence ce programme », et dans le livret, c'est la page 12. Il y a dix petites cases, et tu coches ce qui te parle.</span></li>
+      <li><b>Le jour 1 est page 10</b><span>Dans le livret, c'est la page 18. Tu peux le faire un lundi ou n'importe quel jour, et si tu n'as que cinq minutes, ça suffit.</span></li>
       <li><b>Guette ta boîte mail</b><span>Ma newsletter arrive le premier dimanche du mois : un thème de saison, un exercice d'écriture douce et mes nouvelles.</span></li>
     </ol>
     <div class="rf-partage">
